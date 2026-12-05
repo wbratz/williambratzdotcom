@@ -20,26 +20,32 @@ When an open item is done, delete it from the list and mention it in the log.
   and in the essays. The accepted-change difference (11 vs 16 of 24 runs) is
   small at that size, so keep its caveat prominent and lead with the cost and
   serious-bug results where the evidence is stronger.
-- **Publish the full blind-study method.** The study essay still says the method
-  is available on request. Describe the setup generically: how a run starts from
-  the commit before the work, how the answer is removed, how judges are blinded.
-- **One real, redacted artifact on `/projects/vault`.** Today every example is
-  fictional. Show a source file with its origin and date, the compiled page with
-  citations, and one log entry, with names removed.
+- **Publish the full blind-study method.** The study essay describes the replay,
+  answer removal, and blinding. Add more detail about sampling and scoring when
+  it is ready to share.
+- **One real, redacted artifact on `/projects/vault`.** The overview describes
+  a real example in prose. Show a source file with its origin and date, the
+  compiled page with citations, and one log entry, with names removed.
 - **Who it is for, what it costs, when it does not help.** Add a short section on
   a person, a team, and an organization, each with a first step and a running
   cost.
 - **Voice pass on `bridging-the-gap`.** Cut the rhythm tics: stacked "Not X. Not
   Y." lines, one-sentence paragraphs used as punchlines, and the closing triad.
 - **Visual fixes seen in review.** The blog index thumbnail crops the banner
-  diagram at both edges. The Vault page overview diagram has its last label
-  colliding with the curve under it. Large headings are tracked tightly enough
-  that letters touch. Section headings on the Vault page shift left and right
-  between sections. The About portrait sits far from its text.
+  diagram at both edges. Large headings are tracked tightly enough that letters
+  touch. The About portrait sits far from its text.
 - **Untested claim in "Rules at the Edit".** What an agent does when the code
   contradicts a rule it was just handed. The essay says this is unmeasured.
 
 ## Log
+
+### 2026-12-05: what to do with a Vault
+
+- The overview starts with a production-timeout example and shows how to look up
+  decisions, apply them during a change, and keep guidance current. Setup links
+  explain the public starter and the separate edit hook.
+- The worked example and blind results are the main follow-up reads. The system
+  map, origin essay, and design essay give readers more technical depth.
 
 ### 2026-11-24: the Vault path as one system
 

@@ -24,11 +24,11 @@ Sonnet improved from seven to eight accepted changes in 24 runs, and its cost pe
 
 ## How I tested it
 
-Every run started from the commit before the original work, with the work request as it read that day and a snapshot of the Vault from that date, answer removed.
+For each work request, I checked out the code as it was before the original change and gave the agent the request as written that day. Runs with the Vault got a snapshot from that date with the answer removed. Each model attempted each request twice per setup. The judges scored the resulting changes without seeing which setup produced them.
 
 - **Real engineering changes:** bugs, ambiguous asks, coding-standards traps, and requests for things that already existed.
 - **Two models,** with and without the Vault, 24 runs per setup.
-- **Blind judges** scored every change against an answer key and 1,277 real review comments, alongside automated checks and two independent rankings.
+- **Blind judges** scored every change using an answer key and a rubric based on 1,277 real review comments, alongside automated checks and two independent rankings.
 
 **Accepted** means correct, no blocker, no regression, and a reviewer would approve it as is.
 
@@ -49,10 +49,12 @@ Some work requests asked for something that already existed. Without the Vault, 
 
 ## Standards, delivered on time
 
-Coding standards need precise timing. Each rule now arrives the moment the agent edits a file it covers, and agents correct course mid-edit.
+In a separate [Rules at the Edit trial](/blog/rules-at-the-edit#what-happened), I replayed two work requests after adding a hook that matches the file being edited and returns the saved rule to the assistant. The two rules were chosen after seeing those tasks fail.
 
-- **0 → 6 of 8** implementations done to standard
-- **0 → 5 of 8** accepted as is
+- **0 of 8 to 6 of 8** changes followed the rule.
+- **0 of 8 to 5 of 8** changes would pass review as is.
+
+The trial shows how the hook helped on those two tasks. The table above is from the broader Vault study.
 
 ## Tuning the workflow
 
@@ -62,8 +64,6 @@ The same test shows which workflow steps pay off. One heavier step doubled cost 
 
 The whole study cost under $500 in model time.
 
-Two runs per work request per setup. Judges never saw which setup produced a change. Full method on request.
-
 ## Try it
 
-Start your own Vault with [vault-scaffold](https://github.com/wbratz/vault-scaffold): one domain, one folder, one real workflow. Read [how the Vault works](/coding-agents) or the [architecture](/projects/vault).
+Start with [one project and one decision](/projects/vault#adoption-title), or read [Rules at the Edit](/blog/rules-at-the-edit) to see how a saved decision reaches the assistant during a change.

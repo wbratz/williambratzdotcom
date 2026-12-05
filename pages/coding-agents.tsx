@@ -3,7 +3,6 @@ import ContactCallout from "../src/components/ContactCallout";
 import Layout from "../src/components/Layout";
 import styles from "../styles/Context.module.css";
 
-const Arrow = () => <span aria-hidden="true">↗</span>;
 const Next = () => <span aria-hidden="true">→</span>;
 
 const results = [
@@ -62,24 +61,51 @@ export default function CodingAgents() {
           <p className={styles.label}>The Vault</p>
           <h2 id="vault-title">A memory my agents and I keep together</h2>
           <p className={styles.sectionLede}>
-            Sources stay untouched. A nightly compile turns them into cited
-            pages. A session loads a short map and opens deeper pages only when
-            the task needs them. The architecture, safeguards, and how to build
-            one live on the Vault page.
+            The Vault keeps project decisions and the reasons behind them. I use
+            it to look up past decisions and give my coding assistants relevant
+            guidance while they work.
           </p>
-          <div className={styles.statRow}>
-            <p>
-              <strong>97% leaner</strong> startup context: agents get a map, not
-              the pages
-            </p>
-            <p>
-              <strong>13k lines</strong> of Python, <strong>900+</strong> tests
-            </p>
-          </div>
           <div className={styles.links}>
             <a href="/projects/vault">
-              How the Vault works <Next />
+              Explore The Vault <Next />
             </a>
+          </div>
+        </section>
+
+        <section
+          className={`${styles.section} ${styles.split}`}
+          aria-labelledby="edit-title"
+        >
+          <div>
+            <p className={styles.label}>Rules at the edit</p>
+            <h2 id="edit-title">Deliver the rule at the moment it applies</h2>
+            <p className={styles.sectionLede}>
+              I asked an assistant to add a production timeout. It put the value
+              in a settings file, even though the team kept production values in
+              a separate service. The edit hook matches the file and returns the
+              rule alongside the tool result so the assistant can correct the
+              change before review.
+            </p>
+            <div className={styles.links}>
+              <a href="/blog/rules-at-the-edit">
+                How rules at the edit work <Next />
+              </a>
+            </div>
+          </div>
+          <div className={styles.panel}>
+            <p className={styles.cardBody}>Edit-hook trial on two tasks</p>
+            <div className={styles.statGrid}>
+              <div className={styles.stat}>
+                <p className={styles.statValue}>0 → 6</p>
+                <p className={styles.statText}>
+                  of 8 implementations done to standard
+                </p>
+              </div>
+              <div className={styles.stat}>
+                <p className={styles.statValue}>0 → 5</p>
+                <p className={styles.statText}>of 8 accepted as is</p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -89,10 +115,10 @@ export default function CodingAgents() {
             Same engineering changes, same models, context on and off
           </h2>
           <p className={styles.sectionLede}>
-            Each run started from the commit before the original work, with a
-            snapshot of the Vault from that day and the answer removed. Blind
-            judges scored every change against an answer key and 1,277 real
-            review comments.
+            Each run started from the commit before the original work. Runs with
+            the Vault got a snapshot from that day with the answer removed.
+            Blind judges scored each change using an answer key and a review
+            rubric based on 1,277 real comments.
           </p>
           <div
             className={styles.tableWrap}
@@ -144,7 +170,7 @@ export default function CodingAgents() {
           </div>
           <div className={styles.links}>
             <a href="/blog/proving-the-vaults-value">
-              Full method and results <Next />
+              Study methods and results <Next />
             </a>
           </div>
         </section>
@@ -209,40 +235,6 @@ export default function CodingAgents() {
           </div>
         </section>
 
-        <section
-          className={`${styles.section} ${styles.split}`}
-          aria-labelledby="edit-title"
-        >
-          <div>
-            <p className={styles.label}>Rules at the edit</p>
-            <h2 id="edit-title">Deliver the rule at the moment it applies</h2>
-            <p className={styles.sectionLede}>
-              A written rule only helps if the agent has it at the right moment.
-              Each rule now arrives the moment the agent edits a file it covers,
-              and agents correct course mid-edit.
-            </p>
-            <div className={styles.links}>
-              <a href="/blog/rules-at-the-edit">
-                How rules at the edit work <Next />
-              </a>
-            </div>
-          </div>
-          <div className={styles.panel}>
-            <div className={styles.statGrid}>
-              <div className={styles.stat}>
-                <p className={styles.statValue}>0 → 6</p>
-                <p className={styles.statText}>
-                  of 8 implementations done to standard
-                </p>
-              </div>
-              <div className={styles.stat}>
-                <p className={styles.statValue}>0 → 5</p>
-                <p className={styles.statText}>of 8 accepted as is</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className={styles.section} aria-labelledby="dogfood-title">
           <p className={styles.label}>Dogfooding</p>
           <h2 id="dogfood-title">I measure my own tooling the same way</h2>
@@ -272,14 +264,10 @@ export default function CodingAgents() {
           </div>
           <div className={styles.links}>
             <a href="/projects/vault">
-              The Vault architecture <Next />
+              The Vault overview <Next />
             </a>
-            <a
-              href="https://github.com/wbratz/vault-scaffold"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Start your own with vault-scaffold <Arrow />
+            <a href="/projects/vault#adoption-title">
+              Start with one project <Next />
             </a>
           </div>
         </section>
