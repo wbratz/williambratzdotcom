@@ -45,35 +45,22 @@ export default function Projects() {
               <p className={styles.projectType}>Knowledge infrastructure</p>
               <h2>The Vault</h2>
               <p>
-                A source-grounded context system that turns product and
-                engineering evidence into applicable context for people and AI
-                agents. It began as an LLM-maintained wiki and now tests how
-                context reaches the work.
+                The Vault keeps project decisions and the reasons behind them.
+                Ask why something works the way it does, or give your coding
+                assistant the relevant guidance while it makes a change.
               </p>
-              <ul>
-                <li>Immutable evidence and regenerable synthesis</li>
-                <li>Repository, topic, and organization-level context</li>
-                <li>Automated ingest, compile, query, and health workflows</li>
-              </ul>
               <div className={styles.actions}>
                 <Link href="/projects/vault">Explore The Vault</Link>
-                <Link href="/blog/vault-context-system">
-                  Read its direction
+                <Link href="/blog/rules-at-the-edit">
+                  See the coding example
                 </Link>
-                <a
-                  href="https://github.com/wbratz/vault-scaffold"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Scaffold your own <span aria-hidden="true">↗</span>
-                </a>
               </div>
             </div>
             <img
-              src="/blogContent/bridging-the-gap/vault-mental-model.svg"
-              alt="The Vault turns immutable evidence into a linked wiki used by people, AI agents, and automation."
+              src="/blogContent/rules-at-the-edit/rules-at-the-edit.svg"
+              alt="An edit hook matches a configuration file and returns the team’s rule with the tool result."
               width="1200"
-              height="760"
+              height="630"
             />
           </article>
 

@@ -4,24 +4,28 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const projectSchema = {
   "@context": "https://schema.org",
-  "@type": "SoftwareSourceCode",
+  "@type": "WebPage",
   name: "The Vault",
   description:
-    "A source-grounded context system for product teams, engineers, and AI agents.",
+    "The Vault keeps project decisions and the reasons behind them so people can find answers and coding assistants can use the relevant guidance while they work.",
   author: {
     "@type": "Person",
     name: "William Bratz",
     url: "https://www.williambratz.com",
   },
-  codeRepository: "https://github.com/wbratz/vault-scaffold",
-  programmingLanguage: ["Python", "Markdown"],
+  mentions: {
+    "@type": "SoftwareSourceCode",
+    name: "vault-scaffold",
+    codeRepository: "https://github.com/wbratz/vault-scaffold",
+    programmingLanguage: ["Python", "Markdown"],
+  },
   url: "https://www.williambratz.com/projects/vault",
 };
 ---
 
 <BaseLayout
   title="The Vault | William Bratz"
-  description="The architecture, operating model, safeguards, and adoption path behind The Vault, a source-grounded context system for people and AI agents."
+  description="The Vault keeps project decisions and the reasons behind them so people can find answers and coding assistants can use the relevant guidance while they work."
   canonical="https://www.williambratz.com/projects/vault"
   type="article"
   image="/social/vault-social.png"

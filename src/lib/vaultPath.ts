@@ -144,7 +144,8 @@ export const vaultStages: VaultStage[] = [
       "Blind coding runs measured the resulting changes, while a separate routing test measured whether distant rules were seen before the first edit.",
     ],
     handoff: "The agent uses that context to produce an answer or change.",
-    example: "The agent sees the retry rule before it edits the service.",
+    example:
+      "The agent gets the retry rule while changing the service and can check the resulting code against it.",
     boundary:
       "The goal is applicable context, not every document in every prompt.",
   },

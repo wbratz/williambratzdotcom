@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
   <title id="title">Rules at the edit</title>
-  <desc id="desc">An agent edits a config file. A hook matches the file path to a rule. The rule arrives before the file is written, once per session.</desc>
+  <desc id="desc">An agent edits a config file. A hook matches the file path to a rule. The agent sees the rule alongside the edit result, once per session.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#111820"/>
@@ -48,7 +48,7 @@
     <text x="842" y="323" class="body">Prod values live in</text>
     <text x="842" y="358" class="body">the config service.</text>
     <text x="842" y="393" class="body">Shown once a session.</text>
-    <text x="842" y="466" class="small">BEFORE THE WRITE</text>
+    <text x="842" y="466" class="small">WITH THE EDIT RESULT</text>
   </g>
-  <text x="64" y="568" class="body">Mechanical rules go to a linter. Rules that need judgment go in front of the edit.</text>
+  <text x="64" y="568" class="body">Mechanical rules go to a linter. Rules that need judgment can guide the rest of the change.</text>
 </svg>

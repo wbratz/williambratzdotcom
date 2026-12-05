@@ -110,29 +110,20 @@ export default function AiEngineering() {
               <p className={styles.cardType}>Knowledge infrastructure</p>
               <h3>The Vault</h3>
               <p>
-                Persistent context for people and coding agents. Sources stay
-                untouched, and a rule reaches the agent when it edits the file
-                the rule governs.
+                Keep project decisions and the reasons behind them. Ask why
+                something was built a certain way, or give your coding assistant
+                the relevant guidance while it works.
               </p>
-              <ul>
-                <li>rules delivered at the moment of the edit</li>
-                <li>knowledge filed where it applies</li>
-                <li>untouched sources and nightly synthesis</li>
-              </ul>
               <div className={styles.cardLinks}>
                 <Link href="/projects/vault" legacyBehavior>
-                  <a>How it works</a>
+                  <a>Explore The Vault</a>
                 </Link>
                 <Link href="/blog/proving-the-vaults-value" legacyBehavior>
                   <a>Proving its value</a>
                 </Link>
-                <a
-                  href="https://github.com/wbratz/vault-scaffold"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Scaffold a Vault <Arrow />
-                </a>
+                <Link href="/blog/rules-at-the-edit" legacyBehavior>
+                  <a>See the coding example</a>
+                </Link>
               </div>
             </article>
 

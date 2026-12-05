@@ -42,6 +42,8 @@ I had been trying to explain how humans could keep a map closer to reality. The 
 
 That question is why this post took so long. It also led me to build something I call **The Vault**.
 
+The [Vault overview](/projects/vault) shows what it does in practice and how to get started.
+
 ---
 
 ## What Still Holds

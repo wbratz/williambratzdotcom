@@ -155,23 +155,22 @@ export default function About() {
           </div>
           <div className={styles.publicGrid}>
             <article className={styles.feature}>
-              <p className={styles.cardType}>Open source</p>
+              <p className={styles.cardType}>
+                Project with an open source starter
+              </p>
               <h3>The Vault</h3>
               <p>
-                A source-grounded context system that grew from an
-                LLM-maintained wiki. It connects evidence, decisions, and
-                implementation so people and agents can find what applies.
+                The Vault keeps project decisions and the reasons behind them.
+                People can look up those decisions, and coding assistants can
+                use the relevant guidance while they work.
               </p>
               <div className={styles.cardLinks}>
                 <Link href="/projects/vault" legacyBehavior>
-                  <a>Explore the project</a>
+                  <a>Explore The Vault</a>
                 </Link>
-                <Link href="/blog/vault-context-system" legacyBehavior>
-                  <a>Read the current direction</a>
+                <Link href="/blog/rules-at-the-edit" legacyBehavior>
+                  <a>See the coding example</a>
                 </Link>
-                <ExternalLink href="https://github.com/wbratz/vault-scaffold">
-                  Scaffold your own
-                </ExternalLink>
               </div>
             </article>
             <article className={styles.feature}>
