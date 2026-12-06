@@ -1280,18 +1280,19 @@ export default function VaultPathExperience() {
               <div className={styles.answerPreview}>
                 <span>What the person receives</span>
                 <p className={styles.exampleQuestion}>
-                  “Why is retry behavior capped here?”
+                  “Change how this service handles failed calls.”
                 </p>
                 <blockquote>
-                  “The cap keeps repeated failures from amplifying downstream
-                  load. I kept it in this service's handler and added a test.
-                  The cited Vault decision explains the rule and its scope.”
+                  “Done. The service still retries a failed call at most three
+                  times, because more retries add load downstream. I kept the
+                  cap in the handler and added a test. The cited Vault decision
+                  explains the rule and its scope.”
                 </blockquote>
                 <small>Illustrative answer, not a private Vault record</small>
               </div>
             )}
             <div className={styles.detailList}>
-              {[...stage.details, stage.example].slice(0, 3).map((detail) => (
+              {[stage.example, ...stage.details].slice(0, 3).map((detail) => (
                 <p key={detail}>{detail}</p>
               ))}
             </div>

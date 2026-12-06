@@ -36,10 +36,24 @@ When an open item is done, delete it from the list and mention it in the log.
 - **Visual fixes seen in review.** The blog index thumbnail crops the banner
   diagram at both edges. Large headings are tracked tightly enough that letters
   touch. The About portrait sits far from its text.
+- **System map framing and checks.** The map's scene heading and meta
+  description still use the general framing, and `/projects/vault/path/` is not
+  in the accessibility suite.
 - **Untested claim in "Rules at the Edit".** What an agent does when the code
   contradicts a rule it was just handed. The essay says this is unmeasured.
 
 ## Log
+
+### 2026-12-06: the Vault essay and system map, in concrete steps
+
+- "Bridging the Gap" opens its Vault section with the two jobs (cited answers,
+  and a rule shown to the agent with the edit result) and links to the
+  overview. Assignments are called "work requests" throughout, including in two
+  diagrams.
+- Each of the ten system map stages now leads with what happens to one
+  proposed retry cap, from the session that proposes it to the owner who
+  approves it and the edit that brings it back. The panel shows that concrete
+  line first. Status labels and claims are unchanged.
 
 ### 2026-12-06: what the Vault does, in two jobs
 

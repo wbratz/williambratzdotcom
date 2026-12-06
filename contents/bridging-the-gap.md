@@ -2,7 +2,7 @@
 title: "When the Map Starts Learning: Building a Shared Memory for Humans and AI"
 slug: bridging-the-gap
 date: 2026-07-27
-updated: 2026-11-23
+updated: 2026-12-06
 description: What happens when documentation stops being a destination and becomes living context for product, engineering, and AI.
 photo: "./blogContent/bridging-the-gap/learning-map-system.svg"
 banner: "../blogContent/bridging-the-gap/learning-map-system.svg"
@@ -41,8 +41,6 @@ I had been trying to explain how humans could keep a map closer to reality. The 
 > What happens when the map can help maintain itself, and when both humans and AI can use it to build a shared theory?
 
 That question is why this post took so long. It also led me to build something I call **The Vault**.
-
-The [Vault overview](/projects/vault) shows what it does in practice and how to get started.
 
 ---
 
@@ -101,7 +99,7 @@ That framing points toward something much larger than personal notes.
 
 What if the codebase were not a hobby wiki, but the shared operational theory of a product?
 
-What if its sources were PRDs, customer conversations, Jira stories, Slack threads, architecture decisions, pull requests, incidents, and the AI sessions used to implement the work?
+What if its sources were PRDs, customer conversations, work requests, Slack threads, architecture decisions, pull requests, incidents, and the AI sessions used to implement the work?
 
 What if product and engineering were not handing context across a wall, but contributing to the same living memory from opposite sides?
 
@@ -111,11 +109,13 @@ That is the experiment behind The Vault.
 
 ## The Vault
 
+The Vault does two jobs, and the [Vault overview](/projects/vault) shows both in practice. You ask it about past work, such as why checkout only retries twice, and get an answer that links to its sources. And when your coding agent edits a file that one of your team’s rules covers, the Vault shows the agent that rule right after the edit, so the agent can fix the change before you review it.
+
 The Vault began as my implementation of the LLM Wiki pattern for real engineering work. It is a persistent, git-backed knowledge system built from plain Markdown and a Python automation engine. [I now describe its broader job as a context system](/blog/vault-context-system): modeling what applies, serving it during work, and checking whether it helped.
 
 It is not a folder where I save whatever looks interesting. It is a pipeline for turning the exhaust of product and engineering into durable, inspectable context.
 
-When I wrote this in July, it tracked more than a thousand raw source artifacts and compiled them into hundreds of active knowledge pages. It had archived hundreds of substantial AI-assisted engineering conversations. It mirrored product stories, pull requests, ADRs, design decisions, standards, patterns, package knowledge, and current work across repositories.
+When I wrote this in July, it tracked more than a thousand raw source artifacts and compiled them into hundreds of active knowledge pages. It had archived hundreds of substantial AI-assisted engineering conversations. It mirrored work requests, pull requests, ADRs, design decisions, standards, patterns, package knowledge, and current work across repositories.
 
 The files matter. The system around them matters more.
 
@@ -127,7 +127,7 @@ The files matter. The system around them matters more.
 
 The Vault has two primary knowledge layers.
 
-The **Raw** layer holds source material: PR descriptions, Jira records, ADRs, meeting notes, PRDs, conversation transcripts, and other original artifacts. Raw is immutable. Automation can append to it, but it cannot quietly rewrite history.
+The **Raw** layer holds source material: PR descriptions, work requests, ADRs, meeting notes, PRDs, conversation transcripts, and other original artifacts. Raw is immutable. Automation can append to it, but it cannot quietly rewrite history.
 
 The **Wiki** layer is derived. An LLM summarizes, connects, and organizes Raw into pages that are easier for both people and agents to navigate. Every important claim can point back to its source. If synthesis goes wrong, the Wiki can be regenerated.
 
@@ -156,7 +156,7 @@ The goal is the **right context, at the right resolution, at the moment a decisi
 
 Two automated cadences keep the system moving.
 
-A nightly run gathers new evidence and compiles it. The ingest half collects merged PRs, ADRs, Jira stories, watched documents, and meaningful AI conversations, and refreshes compact summaries of what is active now. The compile half turns pending evidence into useful knowledge. It updates story pages, extracts durable lessons from conversations, builds PR rollups, identifies architectural decisions buried in implementation work, routes new material, and checks citations.
+A nightly run gathers new evidence and compiles it. The ingest half collects merged PRs, ADRs, work requests, watched documents, and meaningful AI conversations, and refreshes compact summaries of what is active now. The compile half turns pending evidence into useful knowledge. It updates the page for each work request, extracts durable lessons from conversations, builds PR rollups, identifies architectural decisions buried in implementation work, routes new material, and checks citations.
 
 A weekly lint looks for decay: broken references, stale claims, contradictions, orphaned pages, and gaps between Raw evidence and the Wiki’s current story.
 
@@ -195,7 +195,7 @@ Traditional documentation treats these as separate worlds. The Vault treats them
 
 *Product can follow a decision forward into what shipped and how it behaved. Engineering can follow an implementation backward into the intent and constraints that shaped it.*
 
-The product requirement can link to the decision that shaped it. The decision can link to the Jira story. The story can link to the relevant system context, implementation conversation, pull request, and resulting architectural decision. Later, a customer question or incident can travel that chain in either direction.
+The product requirement can link to the decision that shaped it. The decision can link to the work request. The work request can link to the relevant system context, implementation conversation, pull request, and resulting architectural decision. Later, a customer question or incident can travel that chain in either direction.
 
 This changes the relationship between product and engineering.
 
@@ -206,7 +206,7 @@ It also gives product a way to interrogate implementation without starting from 
 - What did we actually ship?
 - Which requirement changed during implementation?
 - What constraint forced that trade-off?
-- Which open stories depend on the same assumption?
+- Which open work requests depend on the same assumption?
 - Where does current behavior diverge from the PRD?
 
 For engineering, those same links restore the “why” at the moment it matters. The developer and their AI agent do not receive a request stripped of its history. They can begin with the product intent, relevant decisions, system boundaries, prior implementations, known pitfalls, and current repository state already connected.
@@ -217,7 +217,7 @@ The handoff becomes a feedback loop.
 
 Architecture diagrams explain the system, but the experience is much simpler. Ask a question in the environment where you already work. The agent starts with focused Vault context, follows the evidence chain, verifies the current code, and answers with sources.
 
-![An illustrative Claude Code terminal conversation. A user asks whether the retry behavior from a payment recovery PRD shipped. The agent traces the PRD through a decision, story, pull request, code, and tests, then reports that it shipped with an intentional scope change and cites each source.](/blogContent/bridging-the-gap/vault-claude-code-example.svg)
+![An illustrative Claude Code terminal conversation. A user asks whether the retry behavior from a payment recovery PRD shipped. The agent traces the PRD through a decision, work request, pull request, code, and tests, then reports that it shipped with an intentional scope change and cites each source.](/blogContent/bridging-the-gap/vault-claude-code-example.svg)
 
 *An illustrative exchange, using fictional names and identifiers. The important part is the shape of the answer: product intent, the decision that changed it, the implementation that followed, verification in the current code, and a confidence level backed by sources.*
 
@@ -246,7 +246,7 @@ The interface changes. The memory does not.
 
 A decision captured by product in Slack can become context in a developer’s next coding session. The resulting implementation and PR discussion can flow back into the same knowledge chain. Product gains visibility into what the system became; engineering retains the intent that made the change necessary.
 
-No one has to copy the same explanation from Slack to Jira to a README to an AI prompt and hope it survives.
+No one has to copy the same explanation from Slack to a work request to a README to an AI prompt and hope it survives.
 
 That is the bridge.
 
