@@ -155,9 +155,7 @@ export default function About() {
           </div>
           <div className={styles.publicGrid}>
             <article className={styles.feature}>
-              <p className={styles.cardType}>
-                Project with an open source starter
-              </p>
+              <p className={styles.cardType}>Project · open source starter</p>
               <h3>The Vault</h3>
               <p>
                 A second brain for me and my coding agents. I ask it why
@@ -169,7 +167,7 @@ export default function About() {
                   <a>Explore The Vault</a>
                 </Link>
                 <Link href="/blog/rules-at-the-edit" legacyBehavior>
-                  <a>See the coding example</a>
+                  <a>Read Rules at the Edit</a>
                 </Link>
               </div>
             </article>

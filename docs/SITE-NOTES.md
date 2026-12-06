@@ -19,7 +19,9 @@ When an open item is done, delete it from the list and mention it in the log.
   behind each number, next to the number, on the home page, `/coding-agents`,
   and in the essays. The accepted-change difference (11 vs 16 of 24 runs) is
   small at that size, so keep its caveat prominent and lead with the cost and
-  serious-bug results where the evidence is stronger.
+  serious-bug results where the evidence is stronger. The rule-routing test now
+  shows its counts (20 of 21 vs 16 of 21 runs, seven practice tasks) on the
+  home page and `/coding-agents`.
 - **Publish the full blind-study method.** The study essay describes the replay,
   answer removal, and blinding. Add more detail about sampling and scoring when
   it is ready to share.
@@ -54,6 +56,16 @@ When an open item is done, delete it from the list and mention it in the log.
   once the Vault was in use and under evaluation, and they belong in "Rules at
   the Edit." Summary cards on five pages use one concrete sentence instead of
   "relevant guidance."
+- Plain words everywhere else the Vault appears. The home page, coding agents
+  page, résumé, AI engineering page, projects intro, and the context-system
+  essay's definition and description now say what it does (answers questions
+  with sources, shows the agent a rule when it edits a covered file) instead of
+  "memory layer," "ontology layer," or "source-grounded context system." The
+  coding agents page gains an illustrative example of a rule filed for a group
+  of repositories reaching another repository in the group.
+- New social card for the Vault pages: the two jobs side by side, each with a
+  small example, in the site's dark colors. Links to the edit-hook essay now
+  read "Read Rules at the Edit."
 
 ### 2026-11-24: the Vault path as one system
 

@@ -77,8 +77,9 @@ export default function AiEngineering() {
               <span>02</span>
               <h3>Context for coding agents</h3>
               <p>
-                Domain knowledge filed where it applies and delivered at the
-                moment of the edit, proven with blind A/B tests.
+                A second brain that answers questions about past decisions and
+                shows the agent a team rule when it edits a file the rule
+                covers. Tested with blind A/B replays of real work.
               </p>
             </article>
             <article>
@@ -122,7 +123,7 @@ export default function AiEngineering() {
                   <a>Proving its value</a>
                 </Link>
                 <Link href="/blog/rules-at-the-edit" legacyBehavior>
-                  <a>See the coding example</a>
+                  <a>Read Rules at the Edit</a>
                 </Link>
               </div>
             </article>

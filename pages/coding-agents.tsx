@@ -51,9 +51,8 @@ export default function CodingAgents() {
           <p className={styles.lede}>
             Claude Code knows how to program. It doesn&apos;t know why your
             system is shaped the way it is, which decisions are settled, or
-            which mistakes already hurt you. I built a knowledge layer that
-            tells it, and proved the difference with blind tests on real work
-            requests.
+            which mistakes already hurt you. I built the Vault to tell it, and
+            tested the difference with blind replays of real work requests.
           </p>
         </header>
 
@@ -97,7 +96,7 @@ export default function CodingAgents() {
             </p>
             <div className={styles.links}>
               <a href="/blog/rules-at-the-edit">
-                How rules at the edit work <Next />
+                Read Rules at the Edit <Next />
               </a>
             </div>
           </div>
@@ -189,16 +188,18 @@ export default function CodingAgents() {
           </h2>
           <p className={styles.sectionLede}>
             Knowledge tends to be filed where it was learned, so a rule learned
-            on one project never reaches the other repositories it applies to. I
-            solved it at the system level with the first four steps of Jessica
-            Talisman&apos;s ontology pipeline.
+            on one project often doesn&apos;t reach the other repositories it
+            applies to. I tested a fix built from the first four steps of
+            Jessica Talisman&apos;s ontology pipeline: shared terms, metadata on
+            every page, a map of which repositories belong to which group, and
+            alternate names.
           </p>
           <div className={styles.stepGrid}>
             <article className={styles.card}>
               <h3>1 · Vocabulary</h3>
               <p className={styles.cardBody}>
-                One ID and one sourced definition per term. A concept needs two
-                pages about it before it counts.
+                Each term gets one ID and one definition with a source. A term
+                gets an entry only once two or more pages are about it.
               </p>
             </article>
             <article className={styles.card}>
@@ -212,7 +213,7 @@ export default function CodingAgents() {
               <h3>3 · Taxonomy</h3>
               <p className={styles.cardBody}>
                 Repositories roll up to teams and platform groups, so a rule for
-                a group reaches every repository in it.
+                a group is filed for every repository in it.
               </p>
             </article>
             <article className={styles.card}>
@@ -223,16 +224,29 @@ export default function CodingAgents() {
               </p>
             </article>
           </div>
+          <div className={`${styles.panel} ${styles.example}`}>
+            <p className={styles.panelLabel}>Illustrative example</p>
+            <p className={styles.cardBody}>
+              In payments-api, I learn that production values come from the
+              config service, not from config/prod.json. I file the rule for the
+              payments group, which also holds billing-api. Later, an agent
+              working in billing-api gets the same rule, though I learned it in
+              payments-api.
+            </p>
+          </div>
           <div className={styles.figureRow}>
             <p className={styles.bigFigure}>
               95% <span>vs 76%</span>
             </p>
             <p>
-              Agents read the right rule before their first edit, with the
-              pipeline vs without, on rules filed far from the code they govern.
-              This rule-routing experiment used the first four stages. A later
-              Vault pilot models concepts and evidence-linked claims; whether
-              richer graph infrastructure is needed remains an open question.
+              Agents read the right rule before their first edit in 20 of 21
+              runs with these four steps, against 16 of 21 without them. The
+              test used seven practice tasks built for it, with each rule filed
+              far from the code it governs. Beyond these four steps, a separate
+              pilot defines kinds of claim, such as what a source recommended,
+              what the Vault inferred, and what an owner decided. Its records
+              are Markdown files with a small graph view built from them.
+              I&apos;ll add a graph database only if a real question needs one.
             </p>
           </div>
           <div className={styles.links}>

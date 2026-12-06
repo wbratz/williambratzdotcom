@@ -49,10 +49,10 @@ const problems = [
   },
   {
     name: "Missing",
-    problem: "The one rule or past decision that would have changed the answer",
-    fix: "Deliver knowledge at the moment it applies",
-    body: "A memory layer that files every rule where it’s needed and hands it to the agent the instant it touches the code that rule covers.",
-    receipt: "right rule read first · 95% of runs",
+    problem: "The rule for the code being changed never reaches the agent",
+    fix: "Deliver the rule at the moment it applies",
+    body: "Each rule is attached to the files it covers. When the agent edits one of them, a hook shows it the rule with the edit result, so it can fix the change before review.",
+    receipt: "rule followed in 6 of 8 runs · 0 of 8 without · two tasks",
   },
 ];
 
@@ -293,9 +293,12 @@ export default function Home({ featuredPosts }: HomeProps) {
                 something that already exists. Without it, none did.
               </li>
               <li>
-                An ontology layer files each rule where it applies. Agents read
-                the right rule before their first edit 95% of the time, vs 76%
-                without it.
+                Four filing steps record which repositories each rule applies
+                to, so a rule for a group is filed for every repository in it,
+                not only the one where it was learned. On seven practice tasks
+                built for the test, with rules filed far from the code they
+                govern, agents read the right rule before their first edit in 20
+                of 21 runs with those steps, against 16 of 21 without them.
               </li>
             </ul>
             <div className={styles.links}>
@@ -421,7 +424,7 @@ export default function Home({ featuredPosts }: HomeProps) {
                   Explore The Vault <Next />
                 </a>
                 <a href="/blog/rules-at-the-edit">
-                  See the coding example <Next />
+                  Read Rules at the Edit <Next />
                 </a>
               </div>
             </article>
