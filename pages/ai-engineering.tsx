@@ -110,9 +110,9 @@ export default function AiEngineering() {
               <p className={styles.cardType}>Knowledge infrastructure</p>
               <h3>The Vault</h3>
               <p>
-                Keep project decisions and the reasons behind them. Ask why
-                something was built a certain way, or give your coding assistant
-                the relevant guidance while it works.
+                A second brain for me and my coding agents. I ask it why
+                something was built the way it was, and it hands my agent the
+                team’s rule when the agent edits a file that rule covers.
               </p>
               <div className={styles.cardLinks}>
                 <Link href="/projects/vault" legacyBehavior>

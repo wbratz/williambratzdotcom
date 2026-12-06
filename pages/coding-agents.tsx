@@ -61,10 +61,19 @@ export default function CodingAgents() {
           <p className={styles.label}>The Vault</p>
           <h2 id="vault-title">A memory my agents and I keep together</h2>
           <p className={styles.sectionLede}>
-            The Vault keeps project decisions and the reasons behind them. I use
-            it to look up past decisions and give my coding assistants relevant
-            guidance while they work.
+            A second brain for me and my coding agents. I ask it why something
+            was built the way it was, and it hands my agent the team’s rule when
+            the agent edits a file that rule covers.
           </p>
+          <div className={styles.statRow}>
+            <p>
+              <strong>97% leaner</strong> startup context: agents get a map, not
+              the pages
+            </p>
+            <p>
+              <strong>13k lines</strong> of Python, <strong>900+</strong> tests
+            </p>
+          </div>
           <div className={styles.links}>
             <a href="/projects/vault">
               Explore The Vault <Next />
@@ -80,11 +89,11 @@ export default function CodingAgents() {
             <p className={styles.label}>Rules at the edit</p>
             <h2 id="edit-title">Deliver the rule at the moment it applies</h2>
             <p className={styles.sectionLede}>
-              I asked an assistant to add a production timeout. It put the value
-              in a settings file, even though the team kept production values in
-              a separate service. The edit hook matches the file and returns the
-              rule alongside the tool result so the assistant can correct the
-              change before review.
+              A work request rarely contains a question, so an agent doesn’t
+              know which rule to look up. Each rule is attached to the files it
+              covers. When the agent edits one of them, a hook returns the rule
+              with the edit result, and the agent can fix the change before
+              review.
             </p>
             <div className={styles.links}>
               <a href="/blog/rules-at-the-edit">
@@ -97,13 +106,11 @@ export default function CodingAgents() {
             <div className={styles.statGrid}>
               <div className={styles.stat}>
                 <p className={styles.statValue}>0 → 6</p>
-                <p className={styles.statText}>
-                  of 8 implementations done to standard
-                </p>
+                <p className={styles.statText}>of 8 runs followed the rule</p>
               </div>
               <div className={styles.stat}>
                 <p className={styles.statValue}>0 → 5</p>
-                <p className={styles.statText}>of 8 accepted as is</p>
+                <p className={styles.statText}>of 8 changes accepted as is</p>
               </div>
             </div>
           </div>
@@ -266,7 +273,7 @@ export default function CodingAgents() {
             <a href="/projects/vault">
               The Vault overview <Next />
             </a>
-            <a href="/projects/vault#adoption-title">
+            <a href="/projects/vault#start">
               Start with one project <Next />
             </a>
           </div>

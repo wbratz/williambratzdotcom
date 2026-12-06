@@ -160,9 +160,9 @@ export default function About() {
               </p>
               <h3>The Vault</h3>
               <p>
-                The Vault keeps project decisions and the reasons behind them.
-                People can look up those decisions, and coding assistants can
-                use the relevant guidance while they work.
+                A second brain for me and my coding agents. I ask it why
+                something was built the way it was, and it hands my agent the
+                team’s rule when the agent edits a file that rule covers.
               </p>
               <div className={styles.cardLinks}>
                 <Link href="/projects/vault" legacyBehavior>

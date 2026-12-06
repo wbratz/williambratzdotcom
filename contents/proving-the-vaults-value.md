@@ -54,7 +54,7 @@ In a separate [Rules at the Edit trial](/blog/rules-at-the-edit#what-happened), 
 - **0 of 8 to 6 of 8** changes followed the rule.
 - **0 of 8 to 5 of 8** changes would pass review as is.
 
-The trial shows how the hook helped on those two tasks. The table above is from the broader Vault study.
+These two numbers come from that trial alone. The results table earlier in this post comes from the broader study.
 
 ## Tuning the workflow
 
@@ -66,4 +66,4 @@ The whole study cost under $500 in model time.
 
 ## Try it
 
-Start with [one project and one decision](/projects/vault#adoption-title), or read [Rules at the Edit](/blog/rules-at-the-edit) to see how a saved decision reaches the assistant during a change.
+Start with [one project and one decision](/projects/vault#start), or read [Rules at the Edit](/blog/rules-at-the-edit) to see how a saved decision reaches the assistant during a change.

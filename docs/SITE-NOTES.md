@@ -23,12 +23,12 @@ When an open item is done, delete it from the list and mention it in the log.
 - **Publish the full blind-study method.** The study essay describes the replay,
   answer removal, and blinding. Add more detail about sampling and scoring when
   it is ready to share.
-- **One real, redacted artifact on `/projects/vault`.** The overview describes
-  a real example in prose. Show a source file with its origin and date, the
+- **One real, redacted artifact on `/projects/vault`.** Today every example is
+  fictional. Show a source file with its origin and date, the
   compiled page with citations, and one log entry, with names removed.
-- **Who it is for, what it costs, when it does not help.** Add a short section on
-  a person, a team, and an organization, each with a first step and a running
-  cost.
+- **What it costs.** The Vault overview now says who it is for and when it
+  will not help. It still has no running cost for a person, a team, or an
+  organization. Add one when there is a measured number to publish.
 - **Voice pass on `bridging-the-gap`.** Cut the rhythm tics: stacked "Not X. Not
   Y." lines, one-sentence paragraphs used as punchlines, and the closing triad.
 - **Visual fixes seen in review.** The blog index thumbnail crops the banner
@@ -39,13 +39,21 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Log
 
-### 2026-12-05: what to do with a Vault
+### 2026-12-06: what the Vault does, in two jobs
 
-- The overview starts with a production-timeout example and shows how to look up
-  decisions, apply them during a change, and keep guidance current. Setup links
-  explain the public starter and the separate edit hook.
-- The worked example and blind results are the main follow-up reads. The system
-  map, origin essay, and design essay give readers more technical depth.
+- The overview answers a newcomer's questions in order: what it is (a second
+  brain for you and your coding agents), what you would use it for (answering
+  questions about past work, and getting the agent to follow your rules), how
+  you would use it (ask, give the agent the usual work, keep feeding it),
+  whether it helps (the published study numbers), how it works (sources,
+  nightly wiki, short index, rules matched to files), when it will not help,
+  and how to start. That follows the usual order for a project overview: what
+  and for whom, the problem, an example, evidence, mechanism, limits, then a
+  first step.
+- The overview no longer opens with a failure story. Those failures came later,
+  once the Vault was in use and under evaluation, and they belong in "Rules at
+  the Edit." Summary cards on five pages use one concrete sentence instead of
+  "relevant guidance."
 
 ### 2026-11-24: the Vault path as one system
 

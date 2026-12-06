@@ -143,10 +143,7 @@ export default function Home({ featuredPosts }: HomeProps) {
             <figcaption>
               The edit brings a saved rule into the session, so the agent can
               correct the change before review.{" "}
-              <a href="/projects/vault#example-title">
-                See how The Vault helps
-              </a>
-              .
+              <a href="/projects/vault#use">See how The Vault helps</a>.
             </figcaption>
           </figure>
         </section>
@@ -187,7 +184,7 @@ export default function Home({ featuredPosts }: HomeProps) {
             <div className={styles.stat}>
               <p className={styles.statValue}>0 → 6 of 8</p>
               <p className={styles.statText}>
-                Implementations that followed the rule in a separate{" "}
+                Runs that followed the rule in a separate{" "}
                 <span className={styles.highlight}>edit-hook trial</span> on two
                 tasks.
               </p>
@@ -415,9 +412,9 @@ export default function Home({ featuredPosts }: HomeProps) {
             >
               <h3>The Vault</h3>
               <p className={styles.cardBody}>
-                Keep project decisions and the reasons behind them. Ask why
-                something was built a certain way, or give your coding assistant
-                the relevant guidance while it works.
+                A second brain for me and my coding agents. I ask it why
+                something was built the way it was, and it hands my agent the
+                team’s rule when the agent edits a file that rule covers.
               </p>
               <div className={styles.cardLinks}>
                 <a href="/projects/vault">

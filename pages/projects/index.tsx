@@ -45,9 +45,9 @@ export default function Projects() {
               <p className={styles.projectType}>Knowledge infrastructure</p>
               <h2>The Vault</h2>
               <p>
-                The Vault keeps project decisions and the reasons behind them.
-                Ask why something works the way it does, or give your coding
-                assistant the relevant guidance while it makes a change.
+                A second brain for me and my coding agents. I ask it why
+                something was built the way it was, and it hands my agent the
+                team’s rule when the agent edits a file that rule covers.
               </p>
               <div className={styles.actions}>
                 <Link href="/projects/vault">Explore The Vault</Link>
