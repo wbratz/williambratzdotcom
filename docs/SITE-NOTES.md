@@ -20,8 +20,8 @@ When an open item is done, delete it from the list and mention it in the log.
   and in the essays. The accepted-change difference (11 vs 16 of 24 runs) is
   small at that size, so keep its caveat prominent and lead with the cost and
   serious-bug results where the evidence is stronger. The rule-routing test now
-  shows its counts (20 of 21 vs 16 of 21 runs, seven practice tasks) on the
-  home page and `/coding-agents`.
+  shows its counts (20 of 21 vs 16 of 21 runs, seven practice tasks) on
+  `/coding-agents`.
 - **Publish the full blind-study method.** The study essay describes the replay,
   answer removal, and blinding. Add more detail about sampling and scoring when
   it is ready to share.
@@ -39,10 +39,31 @@ When an open item is done, delete it from the list and mention it in the log.
 - **System map framing and checks.** The map's scene heading and meta
   description still use the general framing, and `/projects/vault/path/` is not
   in the accessibility suite.
+- **Evidence for the big picture.** The overview says the Vault brings plans
+  and standards to the agent so a change doesn't pull away from what you're
+  building. The only published evidence is the pushback result (0 of 8 vs 9 of
+  16 runs) and fit with the codebase (3.4 vs 4.0 of 5). Claim more only when it
+  is measured.
 - **Untested claim in "Rules at the Edit".** What an agent does when the code
   contradicts a rule it was just handed. The essay says this is unmeasured.
 
 ## Log
+
+### 2026-12-07: the Vault described from its goal
+
+- One definition everywhere: the Vault gives your coding agent the right
+  information to make the right decision. It keeps what you learned, decided,
+  and are building toward, and brings it to the agent when a decision comes up.
+  The goal is a task that finishes without stopping to ask you. The site states
+  that as the goal and claims only what is measured.
+- The overview's "Two jobs" became four cards: a second brain, it learns from
+  your sessions, the right context at the right time, and it checks itself
+  while a person approves what matters. Each card links to its own part of "How
+  does it work?", which says how and why and links on to an essay section.
+- The home page keeps its four problem cards, since three are about production
+  agents, and each now links to the page that explains its fix. The home
+  Coding agents section lists the four Vault cards. New social card with the
+  four cards.
 
 ### 2026-12-06: the Vault essay and system map, in concrete steps
 

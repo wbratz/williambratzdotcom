@@ -58,11 +58,11 @@ export default function CodingAgents() {
 
         <section className={styles.section} aria-labelledby="vault-title">
           <p className={styles.label}>The Vault</p>
-          <h2 id="vault-title">A memory my agents and I keep together</h2>
+          <h2 id="vault-title">The right information for each decision</h2>
           <p className={styles.sectionLede}>
-            A second brain for me and my coding agents. I ask it why something
-            was built the way it was, and it hands my agent the team’s rule when
-            the agent edits a file that rule covers.
+            A second brain for my coding agents. It keeps what we learned,
+            decided, and are building toward, and brings it to the agent when a
+            decision comes up, so the agent can make the right call.
           </p>
           <div className={styles.statRow}>
             <p>

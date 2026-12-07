@@ -2,7 +2,7 @@
 title: "When the Map Starts Learning: Building a Shared Memory for Humans and AI"
 slug: bridging-the-gap
 date: 2026-07-27
-updated: 2026-12-06
+updated: 2026-12-07
 description: What happens when documentation stops being a destination and becomes living context for product, engineering, and AI.
 photo: "./blogContent/bridging-the-gap/learning-map-system.svg"
 banner: "../blogContent/bridging-the-gap/learning-map-system.svg"
@@ -109,7 +109,7 @@ That is the experiment behind The Vault.
 
 ## The Vault
 
-The Vault does two jobs, and the [Vault overview](/projects/vault) shows both in practice. You ask it about past work, such as why checkout only retries twice, and get an answer that links to its sources. And when your coding agent edits a file that one of your team’s rules covers, the Vault shows the agent that rule right after the edit, so the agent can fix the change before you review it.
+The Vault’s job is to give your coding agent the right information to make the right decision. You can ask it about past work, such as why checkout only retries twice, and get an answer that links to its sources. And when your coding agent edits a file that one of your team’s rules covers, the Vault shows the agent that rule right after the edit, so the agent can fix the change before you review it. The [Vault overview](/projects/vault) shows what it does and how.
 
 The Vault began as my implementation of the LLM Wiki pattern for real engineering work. It is a persistent, git-backed knowledge system built from plain Markdown and a Python automation engine. [I now describe its broader job as a context system](/blog/vault-context-system): modeling what applies, serving it during work, and checking whether it helped.
 
