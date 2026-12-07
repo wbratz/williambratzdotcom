@@ -33,11 +33,11 @@ export default function Projects() {
           <p className={styles.eyebrow}>Selected projects</p>
           <h1>Systems that make AI more useful in the real world</h1>
           <p>
-            AI tools I built: a second brain for me and my coding agents,
-            plugins that let an agent work through sources bigger than its
-            context window, and a daily AI news digest. Two smaller projects are
-            here too: a planning-poker room for teams and an interactive look at
-            how unique a GUID is.
+            AI tools I built: a second brain for my coding agents, plugins that
+            let an agent work through sources bigger than its context window,
+            and a daily AI news digest. Two smaller projects are here too: a
+            planning-poker room for teams and an interactive look at how unique
+            a GUID is.
           </p>
         </header>
 
@@ -47,9 +47,9 @@ export default function Projects() {
               <p className={styles.projectType}>Knowledge infrastructure</p>
               <h2>The Vault</h2>
               <p>
-                A second brain for me and my coding agents. I ask it why
-                something was built the way it was, and it hands my agent the
-                team’s rule when the agent edits a file that rule covers.
+                A second brain for my coding agents. It keeps what we learned,
+                decided, and are building toward, and brings it to the agent
+                when a decision comes up, so the agent can make the right call.
               </p>
               <div className={styles.actions}>
                 <Link href="/projects/vault">Explore The Vault</Link>

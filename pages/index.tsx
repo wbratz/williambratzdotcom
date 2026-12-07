@@ -28,31 +28,39 @@ const formatDate = (date: string) =>
 const problems = [
   {
     name: "Too slow",
+    agent: "production agents",
     problem: "Context arrives after the user stopped waiting",
     fix: "Have it ready before it’s asked for",
     body: "I predict the context an agent will need and load it ahead of time, with priority lanes so background loading can’t crowd out a live conversation.",
     receipt: "−65% retrieval latency · identical answers",
+    href: "/production-agents#fast",
   },
   {
     name: "Too much",
+    agent: "production agents",
     problem: "Bloat buries the signal and burns money",
     fix: "Trace every token to its source",
     body: "I find out what the model actually receives before cutting anything, so the savings come from real waste instead of guesses.",
     receipt: "99%+ of a runaway request traced to one cause",
+    href: "/production-agents#lean",
   },
   {
     name: "Wrong",
+    agent: "production agents",
     problem: "The agent sends the question to the wrong tool",
     fix: "Route questions to the right tool",
     body: "A wrong tool can produce a plausible, wrong answer. I make routing measurable, so changes to a tool, prompt, or model can be checked against example questions before a customer finds the mistake.",
     receipt: "routing measurable across every tool",
+    href: "/production-agents#right",
   },
   {
     name: "Missing",
+    agent: "coding agents",
     problem: "The rule for the code being changed never reaches the agent",
     fix: "Deliver the rule at the moment it applies",
     body: "Each rule is attached to the files it covers. When the agent edits one of them, a hook shows it the rule with the edit result, so it can fix the change before review.",
     receipt: "rule followed in 6 of 8 runs · 0 of 8 without · two tasks",
+    href: "/projects/vault#deliver",
   },
 ];
 
@@ -206,12 +214,17 @@ export default function Home({ featuredPosts }: HomeProps) {
             {problems.map((item) => (
               <li key={item.name}>
                 <div>
-                  <p className={styles.cardTag}>{item.name}</p>
+                  <p className={styles.cardTag}>
+                    {item.name} · {item.agent}
+                  </p>
                   <p className={styles.cardProblem}>{item.problem}</p>
                 </div>
                 <div>
                   <h3>{item.fix}</h3>
                   <p className={styles.cardBody}>{item.body}</p>
+                  <a className={styles.textLink} href={item.href}>
+                    How it works <Next />
+                  </a>
                 </div>
                 <p className={styles.cardProof}>{item.receipt}</p>
               </li>
@@ -289,16 +302,28 @@ export default function Home({ featuredPosts }: HomeProps) {
             </p>
             <ul className={styles.bulletList}>
               <li>
-                Agents with the Vault push back on work requests that ask for
-                something that already exists. Without it, none did.
+                <a href="/projects/vault#remember">A second brain.</a> Notes,
+                decisions, and past work in one searchable place, every claim
+                linked to its source.
               </li>
               <li>
-                Four filing steps record which repositories each rule applies
-                to, so a rule for a group is filed for every repository in it,
-                not only the one where it was learned. On seven practice tasks
-                built for the test, with rules filed far from the code they
-                govern, agents read the right rule before their first edit in 20
-                of 21 runs with those steps, against 16 of 21 without them.
+                <a href="/projects/vault#learn">It learns from sessions.</a>{" "}
+                Each night it pulls the decisions and lessons out of the day’s
+                AI coding sessions.
+              </li>
+              <li>
+                <a href="/projects/vault#deliver">
+                  The right context at the right time.
+                </a>{" "}
+                A short map of standards and what’s active now when a session
+                starts, and a team rule when the agent edits a file it covers.
+              </li>
+              <li>
+                <a href="/projects/vault#approve">
+                  It checks itself, and you approve what matters.
+                </a>{" "}
+                Low-risk pages update on their own. Standards and decisions wait
+                for a person.
               </li>
             </ul>
             <div className={styles.links}>
@@ -415,9 +440,9 @@ export default function Home({ featuredPosts }: HomeProps) {
             >
               <h3>The Vault</h3>
               <p className={styles.cardBody}>
-                A second brain for me and my coding agents. I ask it why
-                something was built the way it was, and it hands my agent the
-                team’s rule when the agent edits a file that rule covers.
+                A second brain for my coding agents. It keeps what we learned,
+                decided, and are building toward, and brings it to the agent
+                when a decision comes up, so the agent can make the right call.
               </p>
               <div className={styles.cardLinks}>
                 <a href="/projects/vault">

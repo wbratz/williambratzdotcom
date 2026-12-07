@@ -17,171 +17,177 @@ export const vaultStages: VaultStage[] = [
   {
     short: "Sources",
     role: "Files, code, sessions",
-    title: "Work leaves evidence",
+    title: "A session proposes a cap on retries",
     status: "built",
     summary:
-      "Decisions, conversations, code changes, notes, and agent sessions are the material the Vault can learn from.",
+      "While fixing an outage, an engineer and a coding agent propose that a service retry a failed call at most three times. The session keeps their reasons. The service’s owner hasn’t approved the cap yet. Sessions like this, along with decisions, conversations, notes, and code changes, are what the Vault learns from.",
     details: [
-      "A source records what happened or what someone said. It does not automatically establish that the claim is current or true everywhere.",
-      "Origin, date, and access limits matter because the next reader needs to know whose perspective the record contains.",
+      "A source shows what happened or what someone said. It doesn’t prove that the claim is still true, or true everywhere.",
+      "Where a source came from, when, and who may see it all matter. The next reader needs to know whose view the record holds.",
     ],
-    handoff: "A selected source enters a controlled intake path.",
-    example: "An agent session records why retries were capped in a service.",
+    handoff:
+      "The session goes to intake, which checks it before any agent can read it.",
+    example:
+      "Their reason, as recorded: each extra retry adds load to a downstream service that is already failing.",
     boundary:
-      "The scene uses generic examples; it does not expose private Vault records.",
+      "These are made-up examples. The map doesn’t show private Vault records.",
   },
   {
     short: "Intake",
     role: "Privacy and routing gate",
-    title: "Intake sets the boundary",
+    title: "The session is checked and filed by service",
     status: "built",
     summary:
-      "Before a source becomes agent-readable memory, the Vault routes it, applies exclusions, and records its provenance.",
+      "Before any agent can read the retry session, the Vault checks that it’s allowed in. Every source passes this gate, which records where it came from and decides where it belongs.",
     details: [
-      "Consent and privacy checks decide what can be processed or published. Source authority decides which pages an agent may change.",
-      "Keeping this gate visible prevents a useful summary from quietly becoming an authorized decision.",
+      "Privacy and consent checks decide what can be processed or published.",
+      "How much authority a source carries decides which pages an agent may change because of it.",
     ],
-    handoff: "Accepted material is preserved as inspectable Raw evidence.",
-    example: "The session is filtered and routed to the service's scope.",
+    handoff:
+      "The accepted session is saved as raw evidence that people and agents can inspect.",
+    example:
+      "The retry session is filed under the service it’s about, with its date and origin attached.",
     boundary:
-      "A model verdict alone does not authorize publication or policy changes.",
+      "Filing the session doesn’t approve the cap. This gate stays visible so a useful summary can’t quietly become an authorized decision, and a model’s verdict alone can’t authorize publishing or a policy change.",
   },
   {
     short: "Raw",
     role: "Evidence archive",
-    title: "Raw evidence stays inspectable",
+    title: "The original session is kept as written",
     status: "built",
     summary:
-      "The original record remains separate from the Vault's later interpretation of it.",
+      "The Vault stores the retry session exactly as it was, separate from anything it later writes about it. A person or agent can open it and read what was actually said.",
     details: [
-      "Raw is append-only. A later correction or disagreement adds evidence instead of rewriting the earlier record.",
-      "Claims in the readable wiki can point back to passages a person or agent can inspect.",
+      "Claims in the wiki can link to the exact passage, so a person or agent can check them.",
+      "The session keeps its date and origin, so a reader can tell when and where it was said.",
     ],
-    handoff: "The compiler reads sources and proposes cited synthesis.",
+    handoff:
+      "A compile step reads new sources and drafts wiki pages that cite them.",
     example:
-      "The original discussion stays available with its date and origin.",
+      "Raw is only ever added to. If the owner later raises the cap to five, that becomes new evidence, and the original session stays as it was.",
     boundary:
-      "A matching quote proves the words were present, not that a conclusion follows.",
+      "A matching quote proves the words were said, not that the conclusion follows from them.",
   },
   {
     short: "Wiki",
     role: "Cited knowledge pages",
-    title: "The wiki turns records into a map",
+    title: "The owner approves the retry rule",
     status: "built",
     summary:
-      "Focused pages connect decisions, constraints, patterns, and open disagreements to their source evidence.",
+      "The compile step drafts a wiki page from the session, and the service’s owner approves the cap. The page then states the rule, why it exists, and where it applies, with a link back to the session.",
     details: [
-      "A model helps extract and connect material. Code writes and checks the files, citations, and indexes.",
-      "A cited page may still be information rather than usable knowledge. The reader must understand the relationship, scope, and uncertainty behind a conclusion.",
+      "A model helps pull out and connect the material. Code writes and checks the files, citations, and indexes.",
+      "A cited page isn’t automatically usable knowledge. The reader still has to see how the rule connects to the service, where it stops applying, and how certain it is.",
     ],
     handoff:
-      "Pages and claims provide the material for a more precise meaning model.",
+      "The page and its claims feed the next step, which pins down what each term means.",
     example:
-      "A page states the retry rule, why it exists, and where it applies.",
+      "Like every wiki page, it ties the decision, its limits, and any open disagreement to the sources behind them.",
     boundary:
-      "The wiki is a maintained interpretation; the source remains available for review.",
+      "The page is the Vault’s maintained reading of the session. The session stays available to check it against.",
   },
   {
     short: "Ontology",
     role: "Terms and relationships",
-    title: "The ontology pipeline sharpens meaning",
+    title: "The rule is linked to its service and owner",
     status: "pilot",
     summary:
-      "Terms, claim types, and relationships make it clearer what a page means and where its rules apply.",
+      "In a local pilot, the retry rule becomes a claim with a stated scope, linked to the service it governs, the failure it guards against, and who has the authority to change it. Defined terms and links that name each relationship make it easier to see what a page means and where its rules apply.",
     details: [
-      "Talisman's progression moves through vocabulary, metadata, taxonomy, thesaurus, ontology, and knowledge graph. The stages are a design guide, not six services already running in the Vault.",
-      "The local pilot records stable concepts, scoped claims, and typed semantic and evidential links. It keeps an author's recommendation distinct from an owner decision.",
+      "The design follows Talisman’s progression: vocabulary, metadata, taxonomy, thesaurus, ontology, and knowledge graph. Those stages guide the design. They aren’t six services already running in the Vault.",
+      "The pilot records stable concepts, scoped claims, and typed links that say how two things relate or what evidence supports a claim.",
     ],
     handoff:
-      "Reviewed terms and claims enrich the readable pages and derived views.",
+      "Reviewed terms and claims are added back to the readable pages and the views built from them.",
     example:
-      "The rule is linked to its service, failure mode, and decision authority.",
+      "The pilot also keeps the engineer’s suggestion to cap retries separate from the owner’s decision to adopt it.",
     boundary:
-      "Formal ontology and a dedicated graph service remain choices to justify with real questions.",
+      "A formal ontology or a dedicated graph service still has to earn its place by answering real questions.",
   },
   {
     short: "Storage",
     role: "Markdown and indexes",
-    title: "Markdown stays the working store",
+    title: "The retry page is saved and indexed",
     status: "built",
     summary:
-      "Readable Markdown files hold the current model; indexes, search, and a small graph view are derived from it.",
+      "The retry rule lives in a Markdown file a person can open and read. The indexes, search, and a small graph view are all built from those files.",
     details: [
-      "Small hot files and indexes give agents a cheap starting point. Deeper pages remain available without filling the first prompt.",
-      "The semantic pilot derives a graph view from reviewed records. A separate graph database would add a second representation to synchronize.",
+      "Small summary files and indexes give agents a cheap place to start. Deeper pages stay available without filling the first prompt.",
+      "The pilot builds its graph view from reviewed records. A separate graph database would be a second copy to keep in sync.",
     ],
-    handoff: "The storage layer supplies search and scoped entry points.",
+    handoff:
+      "Search and the indexes give agents a way in, narrowed to the service they’re working on.",
     example:
-      "The updated page stays readable while indexes point agents to it.",
+      "A short index entry points agents to the retry page, so they can find it without loading the whole page up front.",
     boundary:
-      "A graph view is a way to inspect connections, not a guarantee that the connections are correct.",
+      "A graph view helps you inspect connections. It doesn’t prove they’re correct.",
   },
   {
     short: "Retrieval",
     role: "Find the right pages",
-    title: "Retrieval finds the relevant neighborhood",
+    title: "A later retry task finds the rule",
     status: "built",
     summary:
-      "An agent begins with a small map, then searches by task, term, and scope before opening deeper evidence.",
+      "Weeks later, an agent is asked to change how the service handles failures. It starts from the small index, searches for retries in that service, finds the rule, and only then opens the session behind it.",
     details: [
-      "Concept labels and relationships can help a rule learned in one place reach another place where it applies.",
-      "Search probes test whether the right page is found. They do not prove that the final answer is supported or useful.",
+      "Search checks test whether the right page comes up. They don’t prove that the final answer is supported or useful.",
     ],
-    handoff: "Selected pages and rules become context for the current work.",
+    handoff:
+      "The pages and rules it picks become context for the current work.",
     example:
-      "A later task about retries finds the scoped rule and its evidence.",
-    boundary: "A top search hit is a route to evidence, not the answer itself.",
+      "If another service has the same overload problem, shared labels and links can help its tasks reach this rule too.",
+    boundary:
+      "A top search result is a route to evidence, not the answer itself.",
   },
   {
     short: "Serving",
     role: "Context to the agent",
-    title: "Context arrives during the work",
+    title: "The rule comes back with the edit result",
     status: "measured",
     summary:
-      "The Vault delivers the smallest applicable context when an agent can use it, including rules at the edit they govern.",
+      "The agent edits a file the retry rule covers. The edit goes through, and the result comes back with the rule attached, leaving out pages that don’t apply. The aim is the smallest context that applies, delivered when the agent can use it.",
     details: [
-      "The agent can follow a citation to the source, check current code, and keep a scoped rule out of unrelated work.",
-      "Blind coding runs measured the resulting changes, while a separate routing test measured whether distant rules were seen before the first edit.",
+      "The agent can follow the rule’s citation to the session, check the current code, and keep the rule out of unrelated work.",
+      "Blind coding runs measured the changes that resulted. A separate routing test measured whether rules stored far from the work were seen before the first edit.",
     ],
-    handoff: "The agent uses that context to produce an answer or change.",
+    handoff: "The agent uses what it was shown to write an answer or a change.",
     example:
-      "The agent gets the retry rule while changing the service and can check the resulting code against it.",
+      "If the edit removed the cap or raised it, the agent checks its change against the rule and fixes it.",
     boundary:
-      "The goal is applicable context, not every document in every prompt.",
+      "The goal is the context that applies, not every document in every prompt.",
   },
   {
     short: "Answer",
     role: "Result to the person",
-    title: "An answer reaches the person asking",
+    title: "The person gets the change and the reason",
     status: "output",
     summary:
-      "The agent returns an answer, recommendation, or software change. The Vault aims to make this visible result supportable from evidence.",
+      "The engineer gets the change back with the cap still in place, a short reason it’s there, and a link to the rule. The Vault aims to make any answer, recommendation, or change something you can check against evidence.",
     details: [
-      "A useful answer connects its conclusion to the evidence and scoped rules it used, and says where uncertainty remains.",
-      "For engineering work, the delivered change is the output. Its tests and review are evidence about the result, not a substitute for explaining the decision.",
+      "A useful answer ties its conclusion to the evidence and the rules it used.",
+      "For engineering work, the change itself is the output. Its tests and review are evidence about the result. They don’t replace explaining the decision.",
     ],
-    handoff:
-      "The output and its supporting trail become material for evaluation.",
-    example: "The person gets the change, its rationale, and the cited rule.",
+    handoff: "The result and the trail behind it become material for review.",
+    example:
+      "A good answer also says what it isn’t sure of, such as whether three is still the right number at today’s traffic.",
     boundary:
-      "Finding the right page does not guarantee that the answer or change is right.",
+      "Finding the right page doesn’t guarantee that the answer or change is right.",
   },
   {
     short: "Review",
     role: "Grade the result",
-    title: "Outcomes teach the next cycle",
+    title: "Search, answer, and change are each graded",
     status: "in-progress",
     summary:
-      "Retrieval, answer support, and the quality of the resulting work are graded as different questions.",
+      "Three questions are graded separately: did search find the retry page, does the evidence back the answer, and how good is the resulting change?",
     details: [
-      "Existing probes measure whether target pages are found; blind coding tests assess changes. Local answer pilots test narrower meaning distinctions.",
-      "A miss can call for a source correction, a clearer concept, a better route, or a different delivery moment. The feedback route returns to the wiki and semantic model.",
+      "Existing search checks measure whether the right pages are found, and blind coding tests grade the changes. Local pilots check narrower distinctions in answers, such as an engineer’s suggestion versus an owner’s decision.",
     ],
     handoff: "Corrections and new evidence feed the next compile and review.",
     example:
-      "Checks ask whether the rule was found and whether the change worked.",
+      "If the agent missed the rule, the fix might be a corrected source, a clearer term, a better search route, or showing the rule at a different moment. Fixes go back into the wiki and the semantic model.",
     boundary:
-      "The current compiler does not automatically prove that every generated claim follows from its citation.",
+      "The current compiler doesn’t automatically prove that every claim it writes follows from its citation.",
   },
 ];
 

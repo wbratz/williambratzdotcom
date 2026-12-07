@@ -487,6 +487,11 @@
   padding-top: 0.25rem;
 }
 
+.problemList .textLink {
+  display: inline-block;
+  margin-top: 0.75rem;
+}
+
 .stepGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -542,6 +547,18 @@
 
 .bulletList li + li {
   margin-top: 0.5rem;
+}
+
+.bulletList a {
+  color: var(--link-color);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border-color);
+  text-underline-offset: 0.22em;
+}
+
+.bulletList a:hover {
+  text-decoration-color: var(--link-color);
 }
 
 .links {

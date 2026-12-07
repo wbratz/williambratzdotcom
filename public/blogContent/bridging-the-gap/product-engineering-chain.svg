@@ -59,7 +59,7 @@
 
   <rect x="930" y="478" width="220" height="92" rx="16" class="box"/>
   <text x="1040" y="516" text-anchor="middle" class="head">What comes next?</text>
-  <text x="1040" y="543" text-anchor="middle" class="small">decision · story · correction</text>
+  <text x="1040" y="543" text-anchor="middle" class="small">decision · work request · fix</text>
 
   <path d="M280 524H334" class="flow"/>
   <path d="M570 524H624" class="flow"/>

@@ -155,12 +155,14 @@ export default function About() {
           </div>
           <div className={styles.publicGrid}>
             <article className={styles.feature}>
-              <p className={styles.cardType}>Project · open source starter</p>
+              <p className={styles.cardType}>
+                Project with an open source starter
+              </p>
               <h3>The Vault</h3>
               <p>
-                A second brain for me and my coding agents. I ask it why
-                something was built the way it was, and it hands my agent the
-                team’s rule when the agent edits a file that rule covers.
+                A second brain for my coding agents. It keeps what we learned,
+                decided, and are building toward, and brings it to the agent
+                when a decision comes up, so the agent can make the right call.
               </p>
               <div className={styles.cardLinks}>
                 <Link href="/projects/vault" legacyBehavior>
