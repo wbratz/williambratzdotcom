@@ -2,10 +2,10 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const suggestions = [
-  "How did Billy extend the LLM Wiki pattern in the Vault?",
-  "How does the ontology pipeline help route rules to coding agents?",
-  "Why hasn't the Vault added a formal ontology or knowledge graph?",
-  "What did Billy's Vault experiments actually measure?",
+  "What would I do after setting up a Vault?",
+  "Show me a coding task the Vault helps with.",
+  "What do I need to set up for guidance during edits?",
+  "What improved when Billy tested the Vault?",
 ];
 ---
 
@@ -20,9 +20,9 @@ const suggestions = [
       <h1>Ask about my work.</h1>
       <p>
         I build context systems for people and AI agents, then test whether they
-        improve real work. Ask how my Vault extends the LLM Wiki pattern, how I
-        apply the ontology pipeline, or what my coding-agent experiments
-        measured. Answers use my published work and link to its sources.
+        improve real work. Ask what you’d do with a Vault, how it helps with a
+        coding task, or what changed in my tests. Answers use my published work
+        and link to its sources.
       </p>
     </header>
 
@@ -36,7 +36,7 @@ const suggestions = [
             rows="3"
             maxlength="500"
             required
-            placeholder="How does the Vault preserve evidence?"></textarea>
+            placeholder="What would I use the Vault for?"></textarea>
           <button type="submit">Ask</button>
         </div>
       </form>
@@ -67,22 +67,16 @@ const suggestions = [
       </p>
       <ul>
         <li>
-          <a href="/blog/vault-context-system"
-            >The Vault: From LLM Wiki to Context System</a
-          >
-          <span>How I connect evidence, meaning, delivery, and evaluation.</span
-          >
+          <a href="/projects/vault">The Vault overview</a>
+          <span>What it does, how you use it, and where to start.</span>
         </li>
         <li>
-          <a href="/coding-agents">Context for Coding Agents</a>
-          <span
-            >How the first four ontology-pipeline stages route rules, with the
-            measured result.</span
-          >
+          <a href="/blog/rules-at-the-edit">Rules at the Edit</a>
+          <span>How an edit brings a saved rule into the coding session.</span>
         </li>
         <li>
-          <a href="/projects/vault/path">Explore the Vault path</a>
-          <span>What is built, in pilot, measured, or still open.</span>
+          <a href="/blog/proving-the-vaults-value">Proving the Vault’s Value</a>
+          <span>What changed in blind tests with and without the Vault.</span>
         </li>
       </ul>
     </section>

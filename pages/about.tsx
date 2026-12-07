@@ -155,23 +155,20 @@ export default function About() {
           </div>
           <div className={styles.publicGrid}>
             <article className={styles.feature}>
-              <p className={styles.cardType}>Open source</p>
+              <p className={styles.cardType}>Project · open source starter</p>
               <h3>The Vault</h3>
               <p>
-                A source-grounded context system that grew from an
-                LLM-maintained wiki. It connects evidence, decisions, and
-                implementation so people and agents can find what applies.
+                A second brain for me and my coding agents. I ask it why
+                something was built the way it was, and it hands my agent the
+                team’s rule when the agent edits a file that rule covers.
               </p>
               <div className={styles.cardLinks}>
                 <Link href="/projects/vault" legacyBehavior>
-                  <a>Explore the project</a>
+                  <a>Explore The Vault</a>
                 </Link>
-                <Link href="/blog/vault-context-system" legacyBehavior>
-                  <a>Read the current direction</a>
+                <Link href="/blog/rules-at-the-edit" legacyBehavior>
+                  <a>Read Rules at the Edit</a>
                 </Link>
-                <ExternalLink href="https://github.com/wbratz/vault-scaffold">
-                  Scaffold your own
-                </ExternalLink>
               </div>
             </article>
             <article className={styles.feature}>

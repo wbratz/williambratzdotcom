@@ -219,12 +219,14 @@ export default function Resume() {
               </p>
             </div>
             <div>
-              <h3>vaultkit</h3>
+              <h3>The Vault (vaultkit)</h3>
               <p>
-                An LLM-maintained knowledge engine that gives coding agents
-                domain context. In blind Opus runs on real engineering changes,
-                it raised accepted changes 45% and cut cost per accepted change
-                47%. The reusable{" "}
+                A second brain for developers and their coding agents. It
+                answers questions about past work with links to the sources, and
+                shows the agent a team rule when it edits a file the rule
+                covers. With the Vault, blind Opus runs on real engineering
+                changes produced 45% more accepted changes and cost 47% less per
+                accepted change. The reusable{" "}
                 <ExternalLink href="https://github.com/wbratz/vault-scaffold">
                   vault-scaffold workflow
                 </ExternalLink>{" "}

@@ -1337,7 +1337,7 @@ export default function VaultPathExperience() {
                 Next →
               </button>
             </div>
-            <a href="/projects/vault">Read the Vault architecture ↗</a>
+            <a href="/projects/vault">Back to the Vault overview</a>
           </div>
         </aside>
       </div>

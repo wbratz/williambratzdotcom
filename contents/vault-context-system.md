@@ -2,8 +2,8 @@
 title: "The Vault: From LLM Wiki to Context System"
 slug: vault-context-system
 date: 2026-11-23
-updated: 2026-11-25
-description: "How the Vault grew from an LLM-maintained wiki into a system that builds, serves, and evaluates source-grounded context for agents."
+updated: 2026-12-06
+description: "How the Vault grew from an LLM wiki that answers questions with sources into a system that also shows coding agents the rule for a file when they edit it."
 photo: "./blogContent/vault-context-system/context-loop.svg"
 banner: "../blogContent/vault-context-system/context-loop.svg"
 imageAlt: A diagram showing the Vault's context loop from source evidence through maintained knowledge and targeted delivery to outcome evaluation and revision.
@@ -20,9 +20,11 @@ That gap is why the Vault stopped being only a wiki. It began as my implementati
 
 The system now does more than maintain pages. An agent needs to know which context applies to *this* task and *this* repository, receive it at the moment it can use it, and reveal whether it changed the outcome. [Blind tests on real software changes](/blog/proving-the-vaults-value) showed that access to the Vault can improve coding work. The next questions concern how to make that context more precise and how to measure its effect.
 
-**The Vault is a source-grounded domain context system for people and AI agents.** It captures work as evidence, maintains an intelligible model of what the evidence means, delivers the smallest useful context during a task, and checks the resulting answers and actions. The ontology pipeline is an evolution of that system's knowledge model.
+**The Vault is a second brain for you and your coding agents.** It does two jobs. It answers questions about anything you worked on, talked about, or decided, with links to the sources. And it gets your coding agent to follow your rules: each rule is attached to the files it covers, and when the agent edits one of those files, a hook shows the agent the rule with the edit result, so the agent can fix the change before review. Both jobs depend on domain context, and the ontology pipeline described below helps the Vault work out which repositories a rule applies to.
 
 By *domain context*, I mean the meanings and constraints specific to the work at hand: a team's vocabulary, product intent, architectural decisions, standards, precedents, and the evidence that establishes when each applies. The Vault manages that context from origin through interpretation, delivery, and review.
+
+The [Vault overview](/projects/vault) shows what it does in practice and how to get started.
 
 ## The full context loop
 

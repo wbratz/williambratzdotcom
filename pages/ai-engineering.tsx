@@ -77,8 +77,9 @@ export default function AiEngineering() {
               <span>02</span>
               <h3>Context for coding agents</h3>
               <p>
-                Domain knowledge filed where it applies and delivered at the
-                moment of the edit, proven with blind A/B tests.
+                A second brain that answers questions about past decisions and
+                shows the agent a team rule when it edits a file the rule
+                covers. Tested with blind A/B replays of real work.
               </p>
             </article>
             <article>
@@ -110,29 +111,20 @@ export default function AiEngineering() {
               <p className={styles.cardType}>Knowledge infrastructure</p>
               <h3>The Vault</h3>
               <p>
-                Persistent context for people and coding agents. Sources stay
-                untouched, and a rule reaches the agent when it edits the file
-                the rule governs.
+                A second brain for me and my coding agents. I ask it why
+                something was built the way it was, and it hands my agent the
+                team’s rule when the agent edits a file that rule covers.
               </p>
-              <ul>
-                <li>rules delivered at the moment of the edit</li>
-                <li>knowledge filed where it applies</li>
-                <li>untouched sources and nightly synthesis</li>
-              </ul>
               <div className={styles.cardLinks}>
                 <Link href="/projects/vault" legacyBehavior>
-                  <a>How it works</a>
+                  <a>Explore The Vault</a>
                 </Link>
                 <Link href="/blog/proving-the-vaults-value" legacyBehavior>
                   <a>Proving its value</a>
                 </Link>
-                <a
-                  href="https://github.com/wbratz/vault-scaffold"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Scaffold a Vault <Arrow />
-                </a>
+                <Link href="/blog/rules-at-the-edit" legacyBehavior>
+                  <a>Read Rules at the Edit</a>
+                </Link>
               </div>
             </article>
 

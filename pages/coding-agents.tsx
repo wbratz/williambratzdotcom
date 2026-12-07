@@ -3,7 +3,6 @@ import ContactCallout from "../src/components/ContactCallout";
 import Layout from "../src/components/Layout";
 import styles from "../styles/Context.module.css";
 
-const Arrow = () => <span aria-hidden="true">↗</span>;
 const Next = () => <span aria-hidden="true">→</span>;
 
 const results = [
@@ -52,9 +51,8 @@ export default function CodingAgents() {
           <p className={styles.lede}>
             Claude Code knows how to program. It doesn&apos;t know why your
             system is shaped the way it is, which decisions are settled, or
-            which mistakes already hurt you. I built a knowledge layer that
-            tells it, and proved the difference with blind tests on real work
-            requests.
+            which mistakes already hurt you. I built the Vault to tell it, and
+            tested the difference with blind replays of real work requests.
           </p>
         </header>
 
@@ -62,10 +60,9 @@ export default function CodingAgents() {
           <p className={styles.label}>The Vault</p>
           <h2 id="vault-title">A memory my agents and I keep together</h2>
           <p className={styles.sectionLede}>
-            Sources stay untouched. A nightly compile turns them into cited
-            pages. A session loads a short map and opens deeper pages only when
-            the task needs them. The architecture, safeguards, and how to build
-            one live on the Vault page.
+            A second brain for me and my coding agents. I ask it why something
+            was built the way it was, and it hands my agent the team’s rule when
+            the agent edits a file that rule covers.
           </p>
           <div className={styles.statRow}>
             <p>
@@ -78,8 +75,43 @@ export default function CodingAgents() {
           </div>
           <div className={styles.links}>
             <a href="/projects/vault">
-              How the Vault works <Next />
+              Explore The Vault <Next />
             </a>
+          </div>
+        </section>
+
+        <section
+          className={`${styles.section} ${styles.split}`}
+          aria-labelledby="edit-title"
+        >
+          <div>
+            <p className={styles.label}>Rules at the edit</p>
+            <h2 id="edit-title">Deliver the rule at the moment it applies</h2>
+            <p className={styles.sectionLede}>
+              A work request rarely contains a question, so an agent doesn’t
+              know which rule to look up. Each rule is attached to the files it
+              covers. When the agent edits one of them, a hook returns the rule
+              with the edit result, and the agent can fix the change before
+              review.
+            </p>
+            <div className={styles.links}>
+              <a href="/blog/rules-at-the-edit">
+                Read Rules at the Edit <Next />
+              </a>
+            </div>
+          </div>
+          <div className={styles.panel}>
+            <p className={styles.cardBody}>Edit-hook trial on two tasks</p>
+            <div className={styles.statGrid}>
+              <div className={styles.stat}>
+                <p className={styles.statValue}>0 → 6</p>
+                <p className={styles.statText}>of 8 runs followed the rule</p>
+              </div>
+              <div className={styles.stat}>
+                <p className={styles.statValue}>0 → 5</p>
+                <p className={styles.statText}>of 8 changes accepted as is</p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -89,10 +121,10 @@ export default function CodingAgents() {
             Same engineering changes, same models, context on and off
           </h2>
           <p className={styles.sectionLede}>
-            Each run started from the commit before the original work, with a
-            snapshot of the Vault from that day and the answer removed. Blind
-            judges scored every change against an answer key and 1,277 real
-            review comments.
+            Each run started from the commit before the original work. Runs with
+            the Vault got a snapshot from that day with the answer removed.
+            Blind judges scored each change using an answer key and a review
+            rubric based on 1,277 real comments.
           </p>
           <div
             className={styles.tableWrap}
@@ -144,7 +176,7 @@ export default function CodingAgents() {
           </div>
           <div className={styles.links}>
             <a href="/blog/proving-the-vaults-value">
-              Full method and results <Next />
+              Study methods and results <Next />
             </a>
           </div>
         </section>
@@ -156,16 +188,18 @@ export default function CodingAgents() {
           </h2>
           <p className={styles.sectionLede}>
             Knowledge tends to be filed where it was learned, so a rule learned
-            on one project never reaches the other repositories it applies to. I
-            solved it at the system level with the first four steps of Jessica
-            Talisman&apos;s ontology pipeline.
+            on one project often doesn&apos;t reach the other repositories it
+            applies to. I tested a fix built from the first four steps of
+            Jessica Talisman&apos;s ontology pipeline: shared terms, metadata on
+            every page, a map of which repositories belong to which group, and
+            alternate names.
           </p>
           <div className={styles.stepGrid}>
             <article className={styles.card}>
               <h3>1 · Vocabulary</h3>
               <p className={styles.cardBody}>
-                One ID and one sourced definition per term. A concept needs two
-                pages about it before it counts.
+                Each term gets one ID and one definition with a source. A term
+                gets an entry only once two or more pages are about it.
               </p>
             </article>
             <article className={styles.card}>
@@ -179,7 +213,7 @@ export default function CodingAgents() {
               <h3>3 · Taxonomy</h3>
               <p className={styles.cardBody}>
                 Repositories roll up to teams and platform groups, so a rule for
-                a group reaches every repository in it.
+                a group is filed for every repository in it.
               </p>
             </article>
             <article className={styles.card}>
@@ -190,56 +224,35 @@ export default function CodingAgents() {
               </p>
             </article>
           </div>
+          <div className={`${styles.panel} ${styles.example}`}>
+            <p className={styles.panelLabel}>Illustrative example</p>
+            <p className={styles.cardBody}>
+              In payments-api, I learn that production values come from the
+              config service, not from config/prod.json. I file the rule for the
+              payments group, which also holds billing-api. Later, an agent
+              working in billing-api gets the same rule, though I learned it in
+              payments-api.
+            </p>
+          </div>
           <div className={styles.figureRow}>
             <p className={styles.bigFigure}>
               95% <span>vs 76%</span>
             </p>
             <p>
-              Agents read the right rule before their first edit, with the
-              pipeline vs without, on rules filed far from the code they govern.
-              This rule-routing experiment used the first four stages. A later
-              Vault pilot models concepts and evidence-linked claims; whether
-              richer graph infrastructure is needed remains an open question.
+              Agents read the right rule before their first edit in 20 of 21
+              runs with these four steps, against 16 of 21 without them. The
+              test used seven practice tasks built for it, with each rule filed
+              far from the code it governs. Beyond these four steps, a separate
+              pilot defines kinds of claim, such as what a source recommended,
+              what the Vault inferred, and what an owner decided. Its records
+              are Markdown files with a small graph view built from them.
+              I&apos;ll add a graph database only if a real question needs one.
             </p>
           </div>
           <div className={styles.links}>
             <a href="/blog/vault-context-system">
               How the Vault is evolving <Next />
             </a>
-          </div>
-        </section>
-
-        <section
-          className={`${styles.section} ${styles.split}`}
-          aria-labelledby="edit-title"
-        >
-          <div>
-            <p className={styles.label}>Rules at the edit</p>
-            <h2 id="edit-title">Deliver the rule at the moment it applies</h2>
-            <p className={styles.sectionLede}>
-              A written rule only helps if the agent has it at the right moment.
-              Each rule now arrives the moment the agent edits a file it covers,
-              and agents correct course mid-edit.
-            </p>
-            <div className={styles.links}>
-              <a href="/blog/rules-at-the-edit">
-                How rules at the edit work <Next />
-              </a>
-            </div>
-          </div>
-          <div className={styles.panel}>
-            <div className={styles.statGrid}>
-              <div className={styles.stat}>
-                <p className={styles.statValue}>0 → 6</p>
-                <p className={styles.statText}>
-                  of 8 implementations done to standard
-                </p>
-              </div>
-              <div className={styles.stat}>
-                <p className={styles.statValue}>0 → 5</p>
-                <p className={styles.statText}>of 8 accepted as is</p>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -272,14 +285,10 @@ export default function CodingAgents() {
           </div>
           <div className={styles.links}>
             <a href="/projects/vault">
-              The Vault architecture <Next />
+              The Vault overview <Next />
             </a>
-            <a
-              href="https://github.com/wbratz/vault-scaffold"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Start your own with vault-scaffold <Arrow />
+            <a href="/projects/vault#start">
+              Start with one project <Next />
             </a>
           </div>
         </section>

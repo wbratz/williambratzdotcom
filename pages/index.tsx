@@ -49,10 +49,10 @@ const problems = [
   },
   {
     name: "Missing",
-    problem: "The one rule or past decision that would have changed the answer",
-    fix: "Deliver knowledge at the moment it applies",
-    body: "A memory layer that files every rule where it’s needed and hands it to the agent the instant it touches the code that rule covers.",
-    receipt: "right rule read first · 95% of runs",
+    problem: "The rule for the code being changed never reaches the agent",
+    fix: "Deliver the rule at the moment it applies",
+    body: "Each rule is attached to the files it covers. When the agent edits one of them, a hook shows it the rule with the edit result, so it can fix the change before review.",
+    receipt: "rule followed in 6 of 8 runs · 0 of 8 without · two tasks",
   },
 ];
 
@@ -98,7 +98,7 @@ export default function Home({ featuredPosts }: HomeProps) {
             <div
               className={styles.traceWindow}
               role="img"
-              aria-label="Illustrative coding agent session. The work request asks for an 8 second timeout in prod. The agent starts editing config/prod.json, the Vault hands it the rule that prod values live in the config service, the agent reverts that edit, reads the setting from the config service instead, and the tests pass. The change is accepted with no blocker or major bugs."
+              aria-label="Illustrative coding agent session. The work request asks for an 8 second timeout in production. The agent edits config/prod.json, gets the rule alongside the edit result, then removes the hard-coded value and reads it from the configuration service. The tests pass and the change is accepted."
             >
               <div className={styles.traceBar} aria-hidden="true">
                 <span>claude code · session</span>
@@ -118,17 +118,17 @@ export default function Home({ featuredPosts }: HomeProps) {
                   <span>config/prod.json</span>
                 </p>
                 <p className={styles.traceRule}>
-                  <span>rule · arrives at the edit</span>
+                  <span>rule · shown with edit result</span>
                   Prod values live in the config service. Don&apos;t hard-code
                   them in prod.json.
                 </p>
                 <p className={styles.traceLine}>
                   <span>edit</span>
-                  <span>reverted config/prod.json</span>
+                  <span>settings/payments.py → reads PAYMENTS_TIMEOUT</span>
                 </p>
                 <p className={styles.traceLine}>
-                  <span>edit</span>
-                  <span>settings/payments.py → reads PAYMENTS_TIMEOUT</span>
+                  <span>cleanup</span>
+                  <span>removed hard-coded timeout from config/prod.json</span>
                 </p>
                 <p className={styles.traceLine}>
                   <span>tests</span>
@@ -141,8 +141,9 @@ export default function Home({ featuredPosts }: HomeProps) {
               </div>
             </div>
             <figcaption>
-              The rule reaches the agent the moment it opens the file it
-              governs, and it corrects course before anything ships.
+              The edit brings a saved rule into the session, so the agent can
+              correct the change before review.{" "}
+              <a href="/projects/vault#use">See how The Vault helps</a>.
             </figcaption>
           </figure>
         </section>
@@ -183,9 +184,9 @@ export default function Home({ featuredPosts }: HomeProps) {
             <div className={styles.stat}>
               <p className={styles.statValue}>0 → 6 of 8</p>
               <p className={styles.statText}>
-                <span className={styles.highlight}>Coding agent</span>{" "}
-                implementations done to our coding standards. Each rule pops up
-                the moment the agent starts editing a file it applies to.
+                Runs that followed the rule in a separate{" "}
+                <span className={styles.highlight}>edit-hook trial</span> on two
+                tasks.
               </p>
             </div>
           </div>
@@ -292,9 +293,12 @@ export default function Home({ featuredPosts }: HomeProps) {
                 something that already exists. Without it, none did.
               </li>
               <li>
-                An ontology layer files each rule where it applies. Agents read
-                the right rule before their first edit 95% of the time, vs 76%
-                without it.
+                Four filing steps record which repositories each rule applies
+                to, so a rule for a group is filed for every repository in it,
+                not only the one where it was learned. On seven practice tasks
+                built for the test, with rules filed far from the code they
+                govern, agents read the right rule before their first edit in 20
+                of 21 runs with those steps, against 16 of 21 without them.
               </li>
             </ul>
             <div className={styles.links}>
@@ -308,7 +312,7 @@ export default function Home({ featuredPosts }: HomeProps) {
           </div>
           <div className={styles.panel}>
             <p className={styles.panelLabel}>
-              Opus runs: with the Vault vs without
+              Opus with and without the Vault (24 runs each)
             </p>
             <div className={styles.statGrid}>
               <div className={styles.stat}>
@@ -316,8 +320,8 @@ export default function Home({ featuredPosts }: HomeProps) {
                 <p className={styles.statText}>accepted changes</p>
               </div>
               <div className={styles.stat}>
-                <p className={styles.statValue}>Zero</p>
-                <p className={styles.statText}>blocker or major bugs</p>
+                <p className={styles.statValue}>9 → 0</p>
+                <p className={styles.statText}>blocker and major bugs</p>
               </div>
               <div className={styles.stat}>
                 <p className={styles.statValue}>−47%</p>
@@ -411,21 +415,16 @@ export default function Home({ featuredPosts }: HomeProps) {
             >
               <h3>The Vault</h3>
               <p className={styles.cardBody}>
-                Persistent context for people and coding agents. Sources stay
-                untouched, a nightly compile turns them into linked pages, and
-                each agent session loads the smallest map that fits its task. A
-                rule reaches the agent when it edits the file the rule governs.
+                A second brain for me and my coding agents. I ask it why
+                something was built the way it was, and it hands my agent the
+                team’s rule when the agent edits a file that rule covers.
               </p>
               <div className={styles.cardLinks}>
                 <a href="/projects/vault">
-                  How it works <Next />
+                  Explore The Vault <Next />
                 </a>
-                <a
-                  href="https://github.com/wbratz/vault-scaffold"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Scaffold your own <Arrow />
+                <a href="/blog/rules-at-the-edit">
+                  Read Rules at the Edit <Next />
                 </a>
               </div>
             </article>

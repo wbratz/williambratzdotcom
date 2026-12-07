@@ -33,9 +33,11 @@ export default function Projects() {
           <p className={styles.eyebrow}>Selected projects</p>
           <h1>Systems that make AI more useful in the real world</h1>
           <p>
-            My projects focus on the infrastructure around intelligent systems:
-            context, evidence, tools, operating boundaries, and the workflows
-            that connect an idea to production.
+            AI tools I built: a second brain for me and my coding agents,
+            plugins that let an agent work through sources bigger than its
+            context window, and a daily AI news digest. Two smaller projects are
+            here too: a planning-poker room for teams and an interactive look at
+            how unique a GUID is.
           </p>
         </header>
 
@@ -45,35 +47,22 @@ export default function Projects() {
               <p className={styles.projectType}>Knowledge infrastructure</p>
               <h2>The Vault</h2>
               <p>
-                A source-grounded context system that turns product and
-                engineering evidence into applicable context for people and AI
-                agents. It began as an LLM-maintained wiki and now tests how
-                context reaches the work.
+                A second brain for me and my coding agents. I ask it why
+                something was built the way it was, and it hands my agent the
+                team’s rule when the agent edits a file that rule covers.
               </p>
-              <ul>
-                <li>Immutable evidence and regenerable synthesis</li>
-                <li>Repository, topic, and organization-level context</li>
-                <li>Automated ingest, compile, query, and health workflows</li>
-              </ul>
               <div className={styles.actions}>
                 <Link href="/projects/vault">Explore The Vault</Link>
-                <Link href="/blog/vault-context-system">
-                  Read its direction
+                <Link href="/blog/rules-at-the-edit">
+                  Read Rules at the Edit
                 </Link>
-                <a
-                  href="https://github.com/wbratz/vault-scaffold"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Scaffold your own <span aria-hidden="true">↗</span>
-                </a>
               </div>
             </div>
             <img
-              src="/blogContent/bridging-the-gap/vault-mental-model.svg"
-              alt="The Vault turns immutable evidence into a linked wiki used by people, AI agents, and automation."
+              src="/blogContent/rules-at-the-edit/rules-at-the-edit.svg"
+              alt="An edit hook matches a configuration file and returns the team’s rule with the tool result."
               width="1200"
-              height="760"
+              height="630"
             />
           </article>
 

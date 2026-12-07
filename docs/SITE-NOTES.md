@@ -19,27 +19,58 @@ When an open item is done, delete it from the list and mention it in the log.
   behind each number, next to the number, on the home page, `/coding-agents`,
   and in the essays. The accepted-change difference (11 vs 16 of 24 runs) is
   small at that size, so keep its caveat prominent and lead with the cost and
-  serious-bug results where the evidence is stronger.
-- **Publish the full blind-study method.** The study essay still says the method
-  is available on request. Describe the setup generically: how a run starts from
-  the commit before the work, how the answer is removed, how judges are blinded.
+  serious-bug results where the evidence is stronger. The rule-routing test now
+  shows its counts (20 of 21 vs 16 of 21 runs, seven practice tasks) on the
+  home page and `/coding-agents`.
+- **Publish the full blind-study method.** The study essay describes the replay,
+  answer removal, and blinding. Add more detail about sampling and scoring when
+  it is ready to share.
 - **One real, redacted artifact on `/projects/vault`.** Today every example is
-  fictional. Show a source file with its origin and date, the compiled page with
-  citations, and one log entry, with names removed.
-- **Who it is for, what it costs, when it does not help.** Add a short section on
-  a person, a team, and an organization, each with a first step and a running
-  cost.
+  fictional. Show a source file with its origin and date, the
+  compiled page with citations, and one log entry, with names removed.
+- **What it costs.** The Vault overview now says who it is for and when it
+  will not help. It still has no running cost for a person, a team, or an
+  organization. Add one when there is a measured number to publish.
 - **Voice pass on `bridging-the-gap`.** Cut the rhythm tics: stacked "Not X. Not
   Y." lines, one-sentence paragraphs used as punchlines, and the closing triad.
 - **Visual fixes seen in review.** The blog index thumbnail crops the banner
-  diagram at both edges. The Vault page overview diagram has its last label
-  colliding with the curve under it. Large headings are tracked tightly enough
-  that letters touch. Section headings on the Vault page shift left and right
-  between sections. The About portrait sits far from its text.
+  diagram at both edges. Large headings are tracked tightly enough that letters
+  touch. The About portrait sits far from its text.
 - **Untested claim in "Rules at the Edit".** What an agent does when the code
   contradicts a rule it was just handed. The essay says this is unmeasured.
 
 ## Log
+
+### 2026-12-06: what the Vault does, in two jobs
+
+- The overview answers a newcomer's questions in order: what it is (a second
+  brain for you and your coding agents), what you would use it for (answering
+  questions about past work, and getting the agent to follow your rules), how
+  you would use it (ask, give the agent the usual work, keep feeding it),
+  whether it helps (the published study numbers), how it works (sources,
+  nightly wiki, short index, rules matched to files), when it will not help,
+  and how to start. That follows the usual order for a project overview: what
+  and for whom, the problem, an example, evidence, mechanism, limits, then a
+  first step.
+- The overview no longer opens with a failure story. Those failures came later,
+  once the Vault was in use and under evaluation, and they belong in "Rules at
+  the Edit." Summary cards on five pages use one concrete sentence instead of
+  "relevant guidance."
+- Plain words everywhere else the Vault appears. The home page, coding agents
+  page, résumé, AI engineering page, projects intro, and the context-system
+  essay's definition and description now say what it does (answers questions
+  with sources, shows the agent a rule when it edits a covered file) instead of
+  "memory layer," "ontology layer," or "source-grounded context system." The
+  coding agents page gains an illustrative example of a rule filed for a group
+  of repositories reaching another repository in the group.
+- New social card for the Vault pages: the two jobs side by side, each with a
+  small example, in the site's dark colors. Links to the edit-hook essay now
+  read "Read Rules at the Edit."
+- Captions are marked at build time: a Markdown paragraph made only of italic
+  text gets a `caption` class from a small Sätteri plugin in
+  `astro.config.mjs`. The old selector, `p:has(> em:only-child)`, could not see
+  text nodes, so two paragraphs in the context-system essay that italicize one
+  term rendered as faded, centered captions.
 
 ### 2026-11-24: the Vault path as one system
 
