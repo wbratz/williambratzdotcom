@@ -66,6 +66,11 @@ When an open item is done, delete it from the list and mention it in the log.
 - New social card for the Vault pages: the two jobs side by side, each with a
   small example, in the site's dark colors. Links to the edit-hook essay now
   read "Read Rules at the Edit."
+- Captions are marked at build time: a Markdown paragraph made only of italic
+  text gets a `caption` class from a small Sätteri plugin in
+  `astro.config.mjs`. The old selector, `p:has(> em:only-child)`, could not see
+  text nodes, so two paragraphs in the context-system essay that italicize one
+  term rendered as faded, centered captions.
 
 ### 2026-11-24: the Vault path as one system
 

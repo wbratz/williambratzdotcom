@@ -394,7 +394,7 @@
   margin-bottom: 0;
 }
 
-.blogPostContent p:has(> em:only-child) {
+.blogPostContent p:global(.caption) {
   margin: 0.9rem 0 2.75rem;
   color: var(--text-muted);
   font-size: 0.9em;
@@ -765,7 +765,7 @@
     border-radius: 0.65rem;
   }
 
-  .blogPostContent p:has(> em:only-child) {
+  .blogPostContent p:global(.caption) {
     margin-top: 0.75rem;
     text-align: left;
   }
