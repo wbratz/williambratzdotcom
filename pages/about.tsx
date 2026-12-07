@@ -155,7 +155,9 @@ export default function About() {
           </div>
           <div className={styles.publicGrid}>
             <article className={styles.feature}>
-              <p className={styles.cardType}>Project · open source starter</p>
+              <p className={styles.cardType}>
+                Project with an open source starter
+              </p>
               <h3>The Vault</h3>
               <p>
                 A second brain for my coding agents. It keeps what we learned,

@@ -21,7 +21,7 @@ const uses = [
   {
     id: "deliver",
     title: "The right context at the right time",
-    body: "Decisions, current plans, and team standards reach your agent when they apply: a short map when the session starts, and a team rule when the agent edits a file that rule covers.",
+    body: "Team standards, past decisions, and what’s active now reach your agent when they apply: a short map when the session starts, and a team rule when the agent edits a file that rule covers.",
   },
   {
     id: "approve",
@@ -96,9 +96,9 @@ export default function VaultProject() {
         </div>
         <p>
           The <a href="#start">open source starter</a> gives you the second
-          brain, and lets you run the learning and checking steps by hand. The
-          nightly run, the approval step, and the edit hook come from my own
-          Vault.
+          brain and a check that proposes fixes and waits for your approval. You
+          add sources and save lessons by hand. The nightly run and the edit
+          hook come from my own Vault.
         </p>
       </section>
 
@@ -169,8 +169,8 @@ export default function VaultProject() {
             applies, and a link to the evidence.
           </li>
           <li>
-            When you make the same correction twice, write it as a rule and
-            attach it to the files it covers.
+            When you make the same correction twice, write it as a rule. With
+            the edit hook, attach it to the files it covers.
           </li>
           <li>
             When an answer is wrong, check it with <code>review-answer</code>,
@@ -284,9 +284,10 @@ export default function VaultProject() {
           active now, and a path into deeper pages. It’s about 2 KB, down from
           the 68 KB of pages I used to load, and the agent opens pages only when
           the task needs them. A change can fix the problem in front of it and
-          still pull away from what you’re building. In the study, agents with
-          the Vault pushed back on a request for a tool that already existed in
-          9 of 16 runs, against 0 of 8 without it.
+          still pull away from what you’re building, so the agent needs to know
+          what already exists and why. In the study, agents with access to the
+          Vault pushed back on a request for a tool that already existed in 9 of
+          16 runs, against 0 of 8 without it.
         </p>
         <p>
           <strong>The rule, when the agent edits a file.</strong> Coding work
@@ -321,8 +322,9 @@ export default function VaultProject() {
           orphaned pages, and gaps between the sources and the wiki. Reference
           pages can update on their own. Riskier knowledge, like a team standard
           or a decision, needs a person to approve it, and every change leaves
-          an audit trail. With the starter, you run <code>lint</code> and{" "}
-          <code>review-answer</code> yourself.
+          an audit trail. With the starter, you run <code>lint</code> yourself.
+          It proposes fixes and waits for your approval before it changes
+          anything.
         </p>
         <p>
           Why: a rule delivered at the edit gets followed with confidence, wrong
@@ -330,9 +332,9 @@ export default function VaultProject() {
         </p>
         <a
           className={styles.textLink}
-          href="/blog/vault-context-system#a-claim-changes-under-review"
+          href="/blog/bridging-the-gap#a-memory-loop-not-a-document-dump"
         >
-          See a claim change under review
+          More in Bridging the Gap
         </a>
       </section>
 
@@ -397,9 +399,8 @@ export default function VaultProject() {
         <p>
           The starter gives you the second brain. You add sources with{" "}
           <code>ingest</code> and check it with <code>lint</code> and{" "}
-          <code>review-answer</code>. The nightly run, the approval step, and
-          the edit hook come from my own Vault. The hook’s code is in Rules at
-          the Edit.
+          <code>review-answer</code>. The nightly run and the edit hook come
+          from my own Vault. The hook’s code is in Rules at the Edit.
         </p>
       </section>
 

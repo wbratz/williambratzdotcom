@@ -308,15 +308,15 @@ export default function Home({ featuredPosts }: HomeProps) {
               </li>
               <li>
                 <a href="/projects/vault#learn">It learns from sessions.</a>{" "}
-                Each night it pulls the decisions and lessons out of the
-                day&apos;s AI coding sessions.
+                Each night it pulls the decisions and lessons out of the day’s
+                AI coding sessions.
               </li>
               <li>
                 <a href="/projects/vault#deliver">
                   The right context at the right time.
                 </a>{" "}
-                A short map of plans and standards when a session starts, and a
-                team rule when the agent edits a file it covers.
+                A short map of standards and what’s active now when a session
+                starts, and a team rule when the agent edits a file it covers.
               </li>
               <li>
                 <a href="/projects/vault#approve">
