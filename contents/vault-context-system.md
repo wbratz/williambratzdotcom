@@ -6,7 +6,7 @@ updated: 2026-12-07
 description: "How the Vault grew from an LLM wiki that answers questions with sources into a system that also shows coding agents the rule for a file when they edit it."
 photo: "./blogContent/vault-context-system/context-loop.svg"
 banner: "../blogContent/vault-context-system/context-loop.svg"
-imageAlt: A diagram showing the Vault's context loop from source evidence through maintained knowledge and targeted delivery to outcome evaluation and revision.
+imageAlt: A diagram showing the Vault’s context loop from source evidence through maintained knowledge and targeted delivery to outcome evaluation and revision.
 topics:
   - AI Systems
   - Knowledge Systems
@@ -73,7 +73,7 @@ That second connection matters most for the move from information to knowledge. 
 
 ## What I have actually built and measured
 
-The [coding agents page](/coding-agents) describes the Vault's source collection, nightly compilation, small startup map, and rules delivered at the edit they govern. It also reports a test of ontology-based rule routing: agents saw the right distant rule before their first edit more often with that routing in place. The [blind coding study](/blog/proving-the-vaults-value) graded resulting code, not merely retrieval. A separate session report connects delivered context to subsequent changes and later fixes.
+The [Vault overview](/projects/vault) describes its source collection, nightly run, short startup map, and rules delivered at the edit they govern. The [coding agents page](/coding-agents) reports a test of ontology-based rule routing: agents saw the right distant rule before their first edit more often with that routing in place. The [blind coding study](/blog/proving-the-vaults-value) graded resulting code, not merely retrieval. A separate session report connects delivered context to subsequent changes and later fixes.
 
 My local Vault is also testing the meaning of a claim once an agent reads it. This is a bounded pilot within the same context system, not a new product.
 

@@ -45,14 +45,14 @@ export default function CodingAgents() {
         <header className={styles.pageHero}>
           <p className={styles.eyebrow}>Context engineering · Coding agents</p>
           <h1>
-            Give a coding agent your team&apos;s context, and it writes your
-            team&apos;s code
+            Give a coding agent your team’s context, and it writes your team’s
+            code
           </h1>
           <p className={styles.lede}>
-            Claude Code knows how to program. It doesn&apos;t know why your
-            system is shaped the way it is, which decisions are settled, or
-            which mistakes already hurt you. I built the Vault to tell it, and
-            tested the difference with blind replays of real work requests.
+            Claude Code knows how to program. It doesn’t know why your system is
+            shaped the way it is, which decisions are settled, or which mistakes
+            already hurt you. I built the Vault to tell it, and tested the
+            difference with blind replays of real work requests.
           </p>
         </header>
 
@@ -184,15 +184,15 @@ export default function CodingAgents() {
         <section className={styles.section} aria-labelledby="ontology-title">
           <p className={styles.label}>The ontology pipeline</p>
           <h2 id="ontology-title">
-            File knowledge where it&apos;s needed, not where it was learned
+            File knowledge where it’s needed, not where it was learned
           </h2>
           <p className={styles.sectionLede}>
             Knowledge tends to be filed where it was learned, so a rule learned
-            on one project often doesn&apos;t reach the other repositories it
-            applies to. I tested a fix built from the first four steps of
-            Jessica Talisman&apos;s ontology pipeline: shared terms, metadata on
-            every page, a map of which repositories belong to which group, and
-            alternate names.
+            on one project often doesn’t reach the other repositories it applies
+            to. I tested a fix built from the first four steps of Jessica
+            Talisman’s ontology pipeline: shared terms, metadata on every page,
+            a map of which repositories belong to which group, and alternate
+            names.
           </p>
           <div className={styles.stepGrid}>
             <article className={styles.card}>
@@ -205,8 +205,8 @@ export default function CodingAgents() {
             <article className={styles.card}>
               <h3>2 · Metadata</h3>
               <p className={styles.cardBody}>
-                Every page says what it&apos;s mainly about and, where it
-                matters, when it applies. Checked on every write.
+                Every page says what it’s mainly about and, where it matters,
+                when it applies. Checked on every write.
               </p>
             </article>
             <article className={styles.card}>
@@ -245,8 +245,8 @@ export default function CodingAgents() {
               far from the code it governs. Beyond these four steps, a separate
               pilot defines kinds of claim, such as what a source recommended,
               what the Vault inferred, and what an owner decided. Its records
-              are Markdown files with a small graph view built from them.
-              I&apos;ll add a graph database only if a real question needs one.
+              are Markdown files with a small graph view built from them. I’ll
+              add a graph database only if a real question needs one.
             </p>
           </div>
           <div className={styles.links}>
@@ -278,8 +278,9 @@ export default function CodingAgents() {
             <article className={`${styles.card} ${styles.cardPlain}`}>
               <h3>When inefficiencies arise, test and correct</h3>
               <p className={styles.cardBody}>
-                A blind test flagged a workflow step that doubled cost without
-                improving results. Cutting it halved the cost.
+                A blind test showed one workflow step doubled cost for the
+                strongest model without improving its results. It now runs only
+                where it helps.
               </p>
             </article>
           </div>
@@ -295,7 +296,7 @@ export default function CodingAgents() {
 
         <div className={styles.contact}>
           <ContactCallout
-            title="Want your coding agents to write your team's code?"
+            title="Want your coding agents to write your team’s code?"
             body="Ask me a question about context for coding agents, or invite me to talk it through with your team."
           />
         </div>

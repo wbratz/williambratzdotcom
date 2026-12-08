@@ -39,9 +39,9 @@ export default function AiEngineering() {
           <h1>AI engineering, built around context</h1>
           <p className={styles.lede}>
             I build the systems around capable models: the tools they call, the
-            context they&apos;re handed, and the tests that prove it worked.
-            Most of my work is context engineering, for production agents that
-            answer customers and for coding agents that write code.
+            context they’re handed, and the tests that prove it worked. Most of
+            my work is context engineering, for production agents that answer
+            customers and for coding agents that write code.
           </p>
           <div className={styles.actions}>
             <Link href="/production-agents" legacyBehavior>
@@ -69,7 +69,7 @@ export default function AiEngineering() {
               <span>01</span>
               <h3>Context for production agents</h3>
               <p>
-                Faster retrieval, context loaded before it&apos;s needed, lean
+                Faster retrieval, context loaded before it’s needed, lean
                 prompts, and tool routing you can measure.
               </p>
             </article>
@@ -77,9 +77,9 @@ export default function AiEngineering() {
               <span>02</span>
               <h3>Context for coding agents</h3>
               <p>
-                A second brain that keeps a team’s decisions, plans, and
-                standards, and brings them to the coding agent when a decision
-                comes up. Tested with blind A/B replays of real work.
+                A second brain that keeps what a team learned, decided, and is
+                building toward, and brings it to the coding agent when a
+                decision comes up. Tested with blind A/B replays of real work.
               </p>
             </article>
             <article>
@@ -130,7 +130,7 @@ export default function AiEngineering() {
 
             <article>
               <p className={styles.cardType}>Agent developer tools</p>
-              <h3>Billy&apos;s AI Skills</h3>
+              <h3>Billy’s AI Skills</h3>
               <p>
                 Tested Recursive Language Model plugins for Claude Code and
                 OpenAI Codex, with bounded fanout, dry-run planning, local-model
@@ -195,8 +195,7 @@ export default function AiEngineering() {
             <p>
               That background shapes how I approach agents: explicit contracts,
               measurable results, evidence from production, and graceful
-              failure. I&apos;m based in Tri-Cities, Tennessee, and work
-              remotely.
+              failure. I’m based in Tri-Cities, Tennessee, and work remotely.
             </p>
           </div>
           <Link href="/resume" legacyBehavior>

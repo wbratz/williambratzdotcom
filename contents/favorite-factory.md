@@ -6,7 +6,7 @@ updated: 2026-07-28
 description: A C# factory pattern that reduces repeated object-creation logic while keeping concrete types and parameters easy to extend.
 photo: "./blogContent/favorite-factory/favorite-factory-sm.webp"
 banner: "../blogContent/favorite-factory/favorite-factory.png"
-imageAlt: A code-themed illustration for a C# factory pattern implementation.
+imageAlt: An old factory workshop with rows of machines under tall arched windows.
 topics:
   - C#
   - Software Design

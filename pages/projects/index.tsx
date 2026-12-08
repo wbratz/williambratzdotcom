@@ -72,7 +72,7 @@ export default function Projects() {
                 <img
                   src="/projects/billys-ai-skills-1280.png"
                   sizes="(max-width: 760px) calc(100vw - 4.5rem), 560px"
-                  alt="Billy's AI Skills maps a large source field through a controller and focused agents into an evidence-backed result."
+                  alt="Billy’s AI Skills maps a large source field through a controller and focused agents into an evidence-backed result."
                   width="1280"
                   height="640"
                   loading="lazy"
@@ -84,7 +84,7 @@ export default function Projects() {
               </figure>
               <div className={styles.caseStudyCopy}>
                 <p className={styles.projectType}>Agent infrastructure</p>
-                <h2>Billy&apos;s AI Skills</h2>
+                <h2>Billy’s AI Skills</h2>
                 <p>
                   Cross-client Recursive Language Model workflows for Claude
                   Code and OpenAI Codex, built to reason across repositories,

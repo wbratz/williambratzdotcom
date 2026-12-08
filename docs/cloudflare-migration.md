@@ -58,7 +58,7 @@ Render remains available at https://williambratzdotcom.onrender.com as a public-
 
 For rollback, remove the two routes in Cloudflare's zone Worker Routes dashboard. Existing proxied DNS still targets Render, so public requests return there without DNS replacement or propagation. Remove the matching `routes` entries from source configuration before another deploy to keep them from being recreated. Verify public pages, retain D1 and the gateway Worker, and remember that Render cannot restore private access. Do not delete Render or change its underlying DNS target while this rollback arrangement is in use.
 
-Releases currently use the local deployment commands above; merging alone does not deploy Cloudflare. For automated releases, connect this repository in Workers Builds with `npm ci && npm run build` and `npx wrangler deploy`, retaining the four runtime secrets in the Worker. Deploy the redirect configuration separately when it changes.
+Workers Builds deploys every push to `master`, so merging a pull request releases it. Its result shows as the "Workers Builds: williambratzdotcom" check on the merge commit. The four runtime secrets stay in the Worker between deploys. Use the local commands above only for a manual release. Deploy the redirect configuration separately when it changes.
 
 ## Private content
 

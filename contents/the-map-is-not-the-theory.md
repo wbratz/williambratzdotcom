@@ -3,7 +3,7 @@ title: "The Map Is Not the Theory: Why Docs and Diagrams Will Mislead You"
 slug: the-map-is-not-the-theory
 date: 2025-08-09
 updated: 2026-11-23
-description: A diagram shows the shape of a system. A team's theory explains why it has that shape and what will happen when it changes.
+description: A diagram shows the shape of a system. A team’s theory explains why it has that shape and what will happen when it changes.
 photo: "./blogContent/map-not-the-theory/map-vs-theory-system.svg"
 banner: "../blogContent/map-not-the-theory/map-vs-theory-system.svg"
 imageAlt: A diagram contrasting a simplified architecture map with the messier running system and the team’s living theory that supplies judgment.

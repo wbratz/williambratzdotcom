@@ -6,7 +6,7 @@ updated: 2026-07-28
 description: How extension methods, method chaining, and fluent interfaces can make C# code more expressive without hiding what it does.
 photo: "./blogContent/fluent-interfaces/extension_sm.jpg"
 banner: "../blogContent/fluent-interfaces/extension.jpg"
-imageAlt: A C# code sample illustrating extension methods and fluent method chaining.
+imageAlt: A yellow outdoor extension socket with an orange cable plugged in, resting on stone.
 topics:
   - C#
   - Software Design

@@ -3,7 +3,7 @@ title: "Rules at the Edit: You Can’t Search for a Rule You Don’t Know Exists
 slug: rules-at-the-edit
 date: 2026-11-23
 updated: 2026-12-05
-description: I kept correcting my AI coding agent on rules I'd already saved in the Vault. I replayed two tasks to see what changed when a file edit brought the relevant rule into the session.
+description: I kept correcting my AI coding agent on rules I’d already saved in the Vault. I replayed two tasks to see what changed when a file edit brought the relevant rule into the session.
 photo: "./blogContent/rules-at-the-edit/rules-at-the-edit.svg"
 banner: "../blogContent/rules-at-the-edit/rules-at-the-edit.svg"
 imageAlt: A diagram of three steps. An agent edits a configuration file, a hook matches the file path, and the rule appears alongside the tool result.
