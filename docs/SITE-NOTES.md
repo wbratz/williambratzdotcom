@@ -49,6 +49,18 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Log
 
+### 2026-12-08: the résumé follows résumé practice
+
+- By Billy's decision, the résumé page and its PDF use exact figures and
+  specific results, as résumés commonly do. The site's percentages-only and
+  already-published rules do not apply there. Anything an employer would treat
+  as confidential stays out.
+- Writing and open source now come first, then experience, a short skills list,
+  and education. The text matches the approved résumé.
+- The PDF is printed from `/resume` with headless Chrome (Letter, 0.4 in
+  top and bottom, 0.55 in sides) and fits on two pages. Print styles keep the
+  desktop layout so it does not fall back to the phone layout.
+
 ### 2026-12-07: the Vault described from its goal
 
 - One definition everywhere: the Vault gives your coding agent the right

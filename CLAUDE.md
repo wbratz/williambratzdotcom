@@ -20,7 +20,8 @@ Dark mode is the default, but both themes must remain usable.
 - This repository is public, and commit messages are public too. Describe the
   value of the work without naming an employer, internal tool, repository,
   service, ticket, or pull request. Do not publish results that are not
-  already on the site.
+  already on the site. The résumé page and its PDF are the exception: they
+  follow common résumé practice, with exact figures and specific results.
 - Say "work request" for an assignment and "change" for what an agent
   produces. Do not use words that point at a tracker, such as "ticket" or
   "story".
