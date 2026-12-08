@@ -94,12 +94,6 @@ export default function VaultProject() {
             </div>
           ))}
         </div>
-        <p>
-          The <a href="#start">open source starter</a> gives you the second
-          brain and a check that proposes fixes and waits for your approval. You
-          add sources and save lessons by hand. The nightly run and the edit
-          hook come from my own Vault.
-        </p>
       </section>
 
       <section className={styles.section} aria-labelledby="use">
@@ -136,8 +130,7 @@ export default function VaultProject() {
         <p>
           You don’t mention the rule. When the agent edits a file a rule covers,
           the rule shows up in its session and it fixes the change before you
-          review it. This part needs the edit hook, which you add separately
-          from the starter.
+          review it.
         </p>
         <figure className={styles.transcript}>
           <div className={styles.transcriptBody}>
@@ -159,8 +152,8 @@ export default function VaultProject() {
         <h3 className={styles.subhead}>Step in once</h3>
         <p>
           When you have to correct the agent, aim for that to be the last time.
-          In my Vault, the nightly run picks up lessons from sessions on its
-          own. With the starter, you save them yourself:
+          The nightly run picks up lessons from sessions on its own. A few
+          habits help too:
         </p>
         <ul className={styles.habits}>
           <li>
@@ -169,8 +162,8 @@ export default function VaultProject() {
             applies, and a link to the evidence.
           </li>
           <li>
-            When you make the same correction twice, write it as a rule. With
-            the edit hook, attach it to the files it covers.
+            When you make the same correction twice, write it as a rule and
+            attach it to the files it covers.
           </li>
           <li>
             When an answer is wrong, check it with <code>review-answer</code>,
@@ -193,8 +186,8 @@ export default function VaultProject() {
         <p>
           What I want from it is faster changes, fewer tokens, and fewer bugs. I
           replayed real engineering changes with the Vault on and off, and
-          judges graded the results without knowing which was which. These runs
-          used my own Vault, not the starter. Opus, 24 runs per setup:
+          judges graded the results without knowing which was which. Opus, 24
+          runs per setup:
         </p>
         <div className={styles.stats}>
           {results.map((result) => (
@@ -251,7 +244,7 @@ export default function VaultProject() {
           className={styles.textLink}
           href="/blog/bridging-the-gap#evidence-first"
         >
-          More in Bridging the Gap
+          More in When the Map Starts Learning
         </a>
 
         <h3 id="learn" className={styles.subhead}>
@@ -261,8 +254,7 @@ export default function VaultProject() {
           A nightly run collects what’s new, including the AI sessions where the
           work happened, and writes it into the wiki. It pulls out lessons from
           conversations and decisions buried in implementation work, and
-          refreshes a short summary of what’s active now. With the starter, you
-          run this step yourself when you add a source.
+          refreshes a short summary of what’s active now.
         </p>
         <p>
           Why: what you teach an agent in one session is gone in the next,
@@ -272,7 +264,7 @@ export default function VaultProject() {
           className={styles.textLink}
           href="/blog/bridging-the-gap#a-memory-loop-not-a-document-dump"
         >
-          More in Bridging the Gap
+          More in When the Map Starts Learning
         </a>
 
         <h3 id="deliver" className={styles.subhead}>
@@ -281,13 +273,13 @@ export default function VaultProject() {
         <p>
           <strong>The big picture, when the session starts.</strong> The agent
           starts with a short map: the relevant standards, a summary of what’s
-          active now, and a path into deeper pages. It’s about 2 KB, down from
-          the 68 KB of pages I used to load, and the agent opens pages only when
-          the task needs them. A change can fix the problem in front of it and
-          still pull away from what you’re building, so the agent needs to know
-          what already exists and why. In the study, agents with access to the
-          Vault pushed back on a request for a tool that already existed in 9 of
-          16 runs, against 0 of 8 without it.
+          active now, and a path into deeper pages. It’s small, about 2 KB, and
+          the agent opens pages only when the task needs them. A change can fix
+          the problem in front of it and still pull away from what you’re
+          building, so the agent needs to know what already exists and why. In
+          the study, agents with access to the Vault pushed back on a request
+          for a tool that already existed in 9 of 16 runs, against 0 of 8
+          without it.
         </p>
         <p>
           <strong>The rule, when the agent edits a file.</strong> Coding work
@@ -322,9 +314,7 @@ export default function VaultProject() {
           orphaned pages, and gaps between the sources and the wiki. Reference
           pages can update on their own. Riskier knowledge, like a team standard
           or a decision, needs a person to approve it, and every change leaves
-          an audit trail. With the starter, you run <code>lint</code> yourself.
-          It proposes fixes and waits for your approval before it changes
-          anything.
+          an audit trail.
         </p>
         <p>
           Why: a rule delivered at the edit gets followed with confidence, wrong
@@ -334,7 +324,7 @@ export default function VaultProject() {
           className={styles.textLink}
           href="/blog/bridging-the-gap#a-memory-loop-not-a-document-dump"
         >
-          More in Bridging the Gap
+          More in When the Map Starts Learning
         </a>
       </section>
 

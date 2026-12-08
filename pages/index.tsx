@@ -82,9 +82,9 @@ export default function Home({ featuredPosts }: HomeProps) {
               agents when it matters, and test whether it helps.
             </p>
             <p className={styles.intro}>
-              I&apos;m Billy Bratz, a senior software engineer focused on
-              context engineering: what production agents are handed when they
-              answer, and what coding agents know when they write code.
+              I’m Billy Bratz, a senior software engineer focused on context
+              engineering: what production agents are handed when they answer,
+              and what coding agents know when they write code.
             </p>
             <div className={styles.actions}>
               <a className={styles.primaryAction} href="/ask">
@@ -97,7 +97,7 @@ export default function Home({ featuredPosts }: HomeProps) {
                 className={styles.secondaryAction}
                 href="/blog/proving-the-vaults-value"
               >
-                Proving the Vault&apos;s value
+                Proving the Vault’s value
               </a>
             </div>
           </div>
@@ -243,9 +243,9 @@ export default function Home({ featuredPosts }: HomeProps) {
             </h2>
             <p className={styles.sectionLede}>
               A customer-facing agent has a few seconds and a token budget per
-              turn. I&apos;m focused on the layer between the model and the
-              systems it calls: how fast context arrives, how much of it the
-              model carries, and how tools tell the model what they do.
+              turn. I’m focused on the layer between the model and the systems
+              it calls: how fast context arrives, how much of it the model
+              carries, and how tools tell the model what they do.
             </p>
             <div className={styles.links}>
               <a href="/production-agents">
@@ -257,14 +257,15 @@ export default function Home({ featuredPosts }: HomeProps) {
             <li>
               <p className={styles.listTitle}>Faster retrieval, same answers</p>
               <p className={styles.listBody}>
-                65% faster at the median, with 100% identical output.
+                65% lower latency at the median, with identical answers.
               </p>
             </li>
             <li>
               <p className={styles.listTitle}>Context bloat, taken apart</p>
               <p className={styles.listBody}>
-                A runaway token bill turned out to be over 99% inherited
-                conversation history, already there before any tool ran.
+                In a runaway token bill, over 99% of the first call’s context
+                was conversation history the agent inherited, there before any
+                tool ran.
               </p>
             </li>
             <li>
@@ -291,14 +292,14 @@ export default function Home({ featuredPosts }: HomeProps) {
           <div>
             <p className={styles.label}>Coding agents</p>
             <h2 id="coding-title">
-              Give a coding agent your team&apos;s context, and it writes your
-              team&apos;s code
+              Give a coding agent your team’s context, and it writes your team’s
+              code
             </h2>
             <p className={styles.sectionLede}>
-              Claude Code can program. It doesn&apos;t know why your system is
-              shaped the way it is, which decisions are settled, or which
-              mistakes already hurt you. I built The Vault to tell it, and
-              tested the difference with blind replays of real engineering work.
+              Claude Code can program. It doesn’t know why your system is shaped
+              the way it is, which decisions are settled, or which mistakes
+              already hurt you. I built The Vault to tell it, and tested the
+              difference with blind replays of real engineering work.
             </p>
             <ul className={styles.bulletList}>
               <li>
@@ -331,7 +332,7 @@ export default function Home({ featuredPosts }: HomeProps) {
                 Context for coding agents <Next />
               </a>
               <a href="/blog/proving-the-vaults-value">
-                Proving the Vault&apos;s value <Next />
+                Proving the Vault’s value <Next />
               </a>
             </div>
           </div>
@@ -379,9 +380,9 @@ export default function Home({ featuredPosts }: HomeProps) {
             <article className={`${styles.card} ${styles.cardPlain}`}>
               <h3>Blind judges, real review standards</h3>
               <p className={styles.cardBody}>
-                My A/B tests grade agent PRs with blind model judges, scorecards
-                built from 1,277 real human review comments, and two ranking
-                passes in different orders.
+                My A/B tests grade agent changes with blind model judges,
+                scorecards built from 1,277 real human review comments, and two
+                ranking passes in different orders.
               </p>
             </article>
             <article className={`${styles.card} ${styles.cardPlain}`}>
@@ -395,8 +396,9 @@ export default function Home({ featuredPosts }: HomeProps) {
             <article className={`${styles.card} ${styles.cardPlain}`}>
               <h3>When inefficiencies arise, test and correct</h3>
               <p className={styles.cardBody}>
-                A blind test flagged a workflow step that doubled cost without
-                improving results. Cutting it halved the cost.
+                A blind test showed one workflow step doubled cost for the
+                strongest model without improving its results. It now runs only
+                where it helps.
               </p>
             </article>
           </div>
@@ -454,7 +456,7 @@ export default function Home({ featuredPosts }: HomeProps) {
               </div>
             </article>
             <article className={styles.card}>
-              <h3>Billy&apos;s AI Skills</h3>
+              <h3>Billy’s AI Skills</h3>
               <p className={styles.cardBody}>
                 Recursive Language Model plugins for Claude Code and Codex. An
                 agent reasons over sources far bigger than its context window by

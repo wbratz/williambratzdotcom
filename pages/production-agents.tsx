@@ -16,8 +16,8 @@ export default function ProductionAgents() {
           <h1>The right context, at the right moment, at the right cost</h1>
           <p className={styles.lede}>
             A production agent has a few seconds and a token budget per turn.
-            What it&apos;s handed, and when, decides the answer as often as the
-            model does. Four levers matter.
+            What it’s handed, and when, decides the answer as often as the model
+            does. Four levers matter.
           </p>
           <nav aria-label="On this page">
             <ul className={styles.jump}>
@@ -102,8 +102,8 @@ export default function ProductionAgents() {
                 A chat agent ran up a huge token bill on one ordinary question,
                 and the failed tool calls looked guilty. Per-call token logs and
                 traces told a different story: the total was two model calls
-                added together, and over 99% of the first call&apos;s context
-                had arrived before any tool ran, inherited from conversation
+                added together, and over 99% of the first call’s context had
+                arrived before any tool ran, inherited from conversation
                 history. The fix belonged in the history, not the tools.
               </p>
             </article>
@@ -112,9 +112,9 @@ export default function ProductionAgents() {
               <h3>Measure before you cut</h3>
               <p className={styles.cardBody}>
                 Forwarding full output schemas to agents looked like a big token
-                cost. I A/B-tested it: input tokens didn&apos;t move, because
-                the agent framework keeps schemas as metadata and never sends
-                them to the model. The effort went somewhere that mattered.
+                cost. I A/B-tested it: input tokens didn’t move, because the
+                agent framework keeps schemas as metadata and never sends them
+                to the model. The effort went somewhere that mattered.
               </p>
             </article>
           </div>
@@ -147,7 +147,7 @@ export default function ProductionAgents() {
                 simply failed. I added repair that renames an argument only when
                 the mapping is provable, and about 9% of failed tool calls now
                 recover on their own. It never guesses and never drops a filter,
-                so a recovered call can&apos;t return the wrong answer.
+                so a recovered call can’t return the wrong answer.
               </p>
             </article>
           </div>

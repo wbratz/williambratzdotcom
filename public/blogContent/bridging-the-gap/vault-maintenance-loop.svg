@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
   <title id="title">The Vault maintenance loop</title>
-  <desc id="desc">New evidence is ingested daily, compiled weekly into linked knowledge, checked monthly for decay, and used by humans and agents, producing decisions and implementations that become new evidence.</desc>
+  <desc id="desc">Each night, new evidence is ingested and compiled into linked knowledge. A weekly lint checks it for decay. Humans and agents use it, producing decisions and implementations that become new evidence.</desc>
   <defs>
     <marker id="arrow3" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
       <path d="M0 0 10 5 0 10Z" fill="#eab65c"/>

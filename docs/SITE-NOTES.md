@@ -79,6 +79,9 @@ When an open item is done, delete it from the list and mention it in the log.
   agents, and each now links to the page that explains its fix. The home
   Coding agents section lists the four Vault cards. New social card with the
   four cards.
+- The overview describes the Vault, not the starter. Notes on what the starter
+  leaves out now sit only in "Set one up." The session map is "small, about
+  2 KB"; the before-and-after size stays in "Rules at the Edit."
 
 ### 2026-12-06: the Vault essay and system map, in concrete steps
 

@@ -71,11 +71,10 @@ export default function About() {
             </p>
             <h1>I build systems, then preserve what they teach us</h1>
             <p className={styles.lede}>
-              I&apos;m Billy Bratz. For 11 years, I&apos;ve built distributed
-              systems across identity, underwriting, analytics, and
-              conversational AI. Today I focus on context engineering: getting
-              AI agents the right context at the right time, in production and
-              in the codebase.
+              I’m Billy Bratz. For 11 years, I’ve built distributed systems
+              across identity, underwriting, analytics, and conversational AI.
+              Today I focus on context engineering: getting AI agents the right
+              context at the right time, in production and in the codebase.
             </p>
           </div>
           <img
@@ -98,16 +97,15 @@ export default function About() {
               works. Real users, imperfect data, latency budgets, and token
               costs all arrive at once, and most failures trace back to context:
               it came too late, there was too much of it, it was the wrong
-              piece, or the one fact that mattered was missing. That&apos;s the
-              layer I work on.
+              piece, or the one fact that mattered was missing. That’s the layer
+              I work on.
             </p>
             <p>
-              I&apos;m especially interested in the boundary between product
-              intent and engineering implementation. When the reason behind a
-              decision disappears, both people and agents are forced to
-              reconstruct it. Better context keeps that reasoning durable,
-              reviewable, and ready for the next person or agent who touches the
-              code.
+              I’m especially interested in the boundary between product intent
+              and engineering implementation. When the reason behind a decision
+              disappears, both people and agents are forced to reconstruct it.
+              Better context keeps that reasoning durable, reviewable, and ready
+              for the next person or agent who touches the code.
             </p>
           </div>
         </section>
@@ -194,14 +192,14 @@ export default function About() {
               <h3>Notes from the work</h3>
               <p>
                 I write about context engineering, production AI, and the
-                knowledge that source code alone can&apos;t preserve.
+                knowledge that source code alone can’t preserve.
               </p>
               <div className={styles.cardLinks}>
                 <Link href="/blog" legacyBehavior>
                   <a>Browse the essays</a>
                 </Link>
                 <Link href="/blog/proving-the-vaults-value" legacyBehavior>
-                  <a>Proving the Vault&apos;s value</a>
+                  <a>Proving the Vault’s value</a>
                 </Link>
               </div>
             </article>

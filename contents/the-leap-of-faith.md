@@ -6,7 +6,7 @@ updated: 2026-07-28
 description: A personal reflection on opportunity, calculated risk, and what can happen when you choose to take the leap.
 photo: "./leap_sm.jpg"
 banner: "../leap.jpg"
-imageAlt: A person leaping from a cliff into open water.
+imageAlt: A person in sneakers balancing on a wooden railing above a misty, forested valley.
 topics:
   - Personal
 featured: false

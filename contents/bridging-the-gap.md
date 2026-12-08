@@ -162,7 +162,7 @@ A weekly lint looks for decay: broken references, stale claims, contradictions, 
 
 *Revised November 2026. When I first wrote this, ingest ran daily, compile weekly, and lint monthly. Compile moved to nightly because material captured on a Monday stayed unsynthesized until Sunday, and synthesis is what makes it findable. Lint moved to weekly because the synthesis steps create orphans and drift every week, and a monthly check was too slow to catch them.*
 
-![The Vault continuously ingests new evidence, compiles linked knowledge, serves shared context, produces better work, and checks itself for decay.](/blogContent/bridging-the-gap/vault-maintenance-loop.svg)
+![Each night the Vault ingests new evidence and compiles linked knowledge. It serves shared context, produces better work, and checks itself weekly for decay.](/blogContent/bridging-the-gap/vault-maintenance-loop.svg)
 
 *This is the part a folder of documents does not provide. Use creates new evidence; maintenance turns that evidence into a better starting point for the next decision.*
 
