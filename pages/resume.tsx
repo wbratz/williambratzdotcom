@@ -168,9 +168,8 @@ export default function Resume() {
               <ul>
                 <li>
                   Moved the agents’ customer-context preloading onto Kafka (1M
-                  requests a week), with refresh on financing changes and burst
-                  protection that kept agent p95 at 1.2 s (1.1 s baseline) in a
-                  250-request test replay.
+                  requests a week), with burst protection that kept agent p95 at
+                  1.2 s (1.1 s baseline) in a 250-request test replay.
                 </li>
                 <li>
                   Cut median latency 65% in test (1.6 s to 555 ms), with
