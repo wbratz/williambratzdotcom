@@ -56,9 +56,12 @@ When an open item is done, delete it from the list and mention it in the log.
   already-published rules do not apply there. Anything an employer would treat
   as confidential stays out.
 - Writing and open source now come first, then experience, a short skills list,
-  and education. The text matches the approved résumé.
+  and education.
+- The résumé is highlights: one page, three or four one-line results per role.
+  Stories that need telling, like an incident diagnosis, are for a
+  conversation, not the page.
 - The PDF is printed from `/resume` with headless Chrome (Letter, 0.4 in
-  top and bottom, 0.55 in sides) and fits on two pages. Print styles keep the
+  top and bottom, 0.55 in sides) and fits on one page. Print styles keep the
   desktop layout so it does not fall back to the phone layout.
 
 ### 2026-12-07: the Vault described from its goal
