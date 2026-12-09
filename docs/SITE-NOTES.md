@@ -49,6 +49,20 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Log
 
+### 2026-12-09: résumé results say what they do for the agent
+
+- Each experience bullet now leads with what the work does for an agent:
+  the context it gets, the tools it calls, how a change is evaluated, and
+  whether its answers are right. Infrastructure detail stays second.
+- New bullets: context preloading on Kafka, and a tool that reported "none"
+  when its source had failed. The token-bill and routing-test bullets came out
+  because they had no result. The document-reading bullet now names the
+  shadow eval that gated the switch. The fraud-analysis and workload-identity
+  bullet came out to keep the page to one sheet.
+- Every claim was checked against its source by a separate reviewer. Numbers
+  measured only in test say "in test". The weekly volume comes from Datadog
+  over the last 7 days, rounded.
+
 ### 2026-12-08: the résumé follows résumé practice
 
 - By Billy's decision, the résumé page and its PDF use exact figures and
