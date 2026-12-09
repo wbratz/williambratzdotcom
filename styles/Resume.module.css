@@ -145,7 +145,6 @@
 }
 
 .roleHeading h3,
-.features h3,
 .education h3 {
   margin: 0;
   color: var(--heading-color);
@@ -192,6 +191,10 @@
   font-size: 0.82rem;
 }
 
+.assignmentContext {
+  margin: 0;
+}
+
 .resume ul {
   margin: 0.75rem 0 0;
   padding-left: 1.2rem;
@@ -206,18 +209,6 @@
   color: var(--link-color);
 }
 
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.75rem;
-}
-
-.features > div {
-  padding-top: 1rem;
-  border-top: 2px solid var(--border-color);
-}
-
-.features p,
 .section > p,
 .education p {
   margin: 0.6rem 0 0;
@@ -243,6 +234,10 @@
 
 .skills dd {
   margin: 0;
+}
+
+.links {
+  margin-top: 1.75rem;
 }
 
 .education {
@@ -290,7 +285,6 @@
     padding-left: 0.9rem;
   }
 
-  .features,
   .education {
     grid-template-columns: 1fr;
   }
@@ -312,6 +306,7 @@
     border-radius: 0;
     box-shadow: none;
     font-size: 9.5pt;
+    line-height: 1.35;
     --bg-color: #fff;
     --surface-bg: #fff;
     --text-color: #222;
@@ -339,9 +334,122 @@
     color: #5b3e08;
   }
 
-  .assignment,
-  .features > div,
+  .hero {
+    gap: 0.5rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .hero h1 {
+    font-size: 22pt;
+  }
+
+  .intro {
+    max-width: none;
+    margin-top: 0.4rem;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .section {
+    padding-top: 0.6rem;
+  }
+
+  .section > h2 {
+    margin-bottom: 0.45rem;
+  }
+
+  .role + .role {
+    margin-top: 0.9rem;
+  }
+
+  .assignment {
+    margin-top: 0.6rem;
+  }
+
+  .assignmentMeta {
+    margin: 0.1rem 0 0.3rem;
+  }
+
+  .resume ul {
+    margin-top: 0.3rem;
+  }
+
+  .links {
+    margin-top: 0.6rem;
+  }
+
+  .resume li {
+    margin: 0.1rem 0;
+  }
+
+  .roleHeading {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .roleHeading > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6rem;
+  }
+
+  .roleHeading > div > p::before {
+    content: "· ";
+  }
+
+  .roleHeading h3 {
+    font-size: 12pt;
+  }
+
+  .meta {
+    white-space: nowrap;
+  }
+
+  .assignment {
+    padding-left: 1rem;
+  }
+
+  .skills > div {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.15rem 0;
+  }
+
+  .education {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .education h3,
+  .education p {
+    display: inline;
+    margin: 0;
+  }
+
+  .education h3 {
+    font-size: 10pt;
+  }
+
+  .education p::before {
+    content: " · ";
+  }
+
+  .education .subtle {
+    font-size: inherit;
+  }
+
+  .resume li,
+  .roleHeading,
   .skills > div {
     break-inside: avoid;
+  }
+
+  .roleHeading,
+  .assignment h4,
+  .assignmentMeta {
+    break-after: avoid;
   }
 }
