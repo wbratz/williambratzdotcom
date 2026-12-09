@@ -93,15 +93,16 @@ export default function Resume() {
             </div>
             <ul>
               <li>
-                Built a context system that hands coding agents what the team
-                knows at session start, and the matching rule when they edit a
-                file it covers. Published an open source starter, and my former
-                team runs its own.
+                Built a context system that gives coding agents what the team
+                knows at session start, and the matching rule at each edit.
+                Published an open source starter. My former team runs its own,
+                kept current by their Slack agent.
               </li>
               <li>
-                In blind A/B replays of real engineering changes, Opus with the
-                Vault produced 45% more accepted changes, zero blocker or major
-                bugs (down from 9), and cost 47% less per accepted change.
+                Designed a blind A/B eval on replays of real engineering
+                changes: Opus with the Vault produced 45% more accepted changes,
+                zero blocker or major bugs (down from 9), and cost 47% less per
+                accepted change.
               </li>
             </ul>
           </div>
@@ -131,7 +132,8 @@ export default function Resume() {
                 <ExternalLink href="https://github.com/wbratz/billys-ai-skills">
                   Billy’s AI Skills
                 </ExternalLink>
-                , Claude Code and Codex plugins ·{" "}
+                , Recursive Language Model plugins that let Claude Code and
+                Codex work over sources too large for one context window ·{" "}
                 <ExternalLink href="https://github.com/wbratz/hugo-slack-bot">
                   Hugo
                 </ExternalLink>
@@ -156,8 +158,8 @@ export default function Resume() {
             <div className={styles.assignment}>
               <h4>LLM Platform, Conversational AI</h4>
               <p className={styles.assignmentMeta}>
-                Jun 2026–Present · Python, FastAPI, FastMCP, React, TypeScript,
-                Kubernetes, Datadog
+                Jun 2026–Present · Python, FastAPI, FastMCP, Kafka, Redis,
+                React, TypeScript, Kubernetes, Datadog
               </p>
               <p className={styles.assignmentContext}>
                 Context, tools, and the MCP gateway behind the company’s
@@ -165,20 +167,25 @@ export default function Resume() {
               </p>
               <ul>
                 <li>
-                  Cut median retrieval latency 65% (1.6 s to 555 ms) with
-                  identical answers on 170 of 170 calls.
+                  Moved the agents’ customer-context preloading onto Kafka (1M
+                  requests a week), with burst protection that kept agent p95 at
+                  1.2 s (1.1 s baseline) in a 250-request test replay.
                 </li>
                 <li>
-                  Led a second-provider rollout for document reading in 16 days:
-                  error rate halved (1.01% to 0.51%).
+                  Cut median latency 65% in test (1.6 s to 555 ms), with
+                  identical answers on 170 of 170 calls, on a knowledge search
+                  tool the voice agent had avoided as too slow.
                 </li>
                 <li>
-                  Traced a runaway token bill: over 99% of the first call’s
-                  context was conversation history, not tool output.
+                  Fixed a tool that had told the agent “no deadline, no risk
+                  flags” for three weeks after its data source broke: a failed
+                  source now reads as unknown, never as none, and CI checks its
+                  queries against upstream schemas.
                 </li>
                 <li>
-                  Built routing tests for all 60 MCP tools, and argument repair
-                  that recovers about 9% of failed tool calls.
+                  Added a second vision provider for document reading in 16
+                  days, switched on only after a shadow eval on 47k prod calls
+                  (labels matched 97%): error rate halved (1.01% to 0.51%).
                 </li>
               </ul>
             </div>
@@ -190,16 +197,12 @@ export default function Resume() {
               </p>
               <ul>
                 <li>
-                  Founded the team’s first MCP server and the company’s first
-                  Claude Code plugin marketplace.
+                  Founded the team’s first MCP server and agent (2025) and the
+                  company’s first Claude Code plugin marketplace.
                 </li>
                 <li>
-                  Built a pipeline that turns tickets into reviewable commits:
-                  about 20 commits in one 10.6-hour unsupervised run.
-                </li>
-                <li>
-                  Architected a fraud-analysis service for sixfold growth, and
-                  led the team’s move to secretless workload identity.
+                  Built an agent orchestrator that takes a ticket to reviewable
+                  commits unattended, each stage with fresh context.
                 </li>
               </ul>
             </div>
@@ -238,15 +241,15 @@ export default function Resume() {
             <div>
               <dt>AI and agents</dt>
               <dd>
-                MCP servers and gateways, evals, tool calling, RAG, Claude Code
-                plugins, Claude and OpenAI APIs
+                Context engineering, MCP servers and gateways, evals, tool
+                calling, RAG, Claude and OpenAI APIs
               </dd>
             </div>
             <div>
               <dt>Systems</dt>
               <dd>
-                FastAPI, React, .NET, Kafka, Kubernetes, Azure, AWS, Datadog,
-                OpenTelemetry
+                FastAPI, React, .NET, Kafka, Redis, Kubernetes, Azure, AWS,
+                Datadog, OpenTelemetry
               </dd>
             </div>
           </dl>
