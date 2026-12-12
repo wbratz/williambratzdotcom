@@ -55,7 +55,7 @@ step:
 - Static routes live in `src/pages/`.
 - Shared Astro shell lives in `src/layouts/BaseLayout.astro`.
 - Header and footer are native Astro components.
-- Five page bodies remain React components under `pages/` as a migration
+- Six page bodies remain React components under `pages/` as a migration
   bridge. They render only at build time and must not receive `client:*`
   directives.
 - Browser JavaScript should remain limited to theme switching, mobile

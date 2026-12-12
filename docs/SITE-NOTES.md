@@ -60,8 +60,10 @@ When an open item is done, delete it from the list and mention it in the log.
   Vault". The rule-routing result moved into the Vault context essay. three.js
   left the dependencies with the map.
 - The page credits Tiago Forte's second brain, Karpathy's LLM Wiki, the early
-  steps of Jessica Talisman's Ontology Pipeline, and the loop from software
-  factories.
+  steps of Jessica Talisman's Ontology Pipeline, and software factories, where
+  agents run each step of building software and what each step leaves behind
+  feeds the next. Software factories carry no link by Billy's choice: many
+  vendors and writers use the term, so no single source owns it.
 - A CSS-only animated diagram shows the whole system. A checkbox pauses it,
   and reduced motion shows a still picture. The four hook moments appear in
   plain words, with their Claude Code event names in small type.
