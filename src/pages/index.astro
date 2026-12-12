@@ -1,17 +1,53 @@
 ---
-import Home from "../../pages/index";
+import ContactCallout from "../components/ContactCallout";
+import VaultFlow from "../components/VaultFlow.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { getPosts, toDateString } from "../lib/posts";
+import { formatDate, getPosts, toDateString } from "../lib/posts";
+import { vaultStudyResults } from "../lib/vault-study";
+
+// The home page speaks in the same plain voice as the Vault page and shows the
+// same picture and the same three study results, with the sample beside them.
 
 const featuredPosts = (await getPosts())
   .filter((post) => post.data.featured)
-  .slice(0, 3)
-  .map((post) => ({
-    ...post.data,
-    date: toDateString(post.data.date),
-    updated: post.data.updated ? toDateString(post.data.updated) : undefined,
-    readingTime: post.readingTime,
-  }));
+  .slice(0, 3);
+
+const productionResults = [
+  {
+    value: "65% less",
+    label: "wait for a voice agent’s knowledge search, at the median",
+  },
+  { value: "100%", label: "of search answers the same after the speedup" },
+  {
+    value: "99%+",
+    label:
+      "of what the model first saw for one costly question was old chat history",
+  },
+];
+
+const method = [
+  "Every change I submit gets two fresh AI reviewers, never a copy of the AI that helped write it, because a copy would already agree with me.",
+  "Blind AI judges grade my agent tests, with scorecards built from 1,277 real human review comments.",
+  "Models suggest and judge. Plain code writes the files, checks every citation, and overrules an “approved” verdict when the code doesn’t build.",
+];
+
+const projects = [
+  {
+    name: "The Vault",
+    href: "https://github.com/wbratz/the-vault",
+    note: "The open-source version, with setup steps for Claude Code.",
+  },
+  {
+    name: "Billy’s AI Skills",
+    href: "https://github.com/wbratz/billys-ai-skills",
+    note: "Plugins for Claude Code and Codex that let an agent work through sources far bigger than it can read at once.",
+  },
+  {
+    name: "Hugo",
+    href: "https://github.com/wbratz/hugo-slack-bot",
+    note: "A Slack assistant that ranks technical news with Claude and posts a short daily digest instead of a firehose.",
+  },
+];
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -43,7 +79,7 @@ const personSchema = {
 
 <BaseLayout
   title="Billy Bratz | Context Engineering for AI Agents"
-  description="Senior software engineer Billy Bratz makes AI agents better by engineering their context: faster, leaner, routed correctly, and proven with blind tests."
+  description="Billy Bratz, a senior software engineer, works on what AI agents know when they act: agents that write code and agents that answer customers."
   canonical="https://www.williambratz.com"
 >
   <script
@@ -52,5 +88,433 @@ const personSchema = {
     type="application/ld+json"
     set:html={JSON.stringify(personSchema)}
   />
-  <Home featuredPosts={featuredPosts} />
+  <div class="home">
+    <header class="hero">
+      <p class="eyebrow">Context engineering for AI agents</p>
+      <h1>
+        Stop teaching your agents <span class="accent"
+          >the same thing twice.</span
+        >
+      </h1>
+      <p class="tagline">
+        I build systems that save what your team knows and serve it to AI agents
+        when it matters.
+      </p>
+      <p class="lede">
+        I’m Billy Bratz, a senior software engineer. My work covers two kinds of
+        agents: ones that write code and ones that answer customers.
+      </p>
+      <div class="actions">
+        <a class="button" href="/ask">Ask about my work</a>
+        <a class="button button-quiet" href="/projects/vault"
+          >How the Vault works</a
+        >
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="vault">
+      <p class="eyebrow">For agents that write code</p>
+      <h2 id="vault">The Vault</h2>
+      <p>
+        Coding agents lose much of what you teach them between sessions. The
+        Vault is a memory for your coding agent, built to save knowledge
+        automatically and serve it up when it matters.
+      </p>
+      <div class="diagram">
+        <VaultFlow />
+      </div>
+      <h3>What testing showed</h3>
+      <p>
+        I replayed real work requests with my own Vault on and off, and AI
+        judges scored the changes without knowing which runs used it. These are
+        Claude Opus results from a small sample, 24 runs each way.
+      </p>
+      <ul class="stats">
+        {
+          vaultStudyResults.map((result) => (
+            <li>
+              <strong>{result.value}</strong>
+              <span>{result.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p>
+        Claude Sonnet, the other model tested, improved less and still had
+        serious bugs. Read this as evidence from <a
+          href="/blog/proving-the-vaults-value">one study</a
+        >, not a promise for every model or kind of work.
+      </p>
+      <div class="links">
+        <a href="/projects/vault"
+          >How the Vault works <span aria-hidden="true">→</span></a
+        >
+        <a
+          href="https://github.com/wbratz/the-vault"
+          target="_blank"
+          rel="noreferrer"
+          >Open-source version for Claude Code <span aria-hidden="true">↗</span
+          ></a
+        >
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="production">
+      <p class="eyebrow">For agents that answer customers</p>
+      <h2 id="production">Fast answers, without the waste</h2>
+      <p>
+        A customer-facing agent has a few seconds to answer, and every reply
+        costs money. I work on getting it the knowledge it needs in time,
+        without paying for what it doesn’t need.
+      </p>
+      <ul class="stats">
+        {
+          productionResults.map((result) => (
+            <li>
+              <strong>{result.value}</strong>
+              <span>{result.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="note">
+        I also test which tool an agent picks, so I can check that a change to a
+        tool, prompt, or model still sends questions to the right place.
+      </p>
+      <div class="links">
+        <a href="/production-agents"
+          >Context for production agents <span aria-hidden="true">→</span></a
+        >
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="method">
+      <h2 id="method">I use AI to make AI better, and I check its work</h2>
+      <ul class="points">{method.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section class="section" aria-labelledby="writing">
+      <h2 id="writing">Writing</h2>
+      <ul class="list">
+        {
+          featuredPosts.map((post) => (
+            <li>
+              <time datetime={toDateString(post.data.date)}>
+                {formatDate(post.data.date)}
+              </time>
+              <a href={`/blog/${post.data.slug}`}>{post.data.title}</a>
+              <span>{post.data.description}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="links">
+        <a href="/blog">All writing <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="open-source">
+      <h2 id="open-source">Open source</h2>
+      <ul class="list">
+        {
+          projects.map((project) => (
+            <li>
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`${project.name} on GitHub`}
+              >
+                {project.name} <span aria-hidden="true">↗</span>
+              </a>
+              <span>{project.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="note">
+        Also: <a href="https://neverendingstorypointer.com"
+          >Neverending Story Pointer</a
+        >, free planning poker, and <a href="https://howuniqueisaguid.com"
+          >How Unique Is a GUID?</a
+        >, an interactive probability explainer.
+      </p>
+    </section>
+
+    <div class="contact">
+      <ContactCallout
+        title="Teaching your agents the same thing twice?"
+        body="Ask me a question, compare notes, or invite me to talk it through with your team."
+      />
+    </div>
+  </div>
 </BaseLayout>
+
+<style>
+  /* Same measure, type, and colors as the Vault page (src/pages/projects/vault.astro). */
+  .home {
+    --serif: "Source Serif 4", Georgia, serif;
+    width: min(calc(100% - 2rem), 60rem);
+    margin: 0 auto;
+  }
+
+  .hero {
+    padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .eyebrow {
+    margin: 0 0 1rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .hero h1 {
+    margin: 0;
+    color: var(--heading-color);
+    font-size: clamp(2.9rem, 8vw, 5.25rem);
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .accent {
+    color: var(--link-color);
+  }
+
+  .tagline {
+    max-width: 30ch;
+    margin: 1.5rem 0 0;
+    color: var(--heading-color);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.24;
+    text-wrap: balance;
+  }
+
+  .lede,
+  .section > p:not(.eyebrow),
+  .points {
+    color: var(--text-color);
+    font-family: var(--serif);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .lede {
+    max-width: 62ch;
+    margin: 1rem 0 0;
+    font-size: clamp(1.11rem, 2vw, 1.28rem);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .button {
+    min-height: 2.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.68rem 1.1rem;
+    color: var(--surface-bg);
+    background: var(--link-color);
+    border: 1px solid var(--link-color);
+    border-radius: 0.55rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .button:hover {
+    color: var(--surface-bg);
+    filter: brightness(1.08);
+  }
+
+  .button-quiet,
+  .button-quiet:hover {
+    color: var(--heading-color);
+    background: transparent;
+    border-color: var(--border-color);
+    filter: none;
+  }
+
+  .button-quiet:hover {
+    border-color: var(--text-muted);
+  }
+
+  .section {
+    padding: clamp(2.5rem, 6vw, 4rem) 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .section h2 {
+    margin: 0;
+    color: var(--heading-color);
+    font-size: clamp(1.9rem, 4.8vw, 3rem);
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .section h3 {
+    margin: 2rem 0 0;
+    color: var(--heading-color);
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+
+  .section > p:not(.eyebrow),
+  .points {
+    max-width: 66ch;
+    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  }
+
+  .section > p:not(.eyebrow) {
+    margin: 1rem 0 0;
+  }
+
+  .section > p.note {
+    color: var(--text-muted);
+    font-size: 1rem;
+  }
+
+  /* Links in running text match the essays and the Vault page. */
+  .section > p a {
+    color: var(--link-color);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  .section > p a:hover {
+    color: var(--heading-color);
+  }
+
+  .diagram {
+    margin: 2rem 0 0;
+  }
+
+  .points {
+    margin: 1.5rem 0 0;
+    padding-left: 1.35rem;
+  }
+
+  .points li + li {
+    margin-top: 0.6rem;
+  }
+
+  .points li::marker {
+    color: var(--link-color);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stats li {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.7rem;
+  }
+
+  .stats strong {
+    color: var(--heading-color);
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .stats span {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .links a {
+    color: var(--link-color);
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: var(--border-color);
+    text-underline-offset: 0.22em;
+  }
+
+  .links a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .list {
+    display: grid;
+    gap: 1.4rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .list li {
+    display: grid;
+    gap: 0.25rem;
+    max-width: 66ch;
+  }
+
+  .list time {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .list a {
+    justify-self: start;
+    color: var(--link-color);
+    font-size: 1.1rem;
+    font-weight: 650;
+    line-height: 1.35;
+    text-decoration: underline;
+    text-decoration-color: var(--border-color);
+    text-underline-offset: 0.22em;
+  }
+
+  .list a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Only the description under each link, not the arrow inside it. */
+  .list li > span {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .contact {
+    padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(4rem, 9vw, 7rem);
+    border-top: 1px solid var(--border-color);
+  }
+
+  /* Three results: one column, then all three in a row, never two and one. */
+  @media (min-width: 40rem) {
+    .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

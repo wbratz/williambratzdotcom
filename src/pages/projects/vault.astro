@@ -2,6 +2,7 @@
 import ContactCallout from "../../components/ContactCallout";
 import VaultFlow from "../../components/VaultFlow.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { vaultStudyResults } from "../../lib/vault-study";
 
 const description =
   "The Vault is built to save knowledge automatically and serve it to your coding agent when it matters: answers with sources, and rules when they apply.";
@@ -68,12 +69,6 @@ const moments = [
     hook: "PostToolUseFailure",
     what: "The known way around it.",
   },
-];
-
-const results = [
-  { value: "29% less", label: "time per change" },
-  { value: "9 to 0", label: "serious bugs (blocker or major)" },
-  { value: "47% less", label: "model cost per accepted change" },
 ];
 
 const reading = [
@@ -206,7 +201,7 @@ const reading = [
       </p>
       <ul class="stats">
         {
-          results.map((result) => (
+          vaultStudyResults.map((result) => (
             <li>
               <strong>{result.value}</strong>
               <span>{result.label}</span>
@@ -442,6 +437,7 @@ const reading = [
     color: var(--text-muted);
     font-size: 0.92rem;
     line-height: 1.4;
+    text-wrap: balance;
   }
 
   .button {

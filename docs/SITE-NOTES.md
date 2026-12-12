@@ -15,10 +15,12 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Open work
 
-- **Sample sizes and dates on every statistic.** Show how many runs or cases sit
-  behind each number, next to the number, on the home page, `/projects/vault`,
-  and in the essays. The accepted-change difference (11 vs 16 of 24 runs) is
-  small at that size, so keep its caveat prominent and lead with the cost and
+- **Sample sizes and dates on every statistic.** The Vault study numbers show
+  their sample on the home page, `/projects/vault`, and in the study essay, but
+  not on the `/production-agents` cost card. The production results on the
+  home page and `/production-agents` show no sample, and no page dates its
+  numbers yet. The accepted-change difference (11 vs 16 of 24 runs) is small
+  at that size, so keep its caveat prominent and lead with the cost and
   serious-bug results where the evidence is stronger. The rule-routing test
   shows its counts (20 of 21 vs 16 of 21 runs, seven practice tasks) in the
   Vault context essay.
@@ -51,10 +53,11 @@ When an open item is done, delete it from the list and mention it in the log.
   in plain words and in this order: what it is for, how it learns, answers
   with sources, help when no question is asked, what testing showed, and the
   open-source version on GitHub, where the technical details live.
-- One definition on the cards (Home, About, AI engineering, Projects) and at
-  the top of the Vault context essay: the Vault is a memory for your coding
-  agent, built to save knowledge automatically and serve it up when it
-  matters. Older essays keep their own wording.
+- One definition in the home page's Vault section, on the cards (About, AI
+  engineering, Projects), and at the top of the Vault context essay: the
+  Vault is a memory for your coding agent, built to save knowledge
+  automatically and serve it up when it matters. Older essays keep their own
+  wording.
 - `/coding-agents` and the 3D system map at `/projects/vault/path` are gone.
   Both redirect (301) to `/projects/vault`, and the nav link is now "The
   Vault". The rule-routing result moved into the Vault context essay. three.js
@@ -75,6 +78,16 @@ When an open item is done, delete it from the list and mention it in the log.
 - The setup walkthrough and the "when it won't help" list left the page. Setup
   is in the GitHub README, and the essays keep the limits.
 - New social card at `/social/vault-overview.png`.
+- The home page now matches the Vault page: a native Astro page in the same
+  plain voice, with the same diagram, the same definition, and the same three
+  study results, method, sample, and Sonnet caveat. Both pages read the
+  results from `src/lib/vault-study.ts`. Its Open source list calls the
+  repository the open-source version, with setup steps for Claude Code.
+  Agents that answer customers get a plain section with three published
+  results; the 99%+ says "what the model first saw", as `/production-agents`
+  limits it to the first call. The code trace, the stats band, the
+  four-problem grid, and the +45% headline left the page; their details live
+  on `/production-agents`, `/projects/vault`, and in the essays.
 
 ### 2026-12-08: the résumé follows résumé practice
 
