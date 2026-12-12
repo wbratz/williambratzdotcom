@@ -17,7 +17,10 @@ const productionResults = [
     value: "65% less",
     label: "wait for a voice agent’s knowledge search, at the median",
   },
-  { value: "100%", label: "of search answers the same after the speedup" },
+  {
+    value: "100%",
+    label: "of search answers stayed the same after the speedup",
+  },
   {
     value: "99%+",
     label:
@@ -26,8 +29,8 @@ const productionResults = [
 ];
 
 const method = [
-  "Every change I submit gets two fresh AI reviewers, never a copy of the AI that helped write it, because a copy would already agree with me.",
-  "Blind AI judges grade my agent tests, with scorecards built from 1,277 real human review comments.",
+  "Every change I submit gets two fresh AI reviewers, never a copy of the AI session that helped write it, because a copy would already agree with me.",
+  "Blind AI judges grade the changes in my agent tests, with scorecards built from 1,277 real human review comments.",
   "Models suggest and judge. Plain code writes the files, checks every citation, and overrules an “approved” verdict when the code doesn’t build.",
 ];
 
