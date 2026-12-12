@@ -33,9 +33,9 @@ export default function Projects() {
           <p className={styles.eyebrow}>Selected projects</p>
           <h1>Systems that make AI more useful in the real world</h1>
           <p>
-            AI tools I built: a second brain for my coding agents, plugins that
-            let an agent work through sources bigger than its context window,
-            and a daily AI news digest. Two smaller projects are here too: a
+            AI tools I built: a memory for my coding agents, plugins that let an
+            agent work through sources bigger than its context window, and a
+            daily AI news digest. Two smaller projects are here too: a
             planning-poker room for teams and an interactive look at how unique
             a GUID is.
           </p>
@@ -47,15 +47,21 @@ export default function Projects() {
               <p className={styles.projectType}>Knowledge infrastructure</p>
               <h2>The Vault</h2>
               <p>
-                A second brain for my coding agents. It keeps what we learned,
-                decided, and are building toward, and brings it to the agent
-                when a decision comes up, so the agent can make the right call.
+                A memory for your coding agent, built to save knowledge
+                automatically and serve it up when it matters.
               </p>
               <div className={styles.actions}>
                 <Link href="/projects/vault">Explore The Vault</Link>
                 <Link href="/blog/rules-at-the-edit">
                   Read Rules at the Edit
                 </Link>
+                <a
+                  href="https://github.com/wbratz/the-vault"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View source <span aria-hidden="true">↗</span>
+                </a>
               </div>
             </div>
             <img

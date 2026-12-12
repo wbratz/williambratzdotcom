@@ -1,0 +1,1629 @@
+---
+// The Vault, animated: knowledge from your work flows into the Vault, which files it as notes
+// and serves it two ways, then the finished work flows back in. CSS-only motion (no script),
+// a native checkbox pauses it, and prefers-reduced-motion shows the complete still picture.
+// Theme tokens and the Inter font come from styles/globals.css. Use it once per page: its ids are fixed.
+---
+
+<figure class="vault-flow">
+  <input class="vault-flow__toggle" type="checkbox" id="vault-flow-pause" />
+  <label class="vault-flow__control" for="vault-flow-pause"
+    >Pause animation</label
+  >
+  <div class="vault-flow__stage">
+    <svg
+      class="vault-flow__svg vault-flow__svg--wide"
+      viewBox="0 0 960 446"
+      role="img"
+      aria-labelledby="vault-flow-wide-title"
+      aria-describedby="vault-flow-wide-desc"
+    >
+      <title id="vault-flow-wide-title">How the Vault works</title>
+      <desc id="vault-flow-wide-desc"
+        >Knowledge flows into the Vault from documents, notes on how the code
+        works, AI coding sessions, your corrections, and the paper trail of work
+        requests, pull requests, and decision records. Each night the Vault
+        files it as plain-text notes, each citing its source. From there it
+        reaches your coding agent in two ways. When you ask a question, the
+        agent answers with links to its sources. When a work request asks no
+        question, Claude Code hooks hand the agent what applies at four moments:
+        when a session starts, when you send a request, when the agent edits a
+        file or runs a command, and when a connected tool fails. What the work
+        leaves behind flows back in, so the next piece of work starts with what
+        the last one learned.</desc
+      >
+      <defs>
+        <marker
+          id="vault-flow-wide-arrow"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerUnits="userSpaceOnUse"
+          markerWidth="10"
+          markerHeight="10"
+          orient="auto-start-reverse"
+        >
+          <path class="vf-arrowhead" d="M0 0.8 9.6 5 0 9.2z"></path>
+        </marker>
+      </defs>
+
+      <g class="vf-lines">
+        <path
+          class="vf-line"
+          d="M214 136 C256 136 254 203 294 203"
+          marker-end="url(#vault-flow-wide-arrow)"></path>
+        <path
+          class="vf-line"
+          d="M214 178 C256 178 254 203 294 203"
+          marker-end="url(#vault-flow-wide-arrow)"></path>
+        <path
+          class="vf-line"
+          d="M214 220 C256 220 254 203 294 203"
+          marker-end="url(#vault-flow-wide-arrow)"></path>
+        <path
+          class="vf-line"
+          d="M214 262 C256 262 254 203 294 203"
+          marker-end="url(#vault-flow-wide-arrow)"></path>
+        <path
+          class="vf-line"
+          d="M214 304 C256 304 254 203 294 203"
+          marker-end="url(#vault-flow-wide-arrow)"></path>
+        <path
+          class="vf-line"
+          d="M516 203 C556 203 552 83 590 83"
+          marker-end="url(#vault-flow-wide-arrow)"></path>
+        <path
+          class="vf-line"
+          d="M516 203 C556 203 552 271 590 271"
+          marker-end="url(#vault-flow-wide-arrow)"></path>
+        <path
+          class="vf-line vf-line--return"
+          d="M626 405 V422 Q626 438 610 438 H124 Q108 438 108 422 V337"
+          marker-end="url(#vault-flow-wide-arrow)"></path>
+      </g>
+      <text class="vf-return-label" x="367" y="426" text-anchor="middle"
+        >The next piece of work starts with what the last one learned</text
+      >
+
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-move vf-at-0"
+        d="M214 136 C256 136 254 203 294 203"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-move vf-at-0"
+        d="M214 136 C256 136 254 203 294 203"
+        pathLength="100"></path>
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-move vf-at-300"
+        d="M214 178 C256 178 254 203 294 203"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-move vf-at-300"
+        d="M214 178 C256 178 254 203 294 203"
+        pathLength="100"></path>
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-move vf-at-600"
+        d="M214 220 C256 220 254 203 294 203"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-move vf-at-600"
+        d="M214 220 C256 220 254 203 294 203"
+        pathLength="100"></path>
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-move vf-at-900"
+        d="M214 262 C256 262 254 203 294 203"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-move vf-at-900"
+        d="M214 262 C256 262 254 203 294 203"
+        pathLength="100"></path>
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-move vf-at-1200"
+        d="M214 304 C256 304 254 203 294 203"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-move vf-at-1200"
+        d="M214 304 C256 304 254 203 294 203"
+        pathLength="100"></path>
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-move vf-at-2700"
+        d="M516 203 C556 203 552 83 590 83"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-move vf-at-2700"
+        d="M516 203 C556 203 552 83 590 83"
+        pathLength="100"></path>
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-move vf-at-4700"
+        d="M516 203 C556 203 552 271 590 271"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-move vf-at-4700"
+        d="M516 203 C556 203 552 271 590 271"
+        pathLength="100"></path>
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-return-wide vf-at-9300"
+        d="M626 405 V422 Q626 438 610 438 H124 Q108 438 108 422 V337"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-return-wide vf-at-9300"
+        d="M626 405 V422 Q626 438 610 438 H124 Q108 438 108 422 V337"
+        pathLength="100"></path>
+
+      <g class="vf-tray">
+        <rect class="vf-card" x="1" y="72" width="213" height="262" rx="18"
+        ></rect>
+        <rect
+          class="vf-tray-glow vf-anim vf-glow-soft vf-at-13550"
+          x="1"
+          y="72"
+          width="213"
+          height="262"
+          rx="18"></rect>
+        <text class="vf-kicker" x="21" y="104">FROM YOUR WORK</text>
+        <g class="vf-icon" transform="translate(21 128)"
+          ><path d="M3.5 1.5h6l3 3v10h-9z"></path><path d="M9.5 1.5v3h3"
+          ></path><path d="M6 8.5h4M6 11.5h4"></path></g
+        >
+        <text class="vf-label" x="47" y="141.2">Documents</text>
+        <g class="vf-icon" transform="translate(21 170)"
+          ><path d="M5.5 4 1.75 8l3.75 4M10.5 4l3.75 4-3.75 4"></path></g
+        >
+        <text class="vf-label" x="47" y="183.2">How the code works</text>
+        <g class="vf-icon" transform="translate(21 212)"
+          ><path d="M2 3h12v8.25H8.25L5 14v-2.75H2z"></path></g
+        >
+        <text class="vf-label" x="47" y="225.2">AI coding sessions</text>
+        <g class="vf-icon" transform="translate(21 254)"
+          ><circle cx="8" cy="5" r="2.9"></circle><path
+            d="M2.5 14.5c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"></path></g
+        >
+        <text class="vf-label" x="47" y="267.2">Your corrections</text>
+        <g class="vf-icon" transform="translate(21 296)"
+          ><circle cx="8" cy="8" r="6.25"></circle><path
+            d="m5.3 8.2 1.9 1.9 3.6-3.9"></path></g
+        >
+        <text class="vf-label" x="47" y="309.2">Decision records</text>
+      </g>
+
+      <g class="vf-vault">
+        <rect
+          class="vf-card vf-card--vault"
+          x="296"
+          y="82"
+          width="220"
+          height="242"
+          rx="18"></rect>
+        <text class="vf-vault-title" x="316" y="118">The Vault</text>
+        <text class="vf-muted" x="316" y="143">Filed each night as notes,</text>
+        <text class="vf-muted" x="316" y="163">each citing its source.</text>
+        <g class="vf-note">
+          <rect
+            class="vf-note-box"
+            x="314"
+            y="180"
+            width="184"
+            height="36"
+            rx="8"></rect>
+          <rect class="vf-bar" x="326" y="191" width="96" height="6" rx="3"
+          ></rect>
+          <rect class="vf-bar" x="326" y="200" width="62" height="6" rx="3"
+          ></rect>
+          <g class="vf-icon" transform="translate(472 190)"
+            ><path d="M6.6 9.4l2.8-2.8"></path><path
+              d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+              d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+          >
+          <rect
+            class="vf-note-glow vf-anim vf-glow vf-at-1600"
+            x="314"
+            y="180"
+            width="184"
+            height="36"
+            rx="8"></rect>
+        </g>
+        <g class="vf-note">
+          <rect
+            class="vf-note-box"
+            x="314"
+            y="224"
+            width="184"
+            height="36"
+            rx="8"></rect>
+          <rect class="vf-bar" x="326" y="235" width="78" height="6" rx="3"
+          ></rect>
+          <rect class="vf-bar" x="326" y="244" width="108" height="6" rx="3"
+          ></rect>
+          <g class="vf-icon" transform="translate(472 234)"
+            ><path d="M6.6 9.4l2.8-2.8"></path><path
+              d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+              d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+          >
+          <rect
+            class="vf-note-glow vf-anim vf-glow vf-at-2200"
+            x="314"
+            y="224"
+            width="184"
+            height="36"
+            rx="8"></rect>
+        </g>
+        <g class="vf-note">
+          <rect
+            class="vf-note-box"
+            x="314"
+            y="268"
+            width="184"
+            height="36"
+            rx="8"></rect>
+          <rect class="vf-bar" x="326" y="279" width="104" height="6" rx="3"
+          ></rect>
+          <rect class="vf-bar" x="326" y="288" width="70" height="6" rx="3"
+          ></rect>
+          <g class="vf-icon" transform="translate(472 278)"
+            ><path d="M6.6 9.4l2.8-2.8"></path><path
+              d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+              d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+          >
+          <rect
+            class="vf-note-glow vf-anim vf-glow vf-at-2800"
+            x="314"
+            y="268"
+            width="184"
+            height="36"
+            rx="8"></rect>
+        </g>
+      </g>
+
+      <g class="vf-ask">
+        <rect class="vf-card" x="592" y="1" width="367" height="164" rx="18"
+        ></rect>
+        <text class="vf-kicker" x="616" y="31">YOU ASK</text>
+        <text class="vf-title" x="616" y="58">Answers with sources</text>
+        <path
+          class="vf-bubble"
+          d="M707 71H917A12 12 0 0 1 929 83V89C929 98 931 104 936 107C930 108 922 106 915 101H707A12 12 0 0 1 695 89V83A12 12 0 0 1 707 71Z"
+        ></path>
+        <text class="vf-question" x="710" y="91.2"
+          >How do I roll back a release?</text
+        >
+        <rect class="vf-bar" x="616" y="117" width="198" height="7" rx="3.5"
+        ></rect>
+        <rect class="vf-bar" x="616" y="133" width="115" height="7" rx="3.5"
+        ></rect>
+
+        <rect class="vf-pill" x="743" y="126.5" width="38" height="20" rx="10"
+        ></rect>
+        <g class="vf-icon" transform="translate(754 128.5)"
+          ><path d="M6.6 9.4l2.8-2.8"></path><path
+            d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+            d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+        >
+        <g class="vf-pill-on vf-anim vf-glow-long vf-at-4300">
+          <rect
+            class="vf-pill-fill"
+            x="743"
+            y="126.5"
+            width="38"
+            height="20"
+            rx="10"></rect>
+          <g class="vf-icon vf-icon--on" transform="translate(754 128.5)"
+            ><path d="M6.6 9.4l2.8-2.8"></path><path
+              d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+              d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+          >
+        </g>
+
+        <rect class="vf-pill" x="787" y="126.5" width="38" height="20" rx="10"
+        ></rect>
+        <g class="vf-icon" transform="translate(798 128.5)"
+          ><path d="M6.6 9.4l2.8-2.8"></path><path
+            d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+            d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+        >
+        <g class="vf-pill-on vf-anim vf-glow-long vf-at-4650">
+          <rect
+            class="vf-pill-fill"
+            x="787"
+            y="126.5"
+            width="38"
+            height="20"
+            rx="10"></rect>
+          <g class="vf-icon vf-icon--on" transform="translate(798 128.5)"
+            ><path d="M6.6 9.4l2.8-2.8"></path><path
+              d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+              d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+          >
+        </g>
+      </g>
+
+      <g class="vf-deliver">
+        <rect class="vf-card" x="592" y="181" width="367" height="224" rx="18"
+        ></rect>
+        <text class="vf-kicker" x="616" y="211">NO QUESTION NEEDED</text>
+        <text class="vf-title" x="616" y="238"
+          >What applies, at four moments</text
+        >
+        <path class="vf-rail" d="M626 271 V379"></path>
+        <path
+          class="vf-progress vf-anim vf-progress-run vf-at-6300"
+          d="M626 271 V379"
+          pathLength="100"></path>
+        <path
+          class="vf-dot vf-dot-halo vf-anim vf-steps vf-at-6300"
+          d="M626 271 V379"
+          pathLength="100"></path><path
+          class="vf-dot vf-dot-core vf-anim vf-steps vf-at-6300"
+          d="M626 271 V379"
+          pathLength="100"></path>
+        <g class="vf-moment">
+          <title>When a session starts (SessionStart)</title>
+          <rect class="vf-node" x="616" y="263" width="20" height="16" rx="4"
+          ></rect>
+          <path class="vf-node-lines" d="M620.5 268.5h11M620.5 273.5h7"></path>
+          <g class="vf-node-on vf-anim vf-pop vf-at-6200">
+            <rect
+              class="vf-node-fill"
+              x="616"
+              y="263"
+              width="20"
+              height="16"
+              rx="4"></rect>
+            <path
+              class="vf-node-lines vf-node-lines--on"
+              d="M620.5 268.5h11M620.5 273.5h7"></path>
+          </g>
+          <text class="vf-label" x="650" y="276.2">A session starts</text>
+        </g>
+        <g class="vf-moment">
+          <title>When you send a request (UserPromptSubmit)</title>
+          <rect class="vf-node" x="616" y="299" width="20" height="16" rx="4"
+          ></rect>
+          <path class="vf-node-lines" d="M620.5 304.5h11M620.5 309.5h7"></path>
+          <g class="vf-node-on vf-anim vf-pop vf-at-7050">
+            <rect
+              class="vf-node-fill"
+              x="616"
+              y="299"
+              width="20"
+              height="16"
+              rx="4"></rect>
+            <path
+              class="vf-node-lines vf-node-lines--on"
+              d="M620.5 304.5h11M620.5 309.5h7"></path>
+          </g>
+          <text class="vf-label" x="650" y="312.2">You send a request</text>
+        </g>
+        <g class="vf-moment">
+          <title>
+            When the agent edits a file or runs a command (PreToolUse)
+          </title>
+          <rect class="vf-node" x="616" y="335" width="20" height="16" rx="4"
+          ></rect>
+          <path class="vf-node-lines" d="M620.5 340.5h11M620.5 345.5h7"></path>
+          <g class="vf-node-on vf-anim vf-pop vf-at-7900 vf-still">
+            <rect
+              class="vf-node-fill"
+              x="616"
+              y="335"
+              width="20"
+              height="16"
+              rx="4"></rect>
+            <path
+              class="vf-node-lines vf-node-lines--on"
+              d="M620.5 340.5h11M620.5 345.5h7"></path>
+          </g>
+          <text class="vf-label" x="650" y="348.2">The agent edits a file</text>
+        </g>
+        <g class="vf-moment">
+          <title>When a connected tool fails (PostToolUseFailure)</title>
+          <rect class="vf-node" x="616" y="371" width="20" height="16" rx="4"
+          ></rect>
+          <path class="vf-node-lines" d="M620.5 376.5h11M620.5 381.5h7"></path>
+          <g class="vf-node-on vf-anim vf-pop vf-at-8750">
+            <rect
+              class="vf-node-fill"
+              x="616"
+              y="371"
+              width="20"
+              height="16"
+              rx="4"></rect>
+            <path
+              class="vf-node-lines vf-node-lines--on"
+              d="M620.5 376.5h11M620.5 381.5h7"></path>
+          </g>
+          <text class="vf-label" x="650" y="384.2">A connected tool fails</text>
+        </g>
+      </g>
+    </svg>
+
+    <svg
+      class="vault-flow__svg vault-flow__svg--tall"
+      viewBox="0 0 360 870"
+      role="img"
+      aria-labelledby="vault-flow-tall-title"
+      aria-describedby="vault-flow-tall-desc"
+    >
+      <title id="vault-flow-tall-title">How the Vault works</title>
+      <desc id="vault-flow-tall-desc"
+        >Knowledge flows into the Vault from documents, notes on how the code
+        works, AI coding sessions, your corrections, and the paper trail of work
+        requests, pull requests, and decision records. Each night the Vault
+        files it as plain-text notes, each citing its source. From there it
+        reaches your coding agent in two ways. When you ask a question, the
+        agent answers with links to its sources. When a work request asks no
+        question, Claude Code hooks hand the agent what applies at four moments:
+        when a session starts, when you send a request, when the agent edits a
+        file or runs a command, and when a connected tool fails. What the work
+        leaves behind flows back in, so the next piece of work starts with what
+        the last one learned.</desc
+      >
+      <defs>
+        <marker
+          id="vault-flow-tall-arrow"
+          viewBox="0 0 10 10"
+          refX="9"
+          refY="5"
+          markerUnits="userSpaceOnUse"
+          markerWidth="10"
+          markerHeight="10"
+          orient="auto-start-reverse"
+        >
+          <path class="vf-arrowhead" d="M0 0.8 9.6 5 0 9.2z"></path>
+        </marker>
+      </defs>
+
+      <g class="vf-lines">
+        <path
+          class="vf-line"
+          d="M46 93 H34 Q20 93 20 107 V207"
+          marker-end="url(#vault-flow-tall-arrow)"></path>
+        <path
+          class="vf-line"
+          d="M20 357 V391 Q20 405 34 405 H44"
+          marker-end="url(#vault-flow-tall-arrow)"></path>
+        <path
+          class="vf-line"
+          d="M20 357 V651 Q20 665 34 665 H44"
+          marker-end="url(#vault-flow-tall-arrow)"></path>
+        <path
+          class="vf-line vf-line--return"
+          d="M76 789 V801 Q76 815 90 815 H341 Q355 815 355 801 V101 Q355 93 347 93 H337"
+          marker-end="url(#vault-flow-tall-arrow)"></path>
+      </g>
+      <text class="vf-return-label" x="190" y="841" text-anchor="middle"
+        >The next piece of work starts</text
+      >
+      <text class="vf-return-label" x="190" y="861" text-anchor="middle"
+        >with what the last one learned</text
+      >
+
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-move-lin vf-at-0"
+        d="M46 93 H34 Q20 93 20 107 V207"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-move-lin vf-at-0"
+        d="M46 93 H34 Q20 93 20 107 V207"
+        pathLength="100"></path>
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-move-lin vf-at-500"
+        d="M46 93 H34 Q20 93 20 107 V207"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-move-lin vf-at-500"
+        d="M46 93 H34 Q20 93 20 107 V207"
+        pathLength="100"></path>
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-move-lin vf-at-1000"
+        d="M46 93 H34 Q20 93 20 107 V207"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-move-lin vf-at-1000"
+        d="M46 93 H34 Q20 93 20 107 V207"
+        pathLength="100"></path>
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-move vf-at-2700"
+        d="M20 357 V391 Q20 405 34 405 H44"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-move vf-at-2700"
+        d="M20 357 V391 Q20 405 34 405 H44"
+        pathLength="100"></path>
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-deliver-tall vf-at-4500"
+        d="M20 357 V651 Q20 665 34 665 H44"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-deliver-tall vf-at-4500"
+        d="M20 357 V651 Q20 665 34 665 H44"
+        pathLength="100"></path>
+      <path
+        class="vf-dot vf-dot-halo vf-anim vf-return-tall vf-at-9300"
+        d="M76 789 V801 Q76 815 90 815 H341 Q355 815 355 801 V101 Q355 93 347 93 H337"
+        pathLength="100"></path><path
+        class="vf-dot vf-dot-core vf-anim vf-return-tall vf-at-9300"
+        d="M76 789 V801 Q76 815 90 815 H341 Q355 815 355 801 V101 Q355 93 347 93 H337"
+        pathLength="100"></path>
+
+      <g class="vf-tray">
+        <rect class="vf-card" x="46" y="1" width="288" height="184" rx="18"
+        ></rect>
+        <rect
+          class="vf-tray-glow vf-anim vf-glow-soft vf-at-13850"
+          x="46"
+          y="1"
+          width="288"
+          height="184"
+          rx="18"></rect>
+        <text class="vf-kicker" x="66" y="31">FROM YOUR WORK</text>
+        <g class="vf-icon" transform="translate(66 46)"
+          ><path d="M3.5 1.5h6l3 3v10h-9z"></path><path d="M9.5 1.5v3h3"
+          ></path><path d="M6 8.5h4M6 11.5h4"></path></g
+        >
+        <text class="vf-label" x="92" y="59.2">Documents</text>
+        <g class="vf-icon" transform="translate(66 73)"
+          ><path d="M5.5 4 1.75 8l3.75 4M10.5 4l3.75 4-3.75 4"></path></g
+        >
+        <text class="vf-label" x="92" y="86.2">How the code works</text>
+        <g class="vf-icon" transform="translate(66 100)"
+          ><path d="M2 3h12v8.25H8.25L5 14v-2.75H2z"></path></g
+        >
+        <text class="vf-label" x="92" y="113.2">AI coding sessions</text>
+        <g class="vf-icon" transform="translate(66 127)"
+          ><circle cx="8" cy="5" r="2.9"></circle><path
+            d="M2.5 14.5c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5"></path></g
+        >
+        <text class="vf-label" x="92" y="140.2">Your corrections</text>
+        <g class="vf-icon" transform="translate(66 154)"
+          ><circle cx="8" cy="8" r="6.25"></circle><path
+            d="m5.3 8.2 1.9 1.9 3.6-3.9"></path></g
+        >
+        <text class="vf-label" x="92" y="167.2">Decision records</text>
+      </g>
+
+      <g class="vf-vault">
+        <rect
+          class="vf-card vf-card--vault"
+          x="1"
+          y="209"
+          width="333"
+          height="148"
+          rx="18"></rect>
+        <text class="vf-vault-title" x="21" y="245">The Vault</text>
+        <text class="vf-muted" x="21" y="270">Filed each night as notes,</text>
+        <text class="vf-muted" x="21" y="290">each citing its source.</text>
+        <g class="vf-note">
+          <rect class="vf-note-box" x="21" y="305" width="91" height="34" rx="8"
+          ></rect>
+          <rect class="vf-bar" x="33" y="315" width="40" height="6" rx="3"
+          ></rect>
+          <rect class="vf-bar" x="33" y="324" width="26" height="6" rx="3"
+          ></rect>
+          <g class="vf-icon" transform="translate(86 314)"
+            ><path d="M6.6 9.4l2.8-2.8"></path><path
+              d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+              d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+          >
+          <rect
+            class="vf-note-glow vf-anim vf-glow vf-at-1600"
+            x="21"
+            y="305"
+            width="91"
+            height="34"
+            rx="8"></rect>
+        </g>
+        <g class="vf-note">
+          <rect
+            class="vf-note-box"
+            x="121"
+            y="305"
+            width="91"
+            height="34"
+            rx="8"></rect>
+          <rect class="vf-bar" x="133" y="315" width="30" height="6" rx="3"
+          ></rect>
+          <rect class="vf-bar" x="133" y="324" width="44" height="6" rx="3"
+          ></rect>
+          <g class="vf-icon" transform="translate(186 314)"
+            ><path d="M6.6 9.4l2.8-2.8"></path><path
+              d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+              d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+          >
+          <rect
+            class="vf-note-glow vf-anim vf-glow vf-at-2200"
+            x="121"
+            y="305"
+            width="91"
+            height="34"
+            rx="8"></rect>
+        </g>
+        <g class="vf-note">
+          <rect
+            class="vf-note-box"
+            x="221"
+            y="305"
+            width="91"
+            height="34"
+            rx="8"></rect>
+          <rect class="vf-bar" x="233" y="315" width="44" height="6" rx="3"
+          ></rect>
+          <rect class="vf-bar" x="233" y="324" width="24" height="6" rx="3"
+          ></rect>
+          <g class="vf-icon" transform="translate(286 314)"
+            ><path d="M6.6 9.4l2.8-2.8"></path><path
+              d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+              d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+          >
+          <rect
+            class="vf-note-glow vf-anim vf-glow vf-at-2800"
+            x="221"
+            y="305"
+            width="91"
+            height="34"
+            rx="8"></rect>
+        </g>
+      </g>
+
+      <g class="vf-ask">
+        <rect class="vf-card" x="46" y="379" width="288" height="160" rx="18"
+        ></rect>
+        <text class="vf-kicker" x="66" y="409">YOU ASK</text>
+        <text class="vf-title" x="66" y="436">Answers with sources</text>
+        <path
+          class="vf-bubble"
+          d="M86 449H296A12 12 0 0 1 308 461V467C308 476 310 482 315 485C309 486 301 484 294 479H86A12 12 0 0 1 74 467V461A12 12 0 0 1 86 449Z"
+        ></path>
+        <text class="vf-question" x="89" y="469.2"
+          >How do I roll back a release?</text
+        >
+        <rect class="vf-bar" x="66" y="495" width="154" height="7" rx="3.5"
+        ></rect>
+        <rect class="vf-bar" x="66" y="511" width="89" height="7" rx="3.5"
+        ></rect>
+
+        <rect class="vf-pill" x="167" y="504.5" width="38" height="20" rx="10"
+        ></rect>
+        <g class="vf-icon" transform="translate(178 506.5)"
+          ><path d="M6.6 9.4l2.8-2.8"></path><path
+            d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+            d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+        >
+        <g class="vf-pill-on vf-anim vf-glow-long vf-at-4300">
+          <rect
+            class="vf-pill-fill"
+            x="167"
+            y="504.5"
+            width="38"
+            height="20"
+            rx="10"></rect>
+          <g class="vf-icon vf-icon--on" transform="translate(178 506.5)"
+            ><path d="M6.6 9.4l2.8-2.8"></path><path
+              d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+              d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+          >
+        </g>
+
+        <rect class="vf-pill" x="211" y="504.5" width="38" height="20" rx="10"
+        ></rect>
+        <g class="vf-icon" transform="translate(222 506.5)"
+          ><path d="M6.6 9.4l2.8-2.8"></path><path
+            d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+            d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+        >
+        <g class="vf-pill-on vf-anim vf-glow-long vf-at-4650">
+          <rect
+            class="vf-pill-fill"
+            x="211"
+            y="504.5"
+            width="38"
+            height="20"
+            rx="10"></rect>
+          <g class="vf-icon vf-icon--on" transform="translate(222 506.5)"
+            ><path d="M6.6 9.4l2.8-2.8"></path><path
+              d="M7.5 4.7l1-1a2.6 2.6 0 0 1 3.7 3.7l-1 1"></path><path
+              d="M8.5 11.3l-1 1a2.6 2.6 0 0 1-3.7-3.7l1-1"></path></g
+          >
+        </g>
+      </g>
+
+      <g class="vf-deliver">
+        <rect class="vf-card" x="46" y="557" width="288" height="232" rx="18"
+        ></rect>
+        <text class="vf-kicker" x="66" y="587">NO QUESTION NEEDED</text>
+        <text class="vf-title" x="66" y="614">What applies,</text>
+        <text class="vf-title" x="66" y="636">at four moments</text>
+        <path class="vf-rail" d="M76 665 V767"></path>
+        <path
+          class="vf-progress vf-anim vf-progress-run vf-at-6300"
+          d="M76 665 V767"
+          pathLength="100"></path>
+        <path
+          class="vf-dot vf-dot-halo vf-anim vf-steps vf-at-6300"
+          d="M76 665 V767"
+          pathLength="100"></path><path
+          class="vf-dot vf-dot-core vf-anim vf-steps vf-at-6300"
+          d="M76 665 V767"
+          pathLength="100"></path>
+        <g class="vf-moment">
+          <title>When a session starts (SessionStart)</title>
+          <rect class="vf-node" x="66" y="657" width="20" height="16" rx="4"
+          ></rect>
+          <path class="vf-node-lines" d="M70.5 662.5h11M70.5 667.5h7"></path>
+          <g class="vf-node-on vf-anim vf-pop vf-at-6200">
+            <rect
+              class="vf-node-fill"
+              x="66"
+              y="657"
+              width="20"
+              height="16"
+              rx="4"></rect>
+            <path
+              class="vf-node-lines vf-node-lines--on"
+              d="M70.5 662.5h11M70.5 667.5h7"></path>
+          </g>
+          <text class="vf-label" x="98" y="670.2">A session starts</text>
+        </g>
+        <g class="vf-moment">
+          <title>When you send a request (UserPromptSubmit)</title>
+          <rect class="vf-node" x="66" y="691" width="20" height="16" rx="4"
+          ></rect>
+          <path class="vf-node-lines" d="M70.5 696.5h11M70.5 701.5h7"></path>
+          <g class="vf-node-on vf-anim vf-pop vf-at-7050">
+            <rect
+              class="vf-node-fill"
+              x="66"
+              y="691"
+              width="20"
+              height="16"
+              rx="4"></rect>
+            <path
+              class="vf-node-lines vf-node-lines--on"
+              d="M70.5 696.5h11M70.5 701.5h7"></path>
+          </g>
+          <text class="vf-label" x="98" y="704.2">You send a request</text>
+        </g>
+        <g class="vf-moment">
+          <title>
+            When the agent edits a file or runs a command (PreToolUse)
+          </title>
+          <rect class="vf-node" x="66" y="725" width="20" height="16" rx="4"
+          ></rect>
+          <path class="vf-node-lines" d="M70.5 730.5h11M70.5 735.5h7"></path>
+          <g class="vf-node-on vf-anim vf-pop vf-at-7900 vf-still">
+            <rect
+              class="vf-node-fill"
+              x="66"
+              y="725"
+              width="20"
+              height="16"
+              rx="4"></rect>
+            <path
+              class="vf-node-lines vf-node-lines--on"
+              d="M70.5 730.5h11M70.5 735.5h7"></path>
+          </g>
+          <text class="vf-label" x="98" y="738.2">The agent edits a file</text>
+        </g>
+        <g class="vf-moment">
+          <title>When a connected tool fails (PostToolUseFailure)</title>
+          <rect class="vf-node" x="66" y="759" width="20" height="16" rx="4"
+          ></rect>
+          <path class="vf-node-lines" d="M70.5 764.5h11M70.5 769.5h7"></path>
+          <g class="vf-node-on vf-anim vf-pop vf-at-8750">
+            <rect
+              class="vf-node-fill"
+              x="66"
+              y="759"
+              width="20"
+              height="16"
+              rx="4"></rect>
+            <path
+              class="vf-node-lines vf-node-lines--on"
+              d="M70.5 764.5h11M70.5 769.5h7"></path>
+          </g>
+          <text class="vf-label" x="98" y="772.2">A connected tool fails</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <figcaption class="vault-flow__caption">
+    Knowledge from your work becomes notes that reach your agent, whether you
+    ask or not.
+  </figcaption>
+</figure>
+
+<style>
+  /* ---------- The Vault diagram ---------- */
+  .vault-flow {
+    /* Edges of the cards, notes on the rail and the rail itself: 3:1 against page and card. */
+    --vf-edge: color-mix(in srgb, var(--text-muted) 76%, var(--surface-bg));
+    /* Decorative inner shapes (filed notes, the question bubble). */
+    --vf-soft: color-mix(in srgb, var(--text-muted) 42%, var(--surface-bg));
+    --vf-vault-fill: color-mix(
+      in srgb,
+      var(--link-color) 5%,
+      var(--surface-bg)
+    );
+    --vf-bar: color-mix(in srgb, var(--text-muted) 40%, transparent);
+    --vf-inset: var(--bg-color);
+    /* Widest the stacked picture gets (small tablets): wider would make it taller than a screen. */
+    --vf-stack: 25rem;
+    /* The figure is the size container, so the layout fits the column it sits in. */
+    container-type: inline-size;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas:
+      ". toggle control"
+      "stage stage stage"
+      "caption caption caption";
+    align-items: center;
+    column-gap: 0.5rem;
+    row-gap: 0.6rem;
+  }
+
+  :global(.dark) .vault-flow {
+    --vf-edge: color-mix(in srgb, var(--text-muted) 58%, var(--surface-bg));
+  }
+
+  .vault-flow__stage {
+    grid-area: stage;
+    position: relative;
+  }
+
+  .vault-flow__caption {
+    grid-area: caption;
+    justify-self: center;
+    width: 100%;
+    max-width: var(--vf-stack);
+    margin-top: 0.35rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  /* Pause control (WCAG 2.2.2): placed before the picture, in the DOM and on screen. Wide screens keep it in view
+     while the loop plays; on phones the stacked picture is taller than the screen, so it sits above it. */
+  .vault-flow__toggle {
+    grid-area: toggle;
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: 0;
+    accent-color: var(--link-color);
+    cursor: pointer;
+  }
+
+  .vault-flow__control {
+    grid-area: control;
+    /* line up with the stacked picture's right edge when it is centered */
+    margin-inline-end: max(0px, (100cqw - var(--vf-stack)) / 2);
+    padding: 0.3rem 0.1rem;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .vault-flow__toggle:hover + .vault-flow__control,
+  .vault-flow__control:hover {
+    color: var(--heading-color);
+  }
+
+  .vault-flow__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family:
+      Inter,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  }
+
+  /* A figure 48rem or wider gets the left-to-right picture (labels stay 12px or larger); narrower ones get the stacked picture.
+   The picture not in use stays in the DOM, hidden and paused. Hiding it with display: none would
+   restart the loop every time the width crosses the switch. */
+  .vault-flow__svg--tall {
+    max-width: var(--vf-stack);
+    margin-inline: auto;
+  }
+
+  .vault-flow__svg--wide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    visibility: hidden;
+  }
+
+  .vault-flow__svg--wide * {
+    animation-play-state: paused;
+  }
+
+  @container (min-width: 48rem) {
+    .vault-flow__control {
+      margin-inline-end: 0;
+    }
+
+    .vault-flow__caption {
+      justify-self: stretch;
+      max-width: none;
+    }
+
+    .vault-flow__svg--wide {
+      position: static;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      visibility: visible;
+    }
+
+    .vault-flow__svg--wide * {
+      animation-play-state: running;
+    }
+
+    .vault-flow__svg--tall {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      max-width: none;
+      margin: 0;
+      overflow: hidden;
+      visibility: hidden;
+    }
+
+    .vault-flow__svg--tall * {
+      animation-play-state: paused;
+    }
+  }
+
+  /* ---------- Parts ---------- */
+  .vf-kicker {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    fill: var(--link-color);
+  }
+
+  .vf-vault-title {
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+    fill: var(--heading-color);
+  }
+
+  .vf-title {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    fill: var(--heading-color);
+  }
+
+  .vf-muted {
+    font-size: 15px;
+    fill: var(--text-muted);
+  }
+
+  .vf-label,
+  .vf-question {
+    font-size: 15px;
+    font-weight: 500;
+    fill: var(--text-color);
+  }
+
+  .vf-return-label {
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--link-color);
+  }
+
+  .vf-card {
+    fill: var(--surface-bg);
+    stroke: var(--vf-edge);
+    stroke-width: 1.5;
+  }
+
+  .vf-card--vault {
+    fill: var(--vf-vault-fill);
+    stroke: var(--link-color);
+    stroke-width: 2;
+  }
+
+  .vf-line {
+    fill: none;
+    stroke: var(--link-color);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .vf-line--return {
+    stroke-dasharray: 5 7;
+  }
+
+  .vf-arrowhead {
+    fill: var(--link-color);
+  }
+
+  .vf-icon {
+    fill: none;
+    stroke: var(--link-color);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .vf-icon--on {
+    stroke: var(--surface-bg);
+  }
+
+  .vf-note-box,
+  .vf-bubble {
+    fill: var(--vf-inset);
+    stroke: var(--vf-soft);
+    stroke-width: 1;
+  }
+
+  .vf-bar {
+    fill: var(--vf-bar);
+  }
+
+  .vf-note-glow {
+    fill: color-mix(in srgb, var(--link-color) 14%, transparent);
+    stroke: var(--link-color);
+    stroke-width: 1.5;
+    opacity: 0;
+  }
+
+  .vf-pill {
+    fill: var(--surface-bg);
+    stroke: var(--link-color);
+    stroke-width: 1.5;
+  }
+
+  .vf-pill-fill {
+    fill: var(--link-color);
+  }
+
+  .vf-pill-on {
+    opacity: 0;
+  }
+
+  .vf-rail {
+    fill: none;
+    stroke: var(--vf-edge);
+    stroke-width: 2;
+  }
+
+  /* The session's progress: grows behind the moving dot (pathLength 100). */
+  .vf-progress {
+    fill: none;
+    stroke: var(--link-color);
+    stroke-width: 2.5;
+    stroke-dasharray: 100 200;
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+
+  /* A note on the rail: lights when its moment comes, handed over. */
+  .vf-node {
+    fill: var(--surface-bg);
+    stroke: var(--vf-edge);
+    stroke-width: 1.5;
+  }
+
+  .vf-node-lines {
+    fill: none;
+    stroke: var(--vf-edge);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+
+  .vf-node-on {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+
+  .vf-node-fill {
+    fill: var(--link-color);
+  }
+
+  .vf-node-lines--on {
+    stroke: var(--surface-bg);
+  }
+
+  /* The still picture (motion off) shows the edit moment's note handed over. */
+  .vf-node-on.vf-still {
+    opacity: 1;
+  }
+
+  .vf-tray-glow {
+    fill: none;
+    stroke: var(--link-color);
+    stroke-width: 2;
+    opacity: 0;
+  }
+
+  /* Travelling dots: one tiny round-capped dash (pathLength 100), moved along its connector. */
+  .vf-dot {
+    fill: none;
+    stroke: var(--link-color);
+    stroke-linecap: round;
+    stroke-dasharray: 0.01 200;
+    opacity: 0;
+  }
+
+  .vf-dot-core {
+    stroke-width: 9;
+  }
+
+  .vf-dot-halo {
+    stroke-width: 17;
+    stroke-opacity: 0.18;
+  }
+
+  /* ---------- Motion: one 14 s loop; a delay class places each element in it ---------- */
+  .vf-anim {
+    animation-duration: 14s;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    animation-timing-function: ease-in-out;
+  }
+
+  .vf-move {
+    animation-name: vault-flow-move;
+  }
+  .vf-move-lin {
+    animation-name: vault-flow-move;
+    animation-timing-function: linear;
+  }
+  .vf-deliver-tall {
+    animation-name: vault-flow-deliver-tall;
+    animation-timing-function: linear;
+  }
+  .vf-return-wide {
+    animation-name: vault-flow-return-wide;
+    animation-timing-function: linear;
+  }
+  .vf-return-tall {
+    animation-name: vault-flow-return-tall;
+    animation-timing-function: linear;
+  }
+  .vf-steps {
+    animation-name: vault-flow-steps;
+  }
+  .vf-progress-run {
+    animation-name: vault-flow-progress;
+  }
+  .vf-glow {
+    animation-name: vault-flow-glow;
+  }
+  .vf-glow-long {
+    animation-name: vault-flow-glow-long;
+  }
+  .vf-glow-soft {
+    animation-name: vault-flow-glow-soft;
+  }
+  .vf-pop {
+    animation-name: vault-flow-pop;
+  }
+
+  .vf-at-0 {
+    animation-delay: 0s;
+  }
+  .vf-at-300 {
+    animation-delay: 0.3s;
+  }
+  .vf-at-500 {
+    animation-delay: 0.5s;
+  }
+  .vf-at-600 {
+    animation-delay: 0.6s;
+  }
+  .vf-at-900 {
+    animation-delay: 0.9s;
+  }
+  .vf-at-1000 {
+    animation-delay: 1s;
+  }
+  .vf-at-1200 {
+    animation-delay: 1.2s;
+  }
+  .vf-at-1600 {
+    animation-delay: 1.6s;
+  }
+  .vf-at-2200 {
+    animation-delay: 2.2s;
+  }
+  .vf-at-2700 {
+    animation-delay: 2.7s;
+  }
+  .vf-at-2800 {
+    animation-delay: 2.8s;
+  }
+  .vf-at-4300 {
+    animation-delay: 4.3s;
+  }
+  .vf-at-4500 {
+    animation-delay: 4.5s;
+  }
+  .vf-at-4650 {
+    animation-delay: 4.65s;
+  }
+  .vf-at-4700 {
+    animation-delay: 4.7s;
+  }
+  .vf-at-6200 {
+    animation-delay: 6.2s;
+  }
+  .vf-at-6300 {
+    animation-delay: 6.3s;
+  }
+  .vf-at-7050 {
+    animation-delay: 7.05s;
+  }
+  .vf-at-7900 {
+    animation-delay: 7.9s;
+  }
+  .vf-at-8750 {
+    animation-delay: 8.75s;
+  }
+  .vf-at-9300 {
+    animation-delay: 9.3s;
+  }
+  .vf-at-13550 {
+    animation-delay: 13.55s;
+  }
+  .vf-at-13850 {
+    animation-delay: 13.85s;
+  }
+
+  @keyframes vault-flow-move {
+    0% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+    1.143% {
+      opacity: 1;
+    }
+    10% {
+      opacity: 1;
+    }
+    11.429% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+
+  @keyframes vault-flow-deliver-tall {
+    0% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+    1.143% {
+      opacity: 1;
+    }
+    11.429% {
+      opacity: 1;
+    }
+    12.857% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+
+  @keyframes vault-flow-return-wide {
+    0% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+    1.143% {
+      opacity: 1;
+    }
+    30% {
+      opacity: 1;
+    }
+    31.429% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+
+  @keyframes vault-flow-return-tall {
+    0% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+    1.143% {
+      opacity: 1;
+    }
+    32.143% {
+      opacity: 1;
+    }
+    33.571% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+
+  @keyframes vault-flow-steps {
+    0% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+    0.857% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    2.857% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    6.071% {
+      stroke-dashoffset: -33.333;
+      opacity: 1;
+    }
+    8.929% {
+      stroke-dashoffset: -33.333;
+      opacity: 1;
+    }
+    12.143% {
+      stroke-dashoffset: -66.667;
+      opacity: 1;
+    }
+    15% {
+      stroke-dashoffset: -66.667;
+      opacity: 1;
+    }
+    18.214% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+    20.357% {
+      stroke-dashoffset: -100;
+      opacity: 1;
+    }
+    21.429% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+
+  @keyframes vault-flow-progress {
+    0% {
+      stroke-dashoffset: 100;
+      opacity: 0;
+    }
+    2.857% {
+      stroke-dashoffset: 100;
+      opacity: 0;
+    }
+    3% {
+      stroke-dashoffset: 100;
+      opacity: 1;
+    }
+    6.071% {
+      stroke-dashoffset: 66.667;
+      opacity: 1;
+    }
+    8.929% {
+      stroke-dashoffset: 66.667;
+      opacity: 1;
+    }
+    12.143% {
+      stroke-dashoffset: 33.333;
+      opacity: 1;
+    }
+    15% {
+      stroke-dashoffset: 33.333;
+      opacity: 1;
+    }
+    18.214% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    21.429% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    25% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+    25.357% {
+      stroke-dashoffset: 100;
+      opacity: 0;
+    }
+    100% {
+      stroke-dashoffset: 100;
+      opacity: 0;
+    }
+  }
+
+  /* a note being filed */
+  @keyframes vault-flow-glow {
+    0% {
+      opacity: 0;
+    }
+    2.5% {
+      opacity: 1;
+    }
+    6.429% {
+      opacity: 1;
+    }
+    11.071% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* the answer's sources */
+  @keyframes vault-flow-glow-long {
+    0% {
+      opacity: 0;
+    }
+    2.857% {
+      opacity: 1;
+    }
+    14.286% {
+      opacity: 1;
+    }
+    19.286% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* the finished work arriving back at the sources */
+  @keyframes vault-flow-glow-soft {
+    0% {
+      opacity: 0;
+    }
+    3.214% {
+      opacity: 0.85;
+    }
+    7.5% {
+      opacity: 0.85;
+    }
+    12.857% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* a moment's note handed over */
+  @keyframes vault-flow-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.82);
+    }
+    2.143% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    3.571% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    5.714% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  /* Checked = paused. The sibling selector covers every browser; :has() is a backup. */
+  .vault-flow__toggle:checked ~ .vault-flow__stage *,
+  .vault-flow:has(.vault-flow__toggle:checked) .vault-flow__stage * {
+    animation-play-state: paused !important;
+  }
+
+  /* Windows high contrast: keep every label, line and shape visible. */
+  @media (forced-colors: active) {
+    .vault-flow text {
+      fill: CanvasText;
+    }
+
+    .vf-card,
+    .vf-card--vault,
+    .vf-note-box,
+    .vf-bubble,
+    .vf-pill,
+    .vf-node {
+      fill: Canvas;
+      stroke: CanvasText;
+    }
+
+    .vf-line,
+    .vf-rail,
+    .vf-icon,
+    .vf-node-lines {
+      stroke: CanvasText;
+    }
+
+    .vf-arrowhead,
+    .vf-bar,
+    .vf-pill-fill,
+    .vf-node-fill {
+      fill: CanvasText;
+    }
+
+    .vf-icon--on,
+    .vf-node-lines--on {
+      stroke: Canvas;
+    }
+
+    .vf-note-glow,
+    .vf-tray-glow {
+      fill: none;
+      stroke: Highlight;
+    }
+
+    .vf-progress,
+    .vf-dot {
+      stroke: Highlight;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vault-flow *,
+    .vault-flow *::before,
+    .vault-flow *::after {
+      animation: none !important;
+    }
+
+    .vault-flow .vf-dot,
+    .vault-flow .vf-progress,
+    .vault-flow__toggle,
+    .vault-flow__control {
+      display: none;
+    }
+
+    .vault-flow {
+      grid-template-areas:
+        "stage stage stage"
+        "caption caption caption";
+    }
+  }
+
+  @media print {
+    .vault-flow * {
+      animation: none !important;
+    }
+
+    .vault-flow .vf-dot,
+    .vault-flow .vf-progress,
+    .vault-flow__toggle,
+    .vault-flow__control {
+      display: none;
+    }
+
+    .vault-flow {
+      grid-template-areas:
+        "stage stage stage"
+        "caption caption caption";
+    }
+  }
+</style>

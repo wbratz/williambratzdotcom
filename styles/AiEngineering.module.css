@@ -134,7 +134,7 @@
 }
 
 .featuredProof {
-  grid-row: span 2;
+  grid-column: 1 / -1;
 }
 
 .proofGrid ul {
@@ -189,10 +189,6 @@
   .proofGrid,
   .record {
     grid-template-columns: 1fr;
-  }
-
-  .featuredProof {
-    grid-row: auto;
   }
 
   .record,

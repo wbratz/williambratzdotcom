@@ -49,7 +49,7 @@ export default function AiEngineering() {
                 Context for production agents
               </a>
             </Link>
-            <Link href="/coding-agents" legacyBehavior>
+            <Link href="/projects/vault" legacyBehavior>
               <a className={styles.secondaryAction}>
                 Context for coding agents
               </a>
@@ -77,9 +77,9 @@ export default function AiEngineering() {
               <span>02</span>
               <h3>Context for coding agents</h3>
               <p>
-                A second brain that keeps what a team learned, decided, and is
-                building toward, and brings it to the coding agent when a
-                decision comes up. Tested with blind A/B replays of real work.
+                A memory for your coding agent, built to save knowledge
+                automatically and serve it up when it matters. Tested with blind
+                A/B replays of real work.
               </p>
             </article>
             <article>
@@ -111,9 +111,8 @@ export default function AiEngineering() {
               <p className={styles.cardType}>Knowledge infrastructure</p>
               <h3>The Vault</h3>
               <p>
-                A second brain for my coding agents. It keeps what we learned,
-                decided, and are building toward, and brings it to the agent
-                when a decision comes up, so the agent can make the right call.
+                A memory for your coding agent, built to save knowledge
+                automatically and serve it up when it matters.
               </p>
               <div className={styles.cardLinks}>
                 <Link href="/projects/vault" legacyBehavior>

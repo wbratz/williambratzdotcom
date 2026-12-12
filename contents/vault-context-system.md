@@ -2,7 +2,7 @@
 title: "The Vault: From LLM Wiki to Context System"
 slug: vault-context-system
 date: 2026-11-23
-updated: 2026-12-07
+updated: 2026-12-12
 description: "How the Vault grew from an LLM wiki that answers questions with sources into a system that also shows coding agents the rule for a file when they edit it."
 photo: "./blogContent/vault-context-system/context-loop.svg"
 banner: "../blogContent/vault-context-system/context-loop.svg"
@@ -20,11 +20,11 @@ That gap is why the Vault stopped being only a wiki. It began as my implementati
 
 The system now does more than maintain pages. An agent needs to know which context applies to *this* task and *this* repository, receive it at the moment it can use it, and reveal whether it changed the outcome. [Blind tests on real software changes](/blog/proving-the-vaults-value) showed that access to the Vault can improve coding work. The next questions concern how to make that context more precise and how to measure its effect.
 
-**The Vault gives your coding agent the right information to make the right decision.** It keeps what you learned, decided, and are building toward, with links to the sources, and brings it to the agent when a decision comes up: a short map when a session starts, and a team rule, shown with the edit result, when the agent edits a file that rule covers. All of it depends on domain context, and the ontology pipeline described below helps the Vault work out which repositories a rule applies to.
+**The Vault is a memory for your coding agent, built to save knowledge automatically and serve it up when it matters.** It keeps what you learned, decided, and are building toward, with links to the sources, and brings it to the agent when a decision comes up: a short map when a session starts, and a team rule, shown with the edit result, when the agent edits a file that rule covers. All of it depends on domain context, and the ontology pipeline described below helps the Vault work out which repositories a rule applies to.
 
 By *domain context*, I mean the meanings and constraints specific to the work at hand: a team's vocabulary, product intent, architectural decisions, standards, precedents, and the evidence that establishes when each applies. The Vault manages that context from origin through interpretation, delivery, and review.
 
-The [Vault overview](/projects/vault) shows what it does in practice and how to get started.
+The [Vault overview](/projects/vault) explains it in plain terms and links to an open-source version on GitHub.
 
 ## The full context loop
 
@@ -37,8 +37,6 @@ The LLM Wiki pattern explains how a knowledge base can keep itself current. The 
 5. **Grade and revise.** Record what the agent actually saw, compare its answer or change with the expected result, and use misses to improve the knowledge and delivery paths.
 
 The loop matters because a perfect wiki page can still be useless if the agent never sees it. A well-timed rule can still be wrong if its meaning or scope is unclear. A successful retrieval hit tells us little about whether the final answer or code was good.
-
-You can [explore the Vault path as an interactive system map](/projects/vault/path) to see how the stages connect and which parts are built, in pilot, or still open.
 
 ## Data, information, and knowledge are different jobs
 
@@ -73,7 +71,7 @@ That second connection matters most for the move from information to knowledge. 
 
 ## What I have actually built and measured
 
-The [Vault overview](/projects/vault) describes its source collection, nightly run, short startup map, and rules delivered at the edit they govern. The [coding agents page](/coding-agents) reports a test of ontology-based rule routing: agents saw the right distant rule before their first edit more often with that routing in place. The [blind coding study](/blog/proving-the-vaults-value) graded resulting code, not merely retrieval. A separate session report connects delivered context to subsequent changes and later fixes.
+The [Vault overview](/projects/vault) describes what it learns from and how it brings that knowledge to the agent. I also tested ontology-based rule routing on seven practice tasks built for the test, each with a rule filed far from the code it governs. Agents read the right rule before their first edit in 20 of 21 runs with the first four steps of the ontology pipeline in place, against 16 of 21 without them. The [blind coding study](/blog/proving-the-vaults-value) graded resulting code, not merely retrieval. A separate session report connects delivered context to subsequent changes and later fixes.
 
 My local Vault is also testing the meaning of a claim once an agent reads it. This is a bounded pilot within the same context system, not a new product.
 

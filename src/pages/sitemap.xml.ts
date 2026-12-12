@@ -6,7 +6,6 @@ const staticPages = [
   "",
   "/ask",
   "/production-agents",
-  "/coding-agents",
   "/about",
   "/ai-engineering",
   "/blog",
@@ -16,9 +15,12 @@ const staticPages = [
 ];
 // Update these when static page copy changes so the search crawler revisits it.
 const staticPageUpdates: Record<string, string> = {
-  "": "2026-11-23T18:27:00Z",
-  "/about": "2026-11-23T18:27:00Z",
-  "/ask": "2026-11-23T18:27:00Z",
+  "": "2026-12-12T19:16:00Z",
+  "/about": "2026-12-12T19:16:00Z",
+  "/ask": "2026-12-12T19:16:00Z",
+  "/ai-engineering": "2026-12-12T19:16:00Z",
+  "/projects": "2026-12-12T19:16:00Z",
+  "/projects/vault": "2026-12-12T19:16:00Z",
 };
 
 export const GET: APIRoute = async () => {

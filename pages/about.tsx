@@ -154,13 +154,12 @@ export default function About() {
           <div className={styles.publicGrid}>
             <article className={styles.feature}>
               <p className={styles.cardType}>
-                Project with an open source starter
+                Project with an open-source version
               </p>
               <h3>The Vault</h3>
               <p>
-                A second brain for my coding agents. It keeps what we learned,
-                decided, and are building toward, and brings it to the agent
-                when a decision comes up, so the agent can make the right call.
+                A memory for your coding agent, built to save knowledge
+                automatically and serve it up when it matters.
               </p>
               <div className={styles.cardLinks}>
                 <Link href="/projects/vault" legacyBehavior>
@@ -176,14 +175,15 @@ export default function About() {
               <h3>Production and coding agents</h3>
               <p>
                 How I make production agents faster, leaner, and better routed,
-                and how domain context makes coding agents write code that fits.
+                and how saved knowledge helps coding agents make fewer serious
+                mistakes.
               </p>
               <div className={styles.cardLinks}>
                 <Link href="/production-agents" legacyBehavior>
                   <a>Production agents</a>
                 </Link>
-                <Link href="/coding-agents" legacyBehavior>
-                  <a>Coding agents</a>
+                <Link href="/projects/vault" legacyBehavior>
+                  <a>The Vault</a>
                 </Link>
               </div>
             </article>

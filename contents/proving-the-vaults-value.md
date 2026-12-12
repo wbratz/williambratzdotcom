@@ -66,4 +66,4 @@ The whole study cost under $500 in model time.
 
 ## Try it
 
-Start with [one project and one decision](/projects/vault#start), or read [Rules at the Edit](/blog/rules-at-the-edit) to see how a saved decision reaches the assistant during a change.
+[Try the open-source version](/projects/vault#start), or read [Rules at the Edit](/blog/rules-at-the-edit) to see how a saved decision reaches the assistant during a change.

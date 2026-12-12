@@ -206,4 +206,4 @@ If you'd rather an agent set it up, give it this:
 
 > Add an edit-time rule hook to this repository. Find one rule in our docs that applies to a specific kind of file. Write it as a short page with a `<!-- rule path="..." section="..." -->` marker. Install a Claude Code PreToolUse hook on Write, Edit and MultiEdit that injects the marked section once per session when the file path matches. Fail open on any error. Then replay a past change where the rule was broken, with and without the hook, and report how many runs followed the rule.
 
-The [Vault overview](/projects/vault) shows what you’d do with it day to day and how to set up the starter. [Proving the Vault’s Value](/blog/proving-the-vaults-value) reports a separate study of coding changes with and without access to the Vault.
+The [Vault overview](/projects/vault) explains the whole system in plain terms and links to an open-source version on GitHub. [Proving the Vault’s Value](/blog/proving-the-vaults-value) reports a separate study of coding changes with and without access to the Vault.

@@ -175,7 +175,7 @@ export default function ProductionAgents() {
               Same model, same engineering changes in the Opus study.
             </p>
             <div className={styles.links}>
-              <a href="/coding-agents">
+              <a href="/blog/proving-the-vaults-value">
                 How I measured it <Next />
               </a>
             </div>

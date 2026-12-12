@@ -2,15 +2,22 @@
 const navigation = [
   { href: "/ask", label: "Ask Billy" },
   { href: "/production-agents", label: "Production agents" },
-  { href: "/coding-agents", label: "Coding agents" },
+  { href: "/projects/vault", label: "The Vault" },
   { href: "/blog", label: "Writing" },
   { href: "/projects", label: "Projects" },
   { href: "/about", label: "About" },
   { href: "/resume", label: "Résumé" },
 ];
 const pathname = Astro.url.pathname;
-const isActive = (href: string) =>
+const matches = (href: string) =>
   pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+// Only the most specific match is active, so the Vault page marks
+// "The Vault" and not "Projects" as well.
+const activeHref = navigation
+  .map((item) => item.href)
+  .filter(matches)
+  .sort((a, b) => b.length - a.length)[0];
+const isActive = (href: string) => href === activeHref;
 ---
 
 <header class="site-header">

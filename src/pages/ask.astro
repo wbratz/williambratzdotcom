@@ -2,9 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const suggestions = [
-  "What would I do after setting up a Vault?",
+  "What does the Vault learn from?",
+  "How does the Vault help when nobody asks a question?",
   "Show me a coding task the Vault helps with.",
-  "What do I need to set up for guidance during edits?",
   "What improved when Billy tested the Vault?",
 ];
 ---
@@ -20,7 +20,7 @@ const suggestions = [
       <h1>Ask about my work.</h1>
       <p>
         I build context systems for people and AI agents, then test whether they
-        improve real work. Ask what you’d do with a Vault, how it helps with a
+        improve real work. Ask what the Vault learns from, how it helps with a
         coding task, or what changed in my tests. Answers use my published work
         and link to its sources.
       </p>
@@ -68,7 +68,7 @@ const suggestions = [
       <ul>
         <li>
           <a href="/projects/vault">The Vault overview</a>
-          <span>What it does, how you use it, and where to start.</span>
+          <span>What it’s for, how it works, and what testing showed.</span>
         </li>
         <li>
           <a href="/blog/rules-at-the-edit">Rules at the Edit</a>
@@ -266,6 +266,7 @@ const suggestions = [
     font-size: 0.82rem;
     cursor: pointer;
     text-align: left;
+    text-wrap: balance;
   }
   .suggestions button:hover {
     border-color: var(--link-color);
