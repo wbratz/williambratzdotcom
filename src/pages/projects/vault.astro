@@ -1,13 +1,16 @@
 ---
-import VaultProject from "../../../pages/projects/vault";
+import ContactCallout from "../../components/ContactCallout";
+import VaultFlow from "../../components/VaultFlow.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const description =
+  "The Vault is built to save knowledge automatically and serve it to your coding agent when it matters: answers with sources, and rules when they apply.";
 
 const projectSchema = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "The Vault",
-  description:
-    "The Vault is a second brain for coding agents. It keeps what your team learned, decided, and is building toward, and brings it to the agent when a decision comes up.",
+  description,
   author: {
     "@type": "Person",
     name: "William Bratz",
@@ -15,21 +18,95 @@ const projectSchema = {
   },
   mentions: {
     "@type": "SoftwareSourceCode",
-    name: "vault-scaffold",
-    codeRepository: "https://github.com/wbratz/vault-scaffold",
-    programmingLanguage: ["Python", "Markdown"],
+    name: "the-vault",
+    codeRepository: "https://github.com/wbratz/the-vault",
+    programmingLanguage: ["JavaScript", "Markdown"],
+    license: "https://opensource.org/licenses/MIT",
   },
   url: "https://www.williambratz.com/projects/vault",
 };
+
+const ideas = [
+  {
+    who: "Tiago Forte’s",
+    name: "second brain",
+    href: "https://fortelabs.com/blog/basboverview/",
+    gist: "a trusted memory outside your head, minus the filing by hand.",
+  },
+  {
+    who: "Andrej Karpathy’s",
+    name: "LLM Wiki",
+    href: "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+    gist: "an AI writes the pages and keeps them current.",
+  },
+  {
+    who: "The early steps of Jessica Talisman’s",
+    name: "Ontology Pipeline",
+    href: "https://jessicatalisman.substack.com/p/the-ontology-pipeline",
+    gist: "shared words and consistent labels.",
+  },
+];
+
+const moments = [
+  {
+    when: "When a session starts",
+    hook: "SessionStart",
+    what: "A short map of what the Vault knows.",
+  },
+  {
+    when: "When you send a request",
+    hook: "UserPromptSubmit",
+    what: "Your standing rules for that kind of work.",
+  },
+  {
+    when: "When the agent edits a file or runs a command",
+    hook: "PreToolUse",
+    what: "The rule for that file or step, so it can fix the change before review.",
+  },
+  {
+    when: "When a connected tool fails",
+    hook: "PostToolUseFailure",
+    what: "The known way around it.",
+  },
+];
+
+const results = [
+  { value: "29% less", label: "time per change" },
+  { value: "9 to 0", label: "serious bugs (blocker or major)" },
+  { value: "47% less", label: "model cost per accepted change" },
+];
+
+const reading = [
+  {
+    href: "/blog/bridging-the-gap",
+    title: "When the Map Starts Learning",
+    note: "Why I built it.",
+  },
+  {
+    href: "/blog/vault-context-system",
+    title: "The Vault: From LLM Wiki to Context System",
+    note: "How it grew from answering questions to delivering rules.",
+  },
+  {
+    href: "/blog/rules-at-the-edit",
+    title: "Rules at the Edit",
+    note: "How a rule reaches the agent when it edits a file.",
+  },
+  {
+    href: "/blog/proving-the-vaults-value",
+    title: "Proving the Vault’s Value",
+    note: "How I tested it, with the full results.",
+  },
+];
 ---
 
 <BaseLayout
   title="The Vault | William Bratz"
-  description="The Vault is a second brain for coding agents. It keeps what your team learned, decided, and is building toward, and brings it to the agent when a decision comes up."
+  description={description}
   canonical="https://www.williambratz.com/projects/vault"
   type="article"
-  image="/social/vault-social.png"
-  imageAlt="The Vault: the right information for your coding agent’s next decision. Four cards: a second brain, with every claim linked to its source; it learns from your sessions; the right context at the right time, standards and what’s active now when a session starts and the team’s rule when the agent edits a file; and it checks itself, with standards and decisions waiting for a person to approve."
+  image="/social/vault-overview.png"
+  imageAlt="The Vault: built to save knowledge automatically and serve it up when it matters. A diagram shows knowledge from your work, like documents, AI coding sessions, your corrections, and decision records, going into the Vault as notes that cite their sources. From there it reaches the agent as answers with sources when you ask, and as what applies at four moments when no question is asked."
 >
   <script
     is:inline
@@ -37,5 +114,404 @@ const projectSchema = {
     type="application/ld+json"
     set:html={JSON.stringify(projectSchema)}
   />
-  <VaultProject />
+  <article class="vault">
+    <header class="hero">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/projects">Projects</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">The Vault</span>
+      </nav>
+      <h1>The Vault</h1>
+      <p class="tagline">
+        Built to save knowledge automatically and serve it up when it matters.
+      </p>
+      <p class="lede">
+        AI coding agents lose much of what you teach them between sessions and
+        won’t look up a rule they don’t know exists. The Vault is a memory for
+        Claude Code, Anthropic’s coding agent, kept as plain-text notes.
+      </p>
+    </header>
+
+    <div class="diagram">
+      <VaultFlow />
+    </div>
+
+    <section class="section" aria-labelledby="learn">
+      <h2 id="learn">How it learns</h2>
+      <p>
+        Each night the Vault files what it learns from documents, notes on how
+        the code works, and AI coding sessions. It also learns from the paper
+        trail of work requests, pull requests, and decision records. Something
+        you’ve had to tell the agent in two or more sessions becomes a standing
+        rule on its own, shown the next time it applies. Changes to standards
+        and decisions wait for a person’s approval.
+      </p>
+      <p>The Vault borrows four ideas:</p>
+      <ul class="ideas">
+        {
+          ideas.map((idea) => (
+            <li>
+              {idea.who} <a href={idea.href}>{idea.name}</a>: {idea.gist}
+            </li>
+          ))
+        }
+        <li>
+          The loop from software factories: what one piece of work leaves behind
+          feeds the next.
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="ask">
+      <h2 id="ask">Answers with sources</h2>
+      <p>
+        Ask your coding agent a question in plain words. Because the Vault’s
+        notes are already written and organized, answers can be fast and
+        grounded. Each answer links to the notes it used, and each note cites
+        its original source, so you can check the answer.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="deliver">
+      <h2 id="deliver">No question needed</h2>
+      <p>
+        A work request like “Add a timeout to the payments service” asks no
+        question, so nothing prompts the agent to look anything up. Claude Code <a
+          href="https://code.claude.com/docs/en/hooks">hooks</a
+        >, checkpoints that run at set moments, let the Vault hand the agent
+        what applies:
+      </p>
+      <dl class="moments">
+        {
+          moments.map((moment) => (
+            <div>
+              <dt>
+                {moment.when}
+                <code>{moment.hook}</code>
+              </dt>
+              <dd>{moment.what}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="results">
+      <h2 id="results">What testing showed</h2>
+      <p>
+        I replayed real engineering work requests with my own Vault on and off,
+        and AI judges scored the changes without knowing which runs used it.
+        These numbers are for the Claude Opus model, from a small sample of 24
+        runs with the Vault and 24 without.
+      </p>
+      <ul class="stats">
+        {
+          results.map((result) => (
+            <li>
+              <strong>{result.value}</strong>
+              <span>{result.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p>
+        Claude Sonnet, the other model tested, improved less and still had
+        serious bugs. Read this as evidence from <a
+          href="/blog/proving-the-vaults-value">one study</a
+        >, not a promise for every model or kind of work.
+      </p>
+    </section>
+
+    <section class="section" aria-labelledby="start">
+      <h2 id="start">Try it</h2>
+      <p>
+        An open-source version is on GitHub, with the technical details and
+        setup steps for Claude Code.
+      </p>
+      <a
+        class="button"
+        href="https://github.com/wbratz/the-vault"
+        target="_blank"
+        rel="noreferrer"
+      >
+        wbratz/the-vault on GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <section class="section" aria-labelledby="read-more">
+      <h2 id="read-more">Read more</h2>
+      <ul class="reading">
+        {
+          reading.map((item) => (
+            <li>
+              <a href={item.href}>{item.title}</a>
+              <span>{item.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <div class="contact">
+      <ContactCallout
+        title="Teaching your coding agent the same thing twice?"
+        body="Ask me a question about the Vault, or invite me to talk it through with your team."
+      />
+    </div>
+  </article>
 </BaseLayout>
+
+<style>
+  .vault {
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    --serif: "Source Serif 4", Georgia, serif;
+    width: min(calc(100% - 2rem), 60rem);
+    margin: 0 auto;
+  }
+
+  .hero {
+    padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .breadcrumbs {
+    display: flex;
+    gap: 0.55rem;
+    margin-bottom: clamp(1.75rem, 4vw, 3rem);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .hero h1 {
+    margin: 0;
+    color: var(--heading-color);
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+
+  .tagline {
+    max-width: 30ch;
+    margin: 1.5rem 0 0;
+    color: var(--heading-color);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.24;
+    text-wrap: balance;
+  }
+
+  .lede,
+  .section p,
+  .ideas,
+  .moments dd {
+    color: var(--text-color);
+    font-family: var(--serif);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+
+  .lede {
+    max-width: 62ch;
+    margin: 1rem 0 0;
+    font-size: clamp(1.11rem, 2vw, 1.28rem);
+  }
+
+  .diagram {
+    padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .section {
+    padding: clamp(2.5rem, 6vw, 4rem) 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .section h2 {
+    margin: 0;
+    color: var(--heading-color);
+    font-size: clamp(1.9rem, 4.8vw, 3rem);
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+
+  .section p,
+  .ideas {
+    max-width: 66ch;
+    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  }
+
+  .section p {
+    margin: 1rem 0 0;
+  }
+
+  .breadcrumbs a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Links in running text match the essays. */
+  .section p a,
+  .ideas a {
+    color: var(--link-color);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  .section p a:hover,
+  .ideas a:hover {
+    color: var(--heading-color);
+  }
+
+  .ideas {
+    margin: 0.75rem 0 1.25rem;
+    padding-left: 1.35rem;
+  }
+
+  .ideas li + li {
+    margin-top: 0.55rem;
+  }
+
+  .ideas li::marker {
+    color: var(--link-color);
+  }
+
+  /* The four moments: plain words first, the hook's name in small type for engineers. */
+  .moments {
+    max-width: 46rem;
+    margin: 1.5rem 0 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .moments > div {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.35rem 2rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .moments dt {
+    color: var(--heading-color);
+    font-weight: 650;
+    line-height: 1.45;
+  }
+
+  .moments code {
+    display: block;
+    margin-top: 0.3rem;
+    color: var(--text-muted);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .moments dd {
+    margin: 0;
+    font-size: clamp(1.02rem, 1.6vw, 1.12rem);
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stats li {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 1.1rem 1.2rem;
+    background: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.7rem;
+  }
+
+  .stats strong {
+    color: var(--heading-color);
+    font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .stats span {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  .button {
+    min-height: 2.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+    padding: 0.68rem 1.1rem;
+    color: var(--surface-bg);
+    background: var(--link-color);
+    border-radius: 0.55rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  .button:hover {
+    color: var(--surface-bg);
+    filter: brightness(1.08);
+  }
+
+  .reading {
+    display: grid;
+    gap: 1.1rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .reading li {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .reading a {
+    justify-self: start;
+    color: var(--link-color);
+    font-size: 1.05rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: var(--border-color);
+    text-underline-offset: 0.22em;
+  }
+
+  .reading a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .reading span {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .contact {
+    padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(4rem, 9vw, 7rem);
+    border-top: 1px solid var(--border-color);
+  }
+
+  /* Three results: one column, then all three in a row, never two and one. */
+  @media (min-width: 40rem) {
+    .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .moments > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

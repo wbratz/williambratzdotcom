@@ -4,6 +4,21 @@ services:
     runtime: static
     buildCommand: npm ci && npm run build
     staticPublishPath: ./out
+    # Render does not read out/client/_redirects. Keep these in step with
+    # `redirects` in astro.config.mjs.
+    routes:
+      - type: redirect
+        source: /coding-agents
+        destination: /projects/vault/
+      - type: redirect
+        source: /coding-agents/
+        destination: /projects/vault/
+      - type: redirect
+        source: /projects/vault/path
+        destination: /projects/vault/
+      - type: redirect
+        source: /projects/vault/path/
+        destination: /projects/vault/
     headers:
       - path: /*
         name: Content-Security-Policy

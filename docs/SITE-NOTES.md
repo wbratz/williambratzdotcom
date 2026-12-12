@@ -16,38 +16,63 @@ When an open item is done, delete it from the list and mention it in the log.
 ## Open work
 
 - **Sample sizes and dates on every statistic.** Show how many runs or cases sit
-  behind each number, next to the number, on the home page, `/coding-agents`,
+  behind each number, next to the number, on the home page, `/projects/vault`,
   and in the essays. The accepted-change difference (11 vs 16 of 24 runs) is
   small at that size, so keep its caveat prominent and lead with the cost and
-  serious-bug results where the evidence is stronger. The rule-routing test now
-  shows its counts (20 of 21 vs 16 of 21 runs, seven practice tasks) on
-  `/coding-agents`.
+  serious-bug results where the evidence is stronger. The rule-routing test
+  shows its counts (20 of 21 vs 16 of 21 runs, seven practice tasks) in the
+  Vault context essay.
 - **Publish the full blind-study method.** The study essay describes the replay,
   answer removal, and blinding. Add more detail about sampling and scoring when
   it is ready to share.
-- **One real, redacted artifact on `/projects/vault`.** Today every example is
-  fictional. Show a source file with its origin and date, the
-  compiled page with citations, and one log entry, with names removed.
-- **What it costs.** The Vault overview now says who it is for and when it
-  will not help. It still has no running cost for a person, a team, or an
-  organization. Add one when there is a measured number to publish.
+- **One real, redacted artifact in the open-source repo.** The Vault page stays
+  simple, so a real example belongs in the GitHub README: a source file with
+  its origin and date, the compiled page with citations, and one log entry,
+  with names removed.
+- **What it costs.** The Vault page has no running cost for a person, a team,
+  or an organization. Add one when there is a measured number to publish.
 - **Voice pass on `bridging-the-gap`.** Cut the rhythm tics: stacked "Not X. Not
   Y." lines, one-sentence paragraphs used as punchlines, and the closing triad.
 - **Visual fixes seen in review.** The blog index thumbnail crops the banner
   diagram at both edges. Large headings are tracked tightly enough that letters
   touch. The About portrait sits far from its text.
-- **System map framing and checks.** The map's scene heading and meta
-  description still use the general framing, and `/projects/vault/path/` is not
-  in the accessibility suite.
-- **Evidence for the big picture.** The overview says the Vault brings plans
-  and standards to the agent so a change doesn't pull away from what you're
-  building. The only published evidence is the pushback result (0 of 8 vs 9 of
-  16 runs) and fit with the codebase (3.4 vs 4.0 of 5). Claim more only when it
-  is measured.
+- **Evidence for the big picture.** The Vault page no longer claims the Vault
+  keeps a change in line with plans and standards. The study essay describes
+  agents that push back on duplicate work and changes that fit the codebase,
+  in words. Claim more only when it is measured.
 - **Untested claim in "Rules at the Edit".** What an agent does when the code
   contradicts a rule it was just handed. The essay says this is unmeasured.
 
 ## Log
+
+### 2026-12-12: one plain page for the Vault
+
+- By Billy's request, the Vault is explained on one page, `/projects/vault`,
+  in plain words and in this order: what it is for, how it learns, answers
+  with sources, help when no question is asked, what testing showed, and the
+  open-source version on GitHub, where the technical details live.
+- One definition on the cards (Home, About, AI engineering, Projects) and at
+  the top of the Vault context essay: the Vault is a memory for your coding
+  agent, built to save knowledge automatically and serve it up when it
+  matters. Older essays keep their own wording.
+- `/coding-agents` and the 3D system map at `/projects/vault/path` are gone.
+  Both redirect (301) to `/projects/vault`, and the nav link is now "The
+  Vault". The rule-routing result moved into the Vault context essay. three.js
+  left the dependencies with the map.
+- The page credits Tiago Forte's second brain, Karpathy's LLM Wiki, the early
+  steps of Jessica Talisman's Ontology Pipeline, and the loop from software
+  factories.
+- A CSS-only animated diagram shows the whole system. A checkbox pauses it,
+  and reduced motion shows a still picture. The four hook moments appear in
+  plain words, with their Claude Code event names in small type.
+- Results on the page are the Opus numbers only, with the 24-run sample and
+  the Sonnet caveat. The 47% is model cost per accepted change; the page does
+  not claim a token count. The page describes the Vault as a concept and as
+  the author's own Vault, which the study tested. The open-source version's
+  specifics stay on GitHub.
+- The setup walkthrough and the "when it won't help" list left the page. Setup
+  is in the GitHub README, and the essays keep the limits.
+- New social card at `/social/vault-overview.png`.
 
 ### 2026-12-08: the résumé follows résumé practice
 

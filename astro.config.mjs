@@ -34,6 +34,13 @@ export default defineConfig({
     prerenderEnvironment: "node",
   }),
   outDir: "./out",
+  // The Cloudflare adapter writes these to out/client/_redirects as 301s,
+  // which Workers answers before the site's Worker runs. The destination
+  // keeps its trailing slash to avoid a second redirect.
+  redirects: {
+    "/coding-agents": "/projects/vault/",
+    "/projects/vault/path": "/projects/vault/",
+  },
   integrations: [react()],
   vite: {
     resolve: {
@@ -52,6 +59,19 @@ export default defineConfig({
     shikiConfig: {
       theme: "github-dark",
       wrap: true,
+      transformers: [
+        {
+          // github-dark draws comments in #6A737D, 3:1 on its background.
+          // GitHub's lighter gray reaches 5.3:1, above the WCAG AA 4.5:1.
+          name: "readable-comments",
+          span(node) {
+            const style = node.properties.style;
+            if (typeof style === "string" && /#6A737D/i.test(style)) {
+              node.properties.style = style.replace(/#6A737D/i, "#959DA5");
+            }
+          },
+        },
+      ],
     },
   },
 });

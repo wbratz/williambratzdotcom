@@ -151,7 +151,7 @@ export default function Home({ featuredPosts }: HomeProps) {
             <figcaption>
               The edit brings a saved rule into the session, so the agent can
               correct the change before review.{" "}
-              <a href="/projects/vault#use">See how The Vault helps</a>.
+              <a href="/projects/vault#deliver">See how The Vault helps</a>.
             </figcaption>
           </figure>
         </section>
@@ -303,33 +303,24 @@ export default function Home({ featuredPosts }: HomeProps) {
             </p>
             <ul className={styles.bulletList}>
               <li>
-                <a href="/projects/vault#remember">A second brain.</a> Notes,
-                decisions, and past work in one searchable place, every claim
-                linked to its source.
+                <a href="/projects/vault#learn">It learns as you work.</a> Each
+                night it files what it learns from documents, AI coding
+                sessions, and the paper trail of past work.
               </li>
               <li>
-                <a href="/projects/vault#learn">It learns from sessions.</a>{" "}
-                Each night it pulls the decisions and lessons out of the day’s
-                AI coding sessions.
+                <a href="/projects/vault#ask">Answers with sources.</a> Ask a
+                question in plain words, and the answer links to the notes and
+                sources it used.
               </li>
               <li>
-                <a href="/projects/vault#deliver">
-                  The right context at the right time.
-                </a>{" "}
-                A short map of standards and what’s active now when a session
-                starts, and a team rule when the agent edits a file it covers.
-              </li>
-              <li>
-                <a href="/projects/vault#approve">
-                  It checks itself, and you approve what matters.
-                </a>{" "}
-                Low-risk pages update on their own. Standards and decisions wait
-                for a person.
+                <a href="/projects/vault#deliver">No question needed.</a> Claude
+                Code hooks hand the agent what applies when a session starts,
+                when you send a request, and when it edits a file.
               </li>
             </ul>
             <div className={styles.links}>
-              <a href="/coding-agents">
-                Context for coding agents <Next />
+              <a href="/projects/vault">
+                How The Vault works <Next />
               </a>
               <a href="/blog/proving-the-vaults-value">
                 Proving the Vault’s value <Next />
@@ -442,16 +433,19 @@ export default function Home({ featuredPosts }: HomeProps) {
             >
               <h3>The Vault</h3>
               <p className={styles.cardBody}>
-                A second brain for my coding agents. It keeps what we learned,
-                decided, and are building toward, and brings it to the agent
-                when a decision comes up, so the agent can make the right call.
+                A memory for your coding agent, built to save knowledge
+                automatically and serve it up when it matters.
               </p>
               <div className={styles.cardLinks}>
                 <a href="/projects/vault">
                   Explore The Vault <Next />
                 </a>
-                <a href="/blog/rules-at-the-edit">
-                  Read Rules at the Edit <Next />
+                <a
+                  href="https://github.com/wbratz/the-vault"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View the source <Arrow />
                 </a>
               </div>
             </article>

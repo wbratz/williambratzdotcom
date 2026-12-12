@@ -5,7 +5,6 @@ const routes = [
   "/",
   "/ask/",
   "/production-agents/",
-  "/coding-agents/",
   "/blog/proving-the-vaults-value/",
   "/about/",
   "/ai-engineering/",
@@ -19,8 +18,10 @@ const routes = [
   "/blog/only-git-commands-youll-ever-need/",
   "/blog/programming-as-theory-building/",
   "/blog/railway-oriented-programming/",
+  "/blog/rules-at-the-edit/",
   "/blog/the-leap-of-faith/",
   "/blog/the-map-is-not-the-theory/",
+  "/blog/vault-context-system/",
   "/resume/",
 ];
 
@@ -47,3 +48,26 @@ for (const theme of ["dark", "light"] as const) {
     });
   }
 }
+
+test("the Vault diagram passes with motion on, and its control pauses it", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/projects/vault/");
+
+  const results = await new AxeBuilder({ page })
+    .include(".vault-flow")
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(results.violations).toEqual([]);
+
+  const running = () =>
+    page.evaluate(
+      () =>
+        document.getAnimations().filter((a) => a.playState === "running")
+          .length,
+    );
+  expect(await running()).toBeGreaterThan(0);
+  await page.getByLabel("Pause animation").check();
+  await expect.poll(running).toBe(0);
+});
