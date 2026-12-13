@@ -35,6 +35,10 @@ When an open item is done, delete it from the list and mention it in the log.
   or an organization. Add one when there is a measured number to publish.
 - **Voice pass on `bridging-the-gap`.** Cut the rhythm tics: stacked "Not X. Not
   Y." lines, one-sentence paragraphs used as punchlines, and the closing triad.
+- **The starter link in `bridging-the-gap`.** Its closing sends readers to the
+  older starter, which has no hooks, to try the Vault. By Billy's decision,
+  point it at the open-source version, which the résumé and the Vault page
+  link.
 - **Visual fixes seen in review.** Large headings are tracked tightly enough
   that letters touch. The About portrait sits far from its text.
 - **Evidence for the big picture.** The Vault page no longer claims the Vault
