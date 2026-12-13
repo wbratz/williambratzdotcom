@@ -63,7 +63,9 @@ When an open item is done, delete it from the list and mention it in the log.
 - The Vault page's list of moments drops "When a connected tool fails", so it
   ends on what the agent gets, like the diagram.
 - The résumé calls the Vault "A memory for AI agents", and its PDF was printed
-  again.
+  again. By Billy's decision, its Vault entry now links the open-source version
+  instead of the older starter, because the entry describes the rule at each
+  edit, which only the open-source version delivers.
 - The open-source README now opens with "A memory for AI agents" and says it
   works only with Claude Code for now where you install it. Its descriptions
   say "an AI agent".

@@ -86,8 +86,8 @@ export default function Resume() {
                   Overview
                 </a>{" "}
                 ·{" "}
-                <ExternalLink href="https://github.com/wbratz/vault-scaffold">
-                  vault-scaffold
+                <ExternalLink href="https://github.com/wbratz/the-vault">
+                  the-vault
                 </ExternalLink>
               </p>
             </div>
@@ -95,7 +95,7 @@ export default function Resume() {
               <li>
                 Built a context system that gives coding agents what the team
                 knows at session start, and the matching rule at each edit.
-                Published an open source starter. My former team runs its own,
+                Published an open-source version. My former team runs its own,
                 kept current by their Slack agent.
               </li>
               <li>
