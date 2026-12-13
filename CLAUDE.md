@@ -55,7 +55,7 @@ step:
 - Static routes live in `src/pages/`.
 - Shared Astro shell lives in `src/layouts/BaseLayout.astro`.
 - Header and footer are native Astro components.
-- Six page bodies remain React components under `pages/` as a migration
+- Five page bodies remain React components under `pages/` as a migration
   bridge. They render only at build time and must not receive `client:*`
   directives.
 - Browser JavaScript should remain limited to theme switching, mobile
@@ -92,7 +92,9 @@ Do not manually generate RSS or sitemap files. Astro builds `/rss.xml` and
 
 - Global theme variables and locally hosted Inter are in
   `styles/globals.css`.
-- Page styles remain CSS Modules during the migration.
+- The React page bodies and the blog pages use CSS Modules. Native Astro
+  pages, such as the home page, `/ask`, and `/projects/vault`, keep their
+  styles in a scoped `<style>` block.
 - Long-form prose uses a readable serif fallback with controlled measure and
   generous line height.
 - Preserve keyboard focus, reduced-motion support, semantic headings, and
