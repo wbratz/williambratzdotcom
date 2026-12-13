@@ -2,7 +2,7 @@
 title: "Rules at the Edit: You Can’t Search for a Rule You Don’t Know Exists"
 slug: rules-at-the-edit
 date: 2026-11-23
-updated: 2026-12-05
+updated: 2026-12-13
 description: I kept correcting my AI coding agent on rules I’d already saved in the Vault. I replayed two tasks to see what changed when a file edit brought the relevant rule into the session.
 photo: "./blogContent/rules-at-the-edit/rules-at-the-edit.svg"
 banner: "../blogContent/rules-at-the-edit/rules-at-the-edit.svg"
@@ -91,7 +91,7 @@ I re-ran the two work requests with the hook in place, with two models and two r
 
 | | Without the hook | With the hook |
 |---|---|---|
-| Runs that followed the rule | 0 of 8 | **6 of 8** |
+| Runs that got the task right | 0 of 8 | **6 of 8** |
 | Changes a reviewer would accept as is | 0 of 8 | **5 of 8** |
 | Standards score from a blind reviewer (1–5) | 3.0 | **4.4** |
 
@@ -208,4 +208,4 @@ If you'd rather an agent set it up, give it this:
 
 > Add an edit-time rule hook to this repository. Find one rule in our docs that applies to a specific kind of file. Write it as a short page with a `<!-- rule path="..." section="..." -->` marker. Install a Claude Code PreToolUse hook on Write, Edit and MultiEdit that injects the marked section once per session when the file path matches. Fail open on any error. Then replay a past change where the rule was broken, with and without the hook, and report how many runs followed the rule.
 
-The [Vault overview](/projects/vault) explains the whole system in plain terms and links to an open-source version on GitHub. [Proving the Vault’s Value](/blog/proving-the-vaults-value) reports a separate study of coding changes with and without access to the Vault.
+The [Vault overview](/projects/vault) explains the whole system in plain terms and links to an open-source version on GitHub. [Testing the Vault’s Value](/blog/proving-the-vaults-value) reports a separate study of coding changes with and without access to the Vault.

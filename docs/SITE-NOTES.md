@@ -19,9 +19,9 @@ When an open item is done, delete it from the list and mention it in the log.
   their sample on the home page, `/projects/vault`, and in the study essay, but
   not on the `/production-agents` cost card. The production results on the
   home page and `/production-agents` show no sample, and no page dates its
-  numbers yet. The accepted-change difference (11 vs 16 of 24 runs) is small
-  at that size, so keep its caveat prominent and lead with the cost and
-  serious-bug results where the evidence is stronger. The rule-routing test
+  numbers yet. All the study numbers come from the same 24 runs per setup,
+  and cost per accepted change divides by the accepted count, so one caveat
+  on the sample covers them all. The rule-routing test
   shows its counts (20 of 21 vs 16 of 21 runs, seven practice tasks) in the
   Vault context essay.
 - **Publish the full blind-study method.** The study essay describes the replay,
@@ -37,10 +37,6 @@ When an open item is done, delete it from the list and mention it in the log.
   Y." lines, one-sentence paragraphs used as punchlines, and the closing triad.
 - **Visual fixes seen in review.** Large headings are tracked tightly enough
   that letters touch. The About portrait sits far from its text.
-- **Counts or percentages for the study.** An earlier change reported "Proving
-  the Vault's Value" as counts across the site and retitled it. Only its
-  daily-use essay has been published. Once Billy decides between counts and
-  percentages, port what still applies from it.
 - **Evidence for the big picture.** The Vault page no longer claims the Vault
   keeps a change in line with plans and standards. The study essay describes
   agents that push back on duplicate work and changes that fit the codebase,
@@ -49,6 +45,28 @@ When an open item is done, delete it from the list and mention it in the log.
   contradicts a rule it was just handed. The essay says this is unmeasured.
 
 ## Log
+
+### 2026-12-13: the study keeps percentages, and the Vault list ends on delivery
+
+- By Billy's decision, the study essay keeps percentages. Its opening list no
+  longer leads with +45% accepted changes. It leads with serious bugs, cost,
+  and time, then gives accepted changes as 11 to 16 of 24 runs. One caveat on
+  the sample covers every result. Its banner shows the bars in the same order.
+- The study is now "Testing the Vault’s Value", because 24 runs per setup test
+  the claim rather than prove it. Its URL stays, every link to it uses the new
+  title, and "Cheap to prove" became "Cheap to test".
+- Review fixes in the study: it says the judges were AI models, as the home
+  and Vault pages do. One work request, not several, asked for something that
+  already existed. Fit was the biggest gain in the judges' scores. In both
+  essays, the Rules at the Edit result 0 of 8 to 6 of 8 now counts changes
+  that got the task right, since none of the eight broke the rule.
+- The Vault page's list of moments drops "When a connected tool fails", so it
+  ends on what the agent gets, like the diagram.
+- The résumé calls the Vault "A memory for AI agents", and its PDF was printed
+  again.
+- The open-source README now opens with "A memory for AI agents" and says it
+  works only with Claude Code for now where you install it. Its descriptions
+  say "an AI agent".
 
 ### 2026-12-13: a shorter daily-use essay, and the Vault is for any agent
 

@@ -119,7 +119,7 @@ export default function AiEngineering() {
                   <a>Explore The Vault</a>
                 </Link>
                 <Link href="/blog/proving-the-vaults-value" legacyBehavior>
-                  <a>Proving its value</a>
+                  <a>See the test results</a>
                 </Link>
                 <Link href="/blog/rules-at-the-edit" legacyBehavior>
                   <a>Read Rules at the Edit</a>

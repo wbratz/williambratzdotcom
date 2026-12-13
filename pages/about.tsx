@@ -199,7 +199,7 @@ export default function About() {
                   <a>Browse the essays</a>
                 </Link>
                 <Link href="/blog/proving-the-vaults-value" legacyBehavior>
-                  <a>Proving the Vault’s value</a>
+                  <a>Testing the Vault’s value</a>
                 </Link>
               </div>
             </article>

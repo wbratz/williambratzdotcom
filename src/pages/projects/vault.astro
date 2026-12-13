@@ -64,11 +64,6 @@ const moments = [
     hook: "PreToolUse",
     what: "The rule for that file or step, so it can fix the change before review.",
   },
-  {
-    when: "When a connected tool fails",
-    hook: "PostToolUseFailure",
-    what: "The known way around it.",
-  },
 ];
 
 const reading = [
@@ -89,8 +84,8 @@ const reading = [
   },
   {
     href: "/blog/proving-the-vaults-value",
-    title: "Proving the Vault’s Value",
-    note: "How I tested it, with the full results.",
+    title: "Testing the Vault’s Value",
+    note: "How I tested it, and the results.",
   },
   {
     href: "/blog/vault-in-daily-use",
@@ -376,7 +371,7 @@ const reading = [
     color: var(--link-color);
   }
 
-  /* The four moments: plain words first, the hook's name in small type for engineers. */
+  /* The moments: plain words first, the hook's name in small type for engineers. */
   .moments {
     max-width: 46rem;
     margin: 1.5rem 0 0;

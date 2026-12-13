@@ -79,7 +79,7 @@ export default function Resume() {
             <div className={styles.roleHeading}>
               <div>
                 <h3>The Vault</h3>
-                <p>A context system for coding agents</p>
+                <p>A memory for AI agents</p>
               </div>
               <p className={styles.meta}>
                 <a href="https://www.williambratz.com/projects/vault">
@@ -118,7 +118,7 @@ export default function Resume() {
                 </a>{" "}
                 ·{" "}
                 <a href="https://www.williambratz.com/blog/proving-the-vaults-value">
-                  Proving the Vault’s Value
+                  Testing the Vault’s Value
                 </a>{" "}
                 ·{" "}
                 <a href="https://www.williambratz.com/blog/bridging-the-gap">
