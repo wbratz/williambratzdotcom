@@ -150,9 +150,9 @@
 }
 
 .blogSummaryPhoto {
-  min-height: 10rem;
+  aspect-ratio: 1200 / 630;
   display: block;
-  align-self: stretch;
+  align-self: start;
   overflow: hidden;
   background: var(--surface-bg);
   border: 1px solid var(--border-color);
@@ -694,10 +694,6 @@
     grid-column: auto;
   }
 
-  .blogSummaryPhoto {
-    min-height: 12rem;
-  }
-
   .articlePagination,
   .related > div {
     grid-template-columns: 1fr;
@@ -731,10 +727,6 @@
 
   .blogIndexHeader > div {
     grid-column: 1;
-  }
-
-  .blogSummaryPhoto {
-    min-height: 12rem;
   }
 
   .blogPostContainer {

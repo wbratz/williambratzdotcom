@@ -37,9 +37,8 @@ When an open item is done, delete it from the list and mention it in the log.
   or an organization. Add one when there is a measured number to publish.
 - **Voice pass on `bridging-the-gap`.** Cut the rhythm tics: stacked "Not X. Not
   Y." lines, one-sentence paragraphs used as punchlines, and the closing triad.
-- **Visual fixes seen in review.** The blog index thumbnail crops the banner
-  diagram at both edges. Large headings are tracked tightly enough that letters
-  touch. The About portrait sits far from its text.
+- **Visual fixes seen in review.** Large headings are tracked tightly enough
+  that letters touch. The About portrait sits far from its text.
 - **Counts or percentages for the study.** An earlier change reported "Proving
   the Vault's Value" as counts across the site and retitled it. Only its
   daily-use essay has been published. Once Billy decides between counts and
@@ -69,6 +68,9 @@ When an open item is done, delete it from the list and mention it in the log.
 - It is featured, so it takes the study's place in the home page's Writing
   list, which shows the three newest featured posts. The home page still links
   the study from its results.
+- Blog index cards now keep the banners' 1200 by 630 shape, so no card crops
+  its diagram. The three older photos are cropped to that shape and lose up
+  to a fifth of their height.
 
 ### 2026-12-12: the diagram ends on what gets applied
 
