@@ -10,6 +10,8 @@ imageAlt: A diagram of three steps. An agent edits a configuration file, a hook 
 topics:
   - AI Systems
   - Knowledge Systems
+series: Measuring the Vault
+seriesOrder: 2
 sectionLinks: true
 featured: true
 ---
