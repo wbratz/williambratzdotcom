@@ -47,6 +47,19 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Log
 
+### 2026-12-12: the diagram ends on what gets applied
+
+- By Billy's request, the diagram's "No question needed" box no longer steps
+  through four moments ending on "A connected tool fails", which read as if
+  the Vault caused failures. It shows standards, decisions, and best
+  practices, each read and then checked off as applied, and the still picture
+  shows all three checked. The Vault page keeps the four moments in its text.
+  The social card was rebuilt from the new diagram.
+- The picture's text says the hooks hand the agent what applies so it can
+  read and apply it, not that it always does: "Rules at the Edit" reports 6
+  of 8 runs following a delivered rule. The metadata check now fails a page
+  whose `twitter:image:alt` runs past X's 420-character limit.
+
 ### 2026-12-12: one plain page for the Vault
 
 - By Billy's request, the Vault is explained on one page, `/projects/vault`,
