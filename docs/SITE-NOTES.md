@@ -50,7 +50,7 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Log
 
-### 2026-12-13: a shorter daily-use essay
+### 2026-12-13: a shorter daily-use essay, and the Vault is for any agent
 
 - By Billy's request, "The Vault in Daily Use" went from about 2,700 words to
   about 640. It now says what the Vault did across two months of his
@@ -58,6 +58,11 @@ When an open item is done, delete it from the list and mention it in the log.
   to, why that happened, and how it was fixed. The longer version read as a
   list of problems. Its banner shows three usage counts, and it no longer
   carries the nightly token projection.
+- The site now defines the Vault as "a memory for AI agents". Claude Code is
+  named only as where Billy uses it and where the open-source version
+  started. Older entries below quote the earlier "coding agent" wording.
+- The home page keeps "For agents that write code" over its Vault section,
+  because that page sorts Billy's work by the kind of agent.
 
 ### 2026-12-12: what daily use showed
 

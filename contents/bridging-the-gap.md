@@ -109,7 +109,7 @@ That is the experiment behind The Vault.
 
 ## The Vault
 
-The Vault’s job is to give your coding agent the right information to make the right decision. You can ask it about past work, such as why checkout only retries twice, and get an answer that links to its sources. And when your coding agent edits a file that one of your team’s rules covers, the Vault shows the agent that rule right after the edit, so the agent can fix the change before you review it. The [Vault overview](/projects/vault) shows what it does and how.
+The Vault’s job is to give your agent the right information to make the right decision. You can ask it about past work, such as why checkout only retries twice, and get an answer that links to its sources. And when your coding agent edits a file that one of your team’s rules covers, the Vault shows the agent that rule right after the edit, so the agent can fix the change before you review it. The [Vault overview](/projects/vault) shows what it does and how.
 
 The Vault began as my implementation of the LLM Wiki pattern for real engineering work. It is a persistent, git-backed knowledge system built from plain Markdown and a Python automation engine. [I now describe its broader job as a context system](/blog/vault-context-system): modeling what applies, serving it during work, and checking whether it helped.
 
