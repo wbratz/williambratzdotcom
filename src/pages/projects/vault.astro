@@ -5,7 +5,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { vaultStudyResults } from "../../lib/vault-study";
 
 const description =
-  "The Vault is built to save knowledge automatically and serve it to your coding agent when it matters: answers with sources, and rules when they apply.";
+  "The Vault is built to save knowledge automatically and serve it to your AI agents when it matters: answers with sources, and rules when they apply.";
 
 const projectSchema = {
   "@context": "https://schema.org",
@@ -95,7 +95,7 @@ const reading = [
   {
     href: "/blog/vault-in-daily-use",
     title: "The Vault in Daily Use",
-    note: "What two months of my own sessions showed, failures included.",
+    note: "How my agent used it over two months, and one gap I fixed.",
   },
 ];
 ---
@@ -126,9 +126,10 @@ const reading = [
         Built to save knowledge automatically and serve it up when it matters.
       </p>
       <p class="lede">
-        AI coding agents lose much of what you teach them between sessions and
-        won’t look up a rule they don’t know exists. The Vault is a memory for
-        Claude Code, Anthropic’s coding agent, kept as plain-text notes.
+        Agents lose much of what you teach them between sessions and won’t look
+        up a rule they don’t know exists. The Vault is a memory for AI agents,
+        kept as plain-text notes. I use it with Claude Code, Anthropic’s coding
+        agent.
       </p>
     </header>
 
@@ -165,10 +166,10 @@ const reading = [
     <section class="section" aria-labelledby="ask">
       <h2 id="ask">Answers with sources</h2>
       <p>
-        Ask your coding agent a question in plain words. Because the Vault’s
-        notes are already written and organized, answers can be fast and
-        grounded. Each answer links to the notes it used, and each note cites
-        its original source, so you can check the answer.
+        Ask your agent a question in plain words. Because the Vault’s notes are
+        already written and organized, answers can be fast and grounded. Each
+        answer links to the notes it used, and each note cites its original
+        source, so you can check the answer.
       </p>
     </section>
 
@@ -176,10 +177,10 @@ const reading = [
       <h2 id="deliver">No question needed</h2>
       <p>
         A work request like “Add a timeout to the payments service” asks no
-        question, so nothing prompts the agent to look anything up. Claude Code <a
-          href="https://code.claude.com/docs/en/hooks">hooks</a
-        >, checkpoints that run at set moments, let the Vault hand the agent
-        what applies:
+        question, so nothing prompts the agent to look anything up. <a
+          href="https://code.claude.com/docs/en/hooks">Hooks</a
+        >, checkpoints that run at set moments in agents such as Claude Code,
+        let the Vault hand the agent what applies:
       </p>
       <dl class="moments">
         {
@@ -226,7 +227,7 @@ const reading = [
       <h2 id="start">Try it</h2>
       <p>
         An open-source version is on GitHub, with the technical details and
-        setup steps for Claude Code.
+        setup steps. For now it works only with Claude Code.
       </p>
       <a
         class="button"
@@ -254,7 +255,7 @@ const reading = [
 
     <div class="contact">
       <ContactCallout
-        title="Teaching your coding agent the same thing twice?"
+        title="Teaching your agents the same thing twice?"
         body="Ask me a question about the Vault, or invite me to talk it through with your team."
       />
     </div>

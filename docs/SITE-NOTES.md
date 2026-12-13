@@ -24,8 +24,6 @@ When an open item is done, delete it from the list and mention it in the log.
   serious-bug results where the evidence is stronger. The rule-routing test
   shows its counts (20 of 21 vs 16 of 21 runs, seven practice tasks) in the
   Vault context essay.
-- **Measured nightly token count for "The Vault in Daily Use".** Replace the
-  122M to 7M projection once enough nights have run.
 - **Publish the full blind-study method.** The study essay describes the replay,
   answer removal, and blinding. Add more detail about sampling and scoring when
   it is ready to share.
@@ -51,6 +49,30 @@ When an open item is done, delete it from the list and mention it in the log.
   contradicts a rule it was just handed. The essay says this is unmeasured.
 
 ## Log
+
+### 2026-12-13: a shorter daily-use essay, and the Vault is for any agent
+
+- By Billy's request, "The Vault in Daily Use" went from about 2,700 words to
+  about 640. It now says what the Vault did across two months of his
+  sessions, then one gap: a design standard that nothing pointed the agent
+  to, why that happened, and how it was fixed. The longer version read as a
+  list of problems. Its banner shows three usage counts, and it no longer
+  carries the nightly token projection.
+- The site now defines the Vault as "a memory for AI agents". Claude Code is
+  named as where Billy uses it and as the only agent the open-source version
+  supports so far, never as what the Vault is for. The Vault page's setup
+  section and the home page's open-source note say the open-source version
+  works only with Claude Code for now. Older entries below quote the earlier
+  "coding agent" wording.
+- A review of the shorter essay found that only some of the 109 sessions
+  changed code, so it calls them agent sessions. It also names the design
+  step added in the session that found the gap, and it no longer says the
+  weekly snapshots can show whether the design standard is opened more often,
+  because they don't record which pages a session opens.
+- "When the Map Starts Learning" now uses the Vault page's share card. Its old
+  card still called the Vault a tool for coding agents.
+- The home page keeps "For agents that write code" over its Vault section,
+  because that page sorts Billy's work by the kind of agent.
 
 ### 2026-12-12: what daily use showed
 

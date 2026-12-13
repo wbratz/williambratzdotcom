@@ -2,7 +2,7 @@
 title: "The Vault: From LLM Wiki to Context System"
 slug: vault-context-system
 date: 2026-11-23
-updated: 2026-12-12
+updated: 2026-12-13
 description: "How the Vault grew from an LLM wiki that answers questions with sources into a system that also shows coding agents the rule for a file when they edit it."
 photo: "./blogContent/vault-context-system/context-loop.svg"
 banner: "../blogContent/vault-context-system/context-loop.svg"
@@ -20,7 +20,7 @@ That gap is why the Vault stopped being only a wiki. It began as my implementati
 
 The system now does more than maintain pages. An agent needs to know which context applies to *this* task and *this* repository, receive it at the moment it can use it, and reveal whether it changed the outcome. [Blind tests on real software changes](/blog/proving-the-vaults-value) showed that access to the Vault can improve coding work. The next questions concern how to make that context more precise and how to measure its effect.
 
-**The Vault is a memory for your coding agent, built to save knowledge automatically and serve it up when it matters.** It keeps what you learned, decided, and are building toward, with links to the sources, and brings it to the agent when a decision comes up: a short map when a session starts, and a team rule, shown with the edit result, when the agent edits a file that rule covers. All of it depends on domain context, and the ontology pipeline described below helps the Vault work out which repositories a rule applies to.
+**The Vault is a memory for AI agents, built to save knowledge automatically and serve it up when it matters.** It keeps what you learned, decided, and are building toward, with links to the sources, and brings it to the agent when a decision comes up: a short map when a session starts, and a team rule, shown with the edit result, when the agent edits a file that rule covers. All of it depends on domain context, and the ontology pipeline described below helps the Vault work out which repositories a rule applies to.
 
 By *domain context*, I mean the meanings and constraints specific to the work at hand: a team's vocabulary, product intent, architectural decisions, standards, precedents, and the evidence that establishes when each applies. The Vault manages that context from origin through interpretation, delivery, and review.
 

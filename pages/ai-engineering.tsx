@@ -77,9 +77,9 @@ export default function AiEngineering() {
               <span>02</span>
               <h3>Context for coding agents</h3>
               <p>
-                A memory for your coding agent, built to save knowledge
-                automatically and serve it up when it matters. Tested with blind
-                A/B replays of real work.
+                A memory for AI agents, built to save knowledge automatically
+                and serve it up when it matters. Tested with blind A/B replays
+                of real work.
               </p>
             </article>
             <article>
@@ -111,8 +111,8 @@ export default function AiEngineering() {
               <p className={styles.cardType}>Knowledge infrastructure</p>
               <h3>The Vault</h3>
               <p>
-                A memory for your coding agent, built to save knowledge
-                automatically and serve it up when it matters.
+                A memory for AI agents, built to save knowledge automatically
+                and serve it up when it matters.
               </p>
               <div className={styles.cardLinks}>
                 <Link href="/projects/vault" legacyBehavior>
