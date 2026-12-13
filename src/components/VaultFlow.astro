@@ -27,7 +27,7 @@
         reaches your coding agent in two ways. When you ask a question, the
         agent answers with links to its sources. When a work request asks no
         question, Claude Code hooks hand the agent the standards, decisions, and
-        best practices that apply, and the agent reads and applies them as it
+        best practices that apply, so the agent can read and apply them as it
         works. What the work leaves behind flows back in, so the next piece of
         work starts with what the last one learned.</desc
       >
@@ -370,7 +370,7 @@
           <rect class="vf-node" x="616" y="317" width="20" height="16" rx="4"
           ></rect>
           <path class="vf-node-lines" d="M620.5 322.5h11M620.5 327.5h7"></path>
-          <g class="vf-node-on vf-anim vf-apply-2 vf-at-7050 vf-still">
+          <g class="vf-node-on vf-anim vf-apply-2 vf-at-7450 vf-still">
             <rect
               class="vf-node-fill"
               x="616"
@@ -389,7 +389,7 @@
           <rect class="vf-node" x="616" y="371" width="20" height="16" rx="4"
           ></rect>
           <path class="vf-node-lines" d="M620.5 376.5h11M620.5 381.5h7"></path>
-          <g class="vf-node-on vf-anim vf-apply-3 vf-at-7900 vf-still">
+          <g class="vf-node-on vf-anim vf-apply-3 vf-at-8750 vf-still">
             <rect
               class="vf-node-fill"
               x="616"
@@ -422,7 +422,7 @@
         reaches your coding agent in two ways. When you ask a question, the
         agent answers with links to its sources. When a work request asks no
         question, Claude Code hooks hand the agent the standards, decisions, and
-        best practices that apply, and the agent reads and applies them as it
+        best practices that apply, so the agent can read and apply them as it
         works. What the work leaves behind flows back in, so the next piece of
         work starts with what the last one learned.</desc
       >
@@ -732,7 +732,7 @@
           <rect class="vf-node" x="66" y="708" width="20" height="16" rx="4"
           ></rect>
           <path class="vf-node-lines" d="M70.5 713.5h11M70.5 718.5h7"></path>
-          <g class="vf-node-on vf-anim vf-apply-2 vf-at-7050 vf-still">
+          <g class="vf-node-on vf-anim vf-apply-2 vf-at-7450 vf-still">
             <rect
               class="vf-node-fill"
               x="66"
@@ -751,7 +751,7 @@
           <rect class="vf-node" x="66" y="759" width="20" height="16" rx="4"
           ></rect>
           <path class="vf-node-lines" d="M70.5 764.5h11M70.5 769.5h7"></path>
-          <g class="vf-node-on vf-anim vf-apply-3 vf-at-7900 vf-still">
+          <g class="vf-node-on vf-anim vf-apply-3 vf-at-8750 vf-still">
             <rect
               class="vf-node-fill"
               x="66"
@@ -1043,7 +1043,7 @@
     stroke-width: 2;
   }
 
-  /* The session's progress: grows behind the moving dot (pathLength 100). */
+  /* The agent's progress down the list: grows behind the moving dot, then clears with the checks (pathLength 100). */
   .vf-progress {
     fill: none;
     stroke: var(--link-color);
@@ -1219,11 +1219,11 @@
   .vf-at-6300 {
     animation-delay: 6.3s;
   }
-  .vf-at-7050 {
-    animation-delay: 7.05s;
+  .vf-at-7450 {
+    animation-delay: 7.45s;
   }
-  .vf-at-7900 {
-    animation-delay: 7.9s;
+  .vf-at-8750 {
+    animation-delay: 8.75s;
   }
   .vf-at-9300 {
     animation-delay: 9.3s;
@@ -1332,23 +1332,23 @@
       stroke-dashoffset: 0;
       opacity: 1;
     }
-    6.071% {
-      stroke-dashoffset: -50;
-      opacity: 1;
-    }
     8.929% {
       stroke-dashoffset: -50;
       opacity: 1;
     }
     12.143% {
+      stroke-dashoffset: -50;
+      opacity: 1;
+    }
+    18.214% {
       stroke-dashoffset: -100;
       opacity: 1;
     }
-    14.286% {
+    20.357% {
       stroke-dashoffset: -100;
       opacity: 1;
     }
-    15.357% {
+    21.429% {
       stroke-dashoffset: -100;
       opacity: 0;
     }
@@ -1371,15 +1371,15 @@
       stroke-dashoffset: 100;
       opacity: 1;
     }
-    6.071% {
-      stroke-dashoffset: 50;
-      opacity: 1;
-    }
     8.929% {
       stroke-dashoffset: 50;
       opacity: 1;
     }
     12.143% {
+      stroke-dashoffset: 50;
+      opacity: 1;
+    }
+    18.214% {
       stroke-dashoffset: 0;
       opacity: 1;
     }
@@ -1491,11 +1491,11 @@
       opacity: 1;
       transform: scale(1);
     }
-    42.5% {
+    39.643% {
       opacity: 1;
       transform: scale(1);
     }
-    44.643% {
+    41.786% {
       opacity: 0;
       transform: scale(1);
     }
@@ -1514,11 +1514,11 @@
       opacity: 1;
       transform: scale(1);
     }
-    36.429% {
+    30.357% {
       opacity: 1;
       transform: scale(1);
     }
-    38.571% {
+    32.5% {
       opacity: 0;
       transform: scale(1);
     }

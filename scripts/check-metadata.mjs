@@ -47,6 +47,10 @@ for (const file of htmlFiles) {
   requireValue(route, "twitter:description", twitterDescription);
   requireValue(route, "twitter:image", twitterImage);
   requireValue(route, "twitter:image:alt", twitterImageAlt);
+  // X cuts twitter:image:alt at 420 characters.
+  if (twitterImageAlt && twitterImageAlt.length > 420) {
+    errors.push(`${route}: twitter:image:alt is longer than 420 characters`);
+  }
 
   if (canonical && ogUrl && canonical !== ogUrl) {
     errors.push(`${route}: canonical and og:url do not match`);
