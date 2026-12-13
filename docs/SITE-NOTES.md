@@ -59,8 +59,18 @@ When an open item is done, delete it from the list and mention it in the log.
   list of problems. Its banner shows three usage counts, and it no longer
   carries the nightly token projection.
 - The site now defines the Vault as "a memory for AI agents". Claude Code is
-  named only as where Billy uses it and where the open-source version
-  started. Older entries below quote the earlier "coding agent" wording.
+  named as where Billy uses it and as the only agent the open-source version
+  supports so far, never as what the Vault is for. The Vault page's setup
+  section and the home page's open-source note say the open-source version
+  works only with Claude Code for now. Older entries below quote the earlier
+  "coding agent" wording.
+- A review of the shorter essay found that only some of the 109 sessions
+  changed code, so it calls them agent sessions. It also names the design
+  step added in the session that found the gap, and it no longer says the
+  weekly snapshots can show whether the design standard is opened more often,
+  because they don't record which pages a session opens.
+- "When the Map Starts Learning" now uses the Vault page's share card. Its old
+  card still called the Vault a tool for coding agents.
 - The home page keeps "For agents that write code" over its Vault section,
   because that page sorts Billy's work by the kind of agent.
 

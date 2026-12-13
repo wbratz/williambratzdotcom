@@ -2,11 +2,11 @@
 title: "When the Map Starts Learning: Building a Shared Memory for Humans and AI"
 slug: bridging-the-gap
 date: 2026-07-27
-updated: 2026-12-07
+updated: 2026-12-13
 description: What happens when documentation stops being a destination and becomes living context for product, engineering, and AI.
 photo: "./blogContent/bridging-the-gap/learning-map-system.svg"
 banner: "../blogContent/bridging-the-gap/learning-map-system.svg"
-socialImage: "../social/vault-social.png"
+socialImage: "../social/vault-overview.png"
 imageAlt: A diagram showing immutable evidence compiled into a maintained living map that gives focused context to product, engineering, and AI agents.
 topics:
   - AI Systems

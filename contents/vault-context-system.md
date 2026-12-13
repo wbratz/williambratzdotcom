@@ -2,7 +2,7 @@
 title: "The Vault: From LLM Wiki to Context System"
 slug: vault-context-system
 date: 2026-11-23
-updated: 2026-12-12
+updated: 2026-12-13
 description: "How the Vault grew from an LLM wiki that answers questions with sources into a system that also shows coding agents the rule for a file when they edit it."
 photo: "./blogContent/vault-context-system/context-loop.svg"
 banner: "../blogContent/vault-context-system/context-loop.svg"
