@@ -22,6 +22,7 @@ const routes = [
   "/blog/the-leap-of-faith/",
   "/blog/the-map-is-not-the-theory/",
   "/blog/vault-context-system/",
+  "/blog/vault-in-daily-use/",
   "/resume/",
 ];
 

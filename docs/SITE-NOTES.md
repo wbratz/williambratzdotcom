@@ -24,6 +24,8 @@ When an open item is done, delete it from the list and mention it in the log.
   serious-bug results where the evidence is stronger. The rule-routing test
   shows its counts (20 of 21 vs 16 of 21 runs, seven practice tasks) in the
   Vault context essay.
+- **Measured nightly token count for "The Vault in Daily Use".** Replace the
+  122M to 7M projection once enough nights have run.
 - **Publish the full blind-study method.** The study essay describes the replay,
   answer removal, and blinding. Add more detail about sampling and scoring when
   it is ready to share.
@@ -38,6 +40,10 @@ When an open item is done, delete it from the list and mention it in the log.
 - **Visual fixes seen in review.** The blog index thumbnail crops the banner
   diagram at both edges. Large headings are tracked tightly enough that letters
   touch. The About portrait sits far from its text.
+- **Counts or percentages for the study.** An earlier change reported "Proving
+  the Vault's Value" as counts across the site and retitled it. Only its
+  daily-use essay has been published. Once Billy decides between counts and
+  percentages, port what still applies from it.
 - **Evidence for the big picture.** The Vault page no longer claims the Vault
   keeps a change in line with plans and standards. The study essay describes
   agents that push back on duplicate work and changes that fit the codebase,
@@ -46,6 +52,23 @@ When an open item is done, delete it from the list and mention it in the log.
   contradicts a rule it was just handed. The essay says this is unmeasured.
 
 ## Log
+
+### 2026-12-12: what daily use showed
+
+- New essay, "The Vault in Daily Use": two months of the author's own
+  sessions, when the Vault helped, when it failed, what it costs, and what
+  changed. It says its numbers stand as of late November 2026, when it was
+  written. The Vault page lists it under "Read more".
+- It joins the study essay and "Rules at the Edit" in a "Measuring the Vault"
+  series. It credits the 0 of 8 to 6 of 8 result to the Rules at the Edit
+  trial, and it no longer quotes the over-matching sentence that essay
+  dropped.
+- The essay came from a larger change that also reported the study as counts
+  and retitled it. Only the essay moved here. The rest waits on Billy's
+  decision about percentages and counts.
+- It is featured, so it takes the study's place in the home page's Writing
+  list, which shows the three newest featured posts. The home page still links
+  the study from its results.
 
 ### 2026-12-12: the diagram ends on what gets applied
 

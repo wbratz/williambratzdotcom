@@ -9,6 +9,8 @@ imageAlt: A bar chart comparing Opus coding-agent runs with and without the Vaul
 topics:
   - AI Systems
   - Knowledge Systems
+series: Measuring the Vault
+seriesOrder: 1
 sectionLinks: true
 featured: true
 ---
