@@ -50,20 +50,22 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Log
 
-### 2026-12-14: the daily-use fix, named where Ask Billy reads it
+### 2026-12-14: what Ask Billy reads, and two answers it got wrong
 
-- After the search index refresh, Ask Billy said the daily-use gap was fixed
-  with a hook on configuration files. The essay's fix is a design step and
-  general standards on every project's list of related pages. Broad questions
-  retrieved only the essay's opening, so its opening now names the fix.
-- Ask Billy also said the Vault is designed for Claude Code. The Vault page's
-  setup section now says the open-source version, not "it", works only with
-  Claude Code for now.
+- Ask Billy said the daily-use gap was fixed with a hook on configuration
+  files. Broad questions retrieved only the essay's opening, so the opening
+  now names the fix: a design step, and general standards on every project's
+  list of related pages.
 - The index drops each page's `<header>` element, and the Vault page's
   opening, which calls the Vault a memory for AI agents, sat in one. By
   Billy's decision it now sits in a `<div>`, which looks the same. The Ask
   Billy notes now say to state a page's main result in the first paragraph of
   its body.
+- Asked whether the Vault works only with Claude Code, Ask Billy first said
+  it was designed for Claude Code, then that it couldn't find an answer. By
+  Billy's decision, the Vault page's setup section now says the Vault isn't
+  tied to one agent, but for now the open-source version works only with
+  Claude Code.
 
 ### 2026-12-13: the study keeps percentages, and the Vault list ends on delivery
 
