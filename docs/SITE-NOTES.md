@@ -59,9 +59,11 @@ When an open item is done, delete it from the list and mention it in the log.
 - Ask Billy also said the Vault is designed for Claude Code. The Vault page's
   setup section now says the open-source version, not "it", works only with
   Claude Code for now.
-- The index drops each page's header, so the Vault page's lede, which calls
-  the Vault a memory for AI agents, never reaches it. The Ask Billy notes now
-  say to state a page's main result in the first paragraph of its body.
+- The index drops each page's `<header>` element, and the Vault page's
+  opening, which calls the Vault a memory for AI agents, sat in one. By
+  Billy's decision it now sits in a `<div>`, which looks the same. The Ask
+  Billy notes now say to state a page's main result in the first paragraph of
+  its body.
 
 ### 2026-12-13: the study keeps percentages, and the Vault list ends on delivery
 

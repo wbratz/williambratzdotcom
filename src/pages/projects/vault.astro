@@ -110,7 +110,8 @@ const reading = [
     set:html={JSON.stringify(projectSchema)}
   />
   <article class="vault">
-    <header class="hero">
+    {/* Ask Billy's search index drops <header> elements, so this is a div. */}
+    <div class="hero">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href="/projects">Projects</a>
         <span aria-hidden="true">/</span>
@@ -126,7 +127,7 @@ const reading = [
         kept as plain-text notes. I use it with Claude Code, Anthropic’s coding
         agent.
       </p>
-    </header>
+    </div>
 
     <div class="diagram">
       <VaultFlow />
