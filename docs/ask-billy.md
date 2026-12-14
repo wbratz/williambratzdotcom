@@ -21,3 +21,5 @@ The website API has a 500 character question limit and a 30 requests per minute 
 ## Expanding coverage
 
 The current index covers published site pages, not every idea or source in the Vault. A larger public knowledge base requires a deliberate editorial workflow: select a topic, verify the original evidence, write a public explanation, review the exact page for privacy and accuracy, publish it, and then refresh the index. Keep private source material local.
+
+A broad question often retrieves only a page's first chunk, so state a page's main result, and any fix it describes, in the first paragraph of its body. The index drops `<header>`, `<nav>`, and `<footer>`, so text in a page's header, such as a hero lede, never reaches it.
