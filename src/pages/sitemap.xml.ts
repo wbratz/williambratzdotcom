@@ -20,7 +20,7 @@ const staticPageUpdates: Record<string, string> = {
   "/ask": "2026-12-13T13:30:00Z",
   "/ai-engineering": "2026-12-13T13:30:00Z",
   "/projects": "2026-12-13T09:40:00Z",
-  "/projects/vault": "2026-12-13T13:30:00Z",
+  "/projects/vault": "2026-12-14T16:35:00Z",
   "/resume": "2026-12-13T17:35:00Z",
 };
 

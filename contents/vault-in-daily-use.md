@@ -2,7 +2,7 @@
 title: "The Vault in Daily Use: What It Does Well, and One Gap I Fixed"
 slug: vault-in-daily-use
 date: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-14
 description: "My agent used the Vault in 105 of 109 sessions and reused earlier decisions. One gap: the Vault held a design rule that nothing pointed the agent to. Here’s the fix."
 photo: "./blogContent/vault-in-daily-use/daily-use.svg"
 banner: "../blogContent/vault-in-daily-use/daily-use.svg"
@@ -19,7 +19,7 @@ featured: true
 
 Agent sessions and nightly jobs write the Vault's pages, so what one session learns is there for the next. When a session starts, the agent gets a short table of contents, and it can search for more.
 
-This post looks at about two months of my own agent sessions, ending in late November 2026, with complete logs for the last 33 days. The agent used the Vault in almost every session, for research and reviews as well as code changes. Daily use also showed a gap: the Vault held a rule the agent needed, and nothing put it in front of the agent.
+This post looks at about two months of my own agent sessions, ending in late November 2026, with complete logs for the last 33 days. The agent used the Vault in almost every session, for research and reviews as well as code changes. Daily use also showed a gap: the Vault held a rule the agent needed, and nothing put it in front of the agent. I fixed it with a design step in my workflow, and general standards now go on every project's list of related pages.
 
 ## What it does well
 
