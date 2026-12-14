@@ -50,12 +50,30 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Log
 
+### 2026-12-15: Ask Billy points to the Vault's agent sentence
+
+- Search returned the Vault page's sentence that the Vault isn't tied to one
+  agent, and the model still said it couldn't find an answer. By Billy's
+  decision on 2026-12-14, Ask Billy's instructions now point it to the
+  sentence, as they already do for the last two ontology stages.
+- A wider version said the site never mentions the Vault with Claude Opus, so
+  the line covers only the Vault and notes that the study ran Opus and Sonnet.
+- One test answer credited the Vault context essay with a fact it doesn't
+  state. A rule against crediting a page with what only the instructions say
+  made Ask Billy answer a question about reading private files with "I
+  couldn't find that", so it was dropped and that risk remains.
+- In testing, an answer misread the study's bug table and gave Sonnet with
+  the Vault one serious bug instead of ten. The prompt change didn't cause it.
+
 ### 2026-12-15: Ask Billy's daily allowance
 
 - Ask Billy stopped answering new questions on 2026-12-14. Testing that day
   used up Workers AI's free allowance of 10,000 neurons, and a new answer
   uses about 210. Cloudflare's docs say the allowance resets at 00:00 UTC,
-  but it was still used up at about 13:20 UTC the next day.
+  but it acted more like a rolling 24 hours: it was still out at about 13:20
+  UTC the next day and back by 18:15 UTC, and after 13 more test answers,
+  calls were refused from 19:00 until 19:18 UTC, about 24 hours after it
+  first ran out.
 - The answer API now pins its model, allows 40 model calls per UTC day, and
   returns the matching published pages instead of an error at that limit or
   when the model fails.
