@@ -1,5 +1,14 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
+import {
+  DAILY_LIMITS,
+  TESTING_LIMITS,
+  keep,
+  reserve,
+  settle,
+  type Limits,
+  type Reservation,
+} from "../../server/ai-budget";
 
 export const prerender = false;
 
@@ -9,13 +18,24 @@ const PUBLIC_HOST = "www.williambratz.com";
 // Pinned so a change to Cloudflare's default model can't change answers or
 // their cost without a deploy.
 const ANSWER_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
-// A new answer uses about 210 of Workers AI's 10,000 free neurons a day.
-const DAILY_ANSWER_LIMIT = 40;
-const RETRIEVAL = { max_num_results: 10, match_threshold: 0.4 };
-const NO_NEW_ANSWER = {
-  limit: "I've reached today's limit for new answers",
-  unavailable: "I can't write an answer right now",
+// Answers so far run under 400 tokens. Without a cap, AI Search allows 12,000.
+const MAX_ANSWER_TOKENS = 1_024;
+// Workers AI's published rates for ANSWER_MODEL, and its context window. The
+// model reads and writes no more than its window, so no answer can cost more
+// than MOST_NEURONS.
+const NEURONS_PER_TOKEN = { input: 26_668 / 1e6, output: 204_805 / 1e6 };
+const CONTEXT_TOKENS = 24_000;
+const MOST_NEURONS = Math.ceil(
+  (CONTEXT_TOKENS - MAX_ANSWER_TOKENS) * NEURONS_PER_TOKEN.input +
+    MAX_ANSWER_TOKENS * NEURONS_PER_TOKEN.output,
+);
+// Query rewriting is pinned off whatever the instance says, since it would
+// spend neurons that no reservation covers.
+const SEARCH_OPTIONS = {
+  retrieval: { max_num_results: 10, match_threshold: 0.4 },
+  query_rewrite: { enabled: false },
 };
+const UNAVAILABLE = "The answer service is temporarily unavailable.";
 
 type Source = { url: string; title: string };
 type Chunk = { item: { key: string; metadata?: { title?: string } } };
@@ -96,53 +116,70 @@ function sourcesFrom(chunks: Chunk[]): Source[] {
   ).slice(0, 5);
 }
 
-// Counts model calls per UTC day, the day Cloudflare says Workers AI's
-// allowance resets on. At the limit, or for a day that has already ended, the
-// update is skipped, so a refused question writes nothing.
-async function claimAnswer(): Promise<"claimed" | "limit" | "error"> {
-  if (DAILY_ANSWER_LIMIT < 1) return "limit";
-  try {
-    const row = await env.DB.prepare(
-      `INSERT INTO secret_limits (action, "window", hits) VALUES ('ask', ?1, 1)
-      ON CONFLICT(action) DO UPDATE SET
-        hits = CASE WHEN "window" = excluded."window" THEN hits + 1 ELSE 1 END,
-        "window" = excluded."window"
-      WHERE excluded."window" > "window"
-        OR ("window" = excluded."window" AND hits < ?2)
-      RETURNING hits`,
-    )
-      .bind(Math.floor(Date.now() / 86_400_000), DAILY_ANSWER_LIMIT)
-      .first();
-    return row ? "claimed" : "limit";
-  } catch (error) {
-    console.error("Ask answer count failed", {
-      message: error instanceof Error ? error.message : String(error),
-    });
-    return "error";
-  }
+const positive = (value: unknown): value is number =>
+  typeof value === "number" && Number.isFinite(value) && value > 0;
+
+// What an answer cost, from the usage Workers AI reports: the larger of its
+// own neuron count and the tokens at the model's published rates, so a low or
+// zero count can't make the day look cheaper than it was.
+function neuronsUsed(usage: unknown): number | null {
+  if (!usage || typeof usage !== "object") return null;
+  const { neurons, prompt_tokens, completion_tokens } = usage as Record<
+    string,
+    unknown
+  >;
+  const priced =
+    typeof prompt_tokens === "number" && typeof completion_tokens === "number"
+      ? prompt_tokens * NEURONS_PER_TOKEN.input +
+        completion_tokens * NEURONS_PER_TOKEN.output
+      : null;
+  const known = [neurons, priced].filter(positive);
+  return known.length ? Math.ceil(Math.max(...known)) : null;
 }
 
-async function pagesOnly(question: string, reason: keyof typeof NO_NEW_ANSWER) {
+// No call was made: either today's limits are used up, or they can't be
+// checked, and an unchecked call could cost money.
+function refused(reservation: Exclude<Reservation, { status: "reserved" }>) {
+  if (reservation.status === "error") return json({ error: UNAVAILABLE }, 503);
+  return json(
+    {
+      error:
+        "I've reached today's limit for new answers. Please try again later.",
+      code: "daily_limit",
+      ...(reservation.retryAt !== null && {
+        retryAt: new Date(
+          Math.ceil(reservation.retryAt / 60_000) * 60_000,
+        ).toISOString(),
+      }),
+    },
+    422,
+  );
+}
+
+// After a failed answer, the published pages that match the question. The
+// search is an AI Search query too, so it needs its own reservation. If that
+// is refused, the visitor's next try is an answer, so the 422 says when one
+// fits.
+async function pagesOnly(question: string, limits: Limits) {
+  const reservation = await reserve(env.DB, limits, 0, MOST_NEURONS);
+  if (reservation.status !== "reserved") return refused(reservation);
   try {
     const result = await env.PUBLIC_SEARCH.search({
       query: question,
-      ai_search_options: { retrieval: RETRIEVAL },
+      ai_search_options: SEARCH_OPTIONS,
     });
     const sources = sourcesFrom(result.chunks);
     return json({
       answer: sources.length
-        ? `${NO_NEW_ANSWER[reason]}. These published pages match your question.`
-        : `${NO_NEW_ANSWER[reason]}, and no published page matched your question.`,
+        ? "I can't write an answer right now. These published pages match your question."
+        : "I can't write an answer right now, and no published page matched your question.",
       sources,
     });
   } catch (error) {
     console.error("Public search failed", {
       message: error instanceof Error ? error.message : String(error),
     });
-    return json(
-      { error: "The answer service is temporarily unavailable." },
-      503,
-    );
+    return json({ error: UNAVAILABLE }, 503);
   }
 }
 
@@ -169,13 +206,21 @@ export const POST: APIRoute = async ({ request }) => {
   if (!success) return json({ error: "Please try again in a minute." }, 429);
 
   const asked = question.trim();
-  const claim = await claimAnswer();
-  if (claim !== "claimed")
-    return pagesOnly(asked, claim === "limit" ? "limit" : "unavailable");
+  // Only the live site's own origin gets the live limits. Anything else, such
+  // as `npm run dev`, or `wrangler dev`, which sends requests on to the
+  // route's host over plain HTTP, keeps its own ledger and gets the testing
+  // share.
+  const limits =
+    new URL(request.url).origin === `https://${PUBLIC_HOST}`
+      ? DAILY_LIMITS
+      : TESTING_LIMITS;
+  const reservation = await reserve(env.DB, limits, MOST_NEURONS);
+  if (reservation.status !== "reserved") return refused(reservation);
 
   try {
     const result = await env.PUBLIC_SEARCH.chatCompletions({
       model: ANSWER_MODEL,
+      max_tokens: MAX_ANSWER_TOKENS,
       messages: [
         {
           role: "system",
@@ -184,11 +229,9 @@ export const POST: APIRoute = async ({ request }) => {
         },
         { role: "user", content: asked },
       ],
-      ai_search_options: {
-        retrieval: RETRIEVAL,
-        cache: { enabled: false },
-      },
+      ai_search_options: { ...SEARCH_OPTIONS, cache: { enabled: false } },
     });
+    await settle(env.DB, reservation, neuronsUsed(result.usage));
     const sources = sourcesFrom(result.chunks);
     if (!sources.length) {
       return json({
@@ -214,6 +257,7 @@ export const POST: APIRoute = async ({ request }) => {
     console.error("Public ask failed", {
       message: error instanceof Error ? error.message : String(error),
     });
-    return pagesOnly(asked, "unavailable");
+    await keep(env.DB, reservation);
+    return pagesOnly(asked, limits);
   }
 };
