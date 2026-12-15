@@ -40,6 +40,21 @@ const suggestions = [
           <button type="submit">Ask</button>
         </div>
       </form>
+      <div class="limit" id="ask-limit" hidden>
+        <h2 id="ask-limit-title" tabindex="-1">
+          I’ve reached today’s limit for new answers
+        </h2>
+        <p>
+          <span id="ask-limit-when">You can ask again tomorrow.</span> Until then,
+          my writing and projects cover the same ground, or you can email me your
+          question.
+        </p>
+        <ul>
+          <li><a href="/blog">Read my writing</a></li>
+          <li><a href="/projects">See my projects</a></li>
+          <li><a href="mailto:WilliamBratz615@gmail.com">Email me</a></li>
+        </ul>
+      </div>
       <div class="suggestions" aria-label="Suggested questions">
         {
           suggestions.map((question) => (
@@ -80,17 +95,6 @@ const suggestions = [
         </li>
       </ul>
     </section>
-    <section class="mcp" aria-labelledby="mcp-title">
-      <h2 id="mcp-title">Use your own AI client</h2>
-      <p>
-        Connect an AI client that supports remote MCP over HTTP. Its search tool
-        can read the same published pages and return source excerpts. It has no
-        write tools or access to my private Vault.
-      </p>
-      <code
-        >https://24d19abd-13f1-426b-8628-c1d921fc4584.search.ai.cloudflare.com/mcp</code
-      >
-    </section>
     <p class="scope">
       This assistant reads published site content. It cannot see my private
       local Vault or unpublished work. Answers can be wrong; check the linked
@@ -107,9 +111,32 @@ const suggestions = [
   const answerText = document.querySelector<HTMLElement>("#answer-text");
   const sourcePanel = document.querySelector<HTMLElement>("#answer-sources");
   const sourceList = document.querySelector<HTMLUListElement>("#source-list");
+  const limit = document.querySelector<HTMLElement>("#ask-limit");
+  const limitTitle = document.querySelector<HTMLElement>("#ask-limit-title");
+  const limitWhen = document.querySelector<HTMLElement>("#ask-limit-when");
   const submit = form?.querySelector<HTMLButtonElement>(
     'button[type="submit"]',
   );
+  const UNAVAILABLE =
+    "I can’t answer right now. Please try again in a few minutes.";
+
+  // The server says when there will be room for another answer; name that
+  // time in the visitor's own clock.
+  function askAgain(retryAt: unknown) {
+    const at = new Date(typeof retryAt === "string" ? retryAt : Number.NaN);
+    if (Number.isNaN(at.getTime())) return "You can ask again tomorrow.";
+    const time = new Intl.DateTimeFormat(undefined, {
+      hour: "numeric",
+      minute: "2-digit",
+    }).format(at);
+    const day = new Date();
+    if (at.toDateString() === day.toDateString())
+      return `You can ask again after ${time}.`;
+    day.setDate(day.getDate() + 1);
+    if (at.toDateString() === day.toDateString())
+      return `You can ask again tomorrow after ${time}.`;
+    return "You can ask again tomorrow.";
+  }
 
   async function ask(question: string) {
     if (
@@ -120,12 +147,18 @@ const suggestions = [
       !answerText ||
       !sourcePanel ||
       !sourceList ||
+      !limit ||
+      !limitTitle ||
+      !limitWhen ||
       !submit
     )
       return;
+    // One question at a time: the suggestions stay clickable while one runs.
+    if (submit.disabled) return;
     field.value = question;
     status.textContent = "Looking through Billy’s published work…";
     panel.hidden = true;
+    limit.hidden = true;
     submit.disabled = true;
     try {
       const response = await fetch("/api/ask", {
@@ -133,13 +166,26 @@ const suggestions = [
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question }),
       });
-      const data = (await response.json()) as {
+      const data = (await response.json().catch(() => ({}))) as {
         answer?: string;
         sources?: { url: string; title: string }[];
         error?: string;
+        code?: string;
+        retryAt?: string;
       };
-      if (!response.ok)
-        throw new Error(data.error || "The answer service is unavailable.");
+      if (response.status === 422 && data.code === "daily_limit") {
+        limitWhen.textContent = askAgain(data.retryAt);
+        status.textContent = "";
+        limit.hidden = false;
+        // Bring the whole notice into view, links included, on a phone too.
+        limitTitle.focus({ preventScroll: true });
+        limit.scrollIntoView({ block: "nearest" });
+        return;
+      }
+      if (!response.ok) {
+        status.textContent = data.error || UNAVAILABLE;
+        return;
+      }
       answerText.textContent = data.answer || "No answer was returned.";
       sourceList.replaceChildren();
       for (const source of data.sources || []) {
@@ -153,9 +199,8 @@ const suggestions = [
       sourcePanel.hidden = sourceList.childElementCount === 0;
       panel.hidden = false;
       status.textContent = "";
-    } catch (error) {
-      status.textContent =
-        error instanceof Error ? error.message : "Something went wrong.";
+    } catch {
+      status.textContent = UNAVAILABLE;
     } finally {
       submit.disabled = false;
     }
@@ -276,6 +321,42 @@ const suggestions = [
     margin: 1rem 0 0;
     color: var(--text-muted);
   }
+  .limit {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--link-color);
+    border-radius: 0.6rem;
+  }
+  .limit h2 {
+    margin: 0 0 0.5rem;
+    color: var(--heading-color);
+    font-size: 1.15rem;
+    line-height: 1.3;
+  }
+  .limit p {
+    max-width: 65ch;
+    margin: 0 0 0.75rem;
+    color: var(--text-color);
+    line-height: 1.6;
+  }
+  .limit ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .limit a {
+    display: inline-block;
+    padding: 0.35rem 0;
+    color: var(--link-color);
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
   .answer {
     margin-top: 1.5rem;
     padding-top: 1.5rem;
@@ -342,27 +423,5 @@ const suggestions = [
   .reading li span {
     color: var(--text-muted);
     line-height: 1.5;
-  }
-  .mcp {
-    margin-top: 2.5rem;
-  }
-  .mcp h2 {
-    margin: 0 0 0.5rem;
-    color: var(--heading-color);
-    font-size: 1.35rem;
-  }
-  .mcp p {
-    max-width: 70ch;
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-  .mcp code {
-    display: block;
-    padding: 0.9rem;
-    overflow-wrap: anywhere;
-    background: var(--surface-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 0.6rem;
-    font-size: 0.8rem;
   }
 </style>

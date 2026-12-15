@@ -15,6 +15,9 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Open work
 
+- **Turn off Ask Billy's public endpoint.** Billy decided to turn off the
+  `billy-public` AI Search public endpoint, which serves the MCP `search` tool,
+  in the Cloudflare dashboard. Confirm it with step 5 of `docs/ask-billy.md`.
 - **Sample sizes and dates on every statistic.** The Vault study numbers show
   their sample on the home page, `/projects/vault`, and in the study essay, but
   not on the `/production-agents` cost card. The production results on the
@@ -49,6 +52,25 @@ When an open item is done, delete it from the list and mention it in the log.
   contradicts a rule it was just handed. The essay says this is unmeasured.
 
 ## Log
+
+### 2026-12-15: Ask Billy stops before Cloudflare could charge
+
+- At Billy's request, the answer API now stops before a call could pass
+  Cloudflare's free allowances. The live site allows 8,000 Workers AI neurons
+  and 29 AI Search queries in any 24 hours, under the 10,000 neurons a day and
+  1,000 queries a month that are included. This replaces the count of 40 calls
+  per UTC day, which could reach 80 calls in 24 hours and 1,240 queries a
+  month.
+- `npm run dev` keeps its own ledger, so anything but the live site gets the
+  room the live limits leave: 2,000 neurons and 3 queries in any 24 hours.
+- At a limit it makes no call and returns HTTP 422. The page says when to ask
+  again and links to the writing, the projects, and email. Before, it searched
+  for matching pages at the limit, and each search was a query.
+- Answers are capped at 1,024 tokens. AI Search otherwise allows 12,000, and
+  a few answers that long could use up the day's neurons.
+- By Billy's decision, `/ask` no longer lists the public MCP address. Its
+  searches spend the same monthly queries without passing through the answer
+  API, so no limit there can stop them. Turning the endpoint off is open work.
 
 ### 2026-12-15: Ask Billy points to the Vault's agent sentence
 
