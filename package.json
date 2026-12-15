@@ -19,6 +19,7 @@
     "quality": "npm run format:check && npm run build && npm run check:links && npm run check:metadata",
     "predev": "node scripts/build-private-data.mjs && wrangler types src/generated/cloudflare-env.d.ts --env-interface WebsiteEnv",
     "prebuild": "node scripts/build-private-data.mjs && wrangler types src/generated/cloudflare-env.d.ts --env-interface WebsiteEnv",
+    "test:ask": "node --test tests/ask.test.cjs",
     "test:secret": "node scripts/build-private-data.mjs && node --test tests/secret.test.cjs tests/database-worker.test.cjs tests/vaccination-data.test.cjs tests/private-http.test.cjs",
     "deploy:cloudflare": "npm run build && node scripts/deploy-cloudflare.mjs",
     "secret:check": "wrangler types cloudflare/worker-configuration.d.ts --config cloudflare/wrangler.jsonc --env-interface SecretDatabaseEnv && tsc -p cloudflare/tsconfig.json",

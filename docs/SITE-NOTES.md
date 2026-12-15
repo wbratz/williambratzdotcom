@@ -50,6 +50,18 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Log
 
+### 2026-12-15: Ask Billy's daily allowance
+
+- Ask Billy stopped answering new questions on 2026-12-14. Testing that day
+  used up Workers AI's free allowance of 10,000 neurons, and a new answer
+  uses about 210. Cloudflare's docs say the allowance resets at 00:00 UTC,
+  but it was still used up at about 13:20 UTC the next day.
+- The answer API now pins its model, allows 40 model calls per UTC day, and
+  returns the matching published pages instead of an error at that limit or
+  when the model fails.
+- The Ask Billy notes now give the cost per answer and how to check the
+  service without spending it.
+
 ### 2026-12-14: what Ask Billy reads, and two answers it got wrong
 
 - Ask Billy said the daily-use gap was fixed with a hook on configuration

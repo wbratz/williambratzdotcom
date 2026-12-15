@@ -37,6 +37,9 @@ jobs:
       - name: Test private access and data calculations
         run: npm run test:secret
 
+      - name: Test Ask Billy's daily limit and fallback
+        run: npm run test:ask
+
       - name: Upload static build
         uses: actions/upload-artifact@v6
         with:
