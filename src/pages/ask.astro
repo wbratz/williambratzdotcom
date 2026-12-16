@@ -155,6 +155,12 @@ const suggestions = [
       return;
     // One question at a time: the suggestions stay clickable while one runs.
     if (submit.disabled) return;
+    // A message about the outcome sits below the suggestions; bring it into
+    // view, on a phone too.
+    const say = (message: string) => {
+      status.textContent = message;
+      status.scrollIntoView({ block: "nearest" });
+    };
     field.value = question;
     status.textContent = "Looking through Billy’s published work…";
     panel.hidden = true;
@@ -182,8 +188,13 @@ const suggestions = [
         limit.scrollIntoView({ block: "nearest" });
         return;
       }
+      // After a failed answer, answers pause for a few minutes.
+      if (response.status === 503 && data.code === "paused") {
+        say(`I can’t write answers right now. ${askAgain(data.retryAt)}`);
+        return;
+      }
       if (!response.ok) {
-        status.textContent = data.error || UNAVAILABLE;
+        say(data.error || UNAVAILABLE);
         return;
       }
       answerText.textContent = data.answer || "No answer was returned.";
@@ -200,7 +211,7 @@ const suggestions = [
       panel.hidden = false;
       status.textContent = "";
     } catch {
-      status.textContent = UNAVAILABLE;
+      say(UNAVAILABLE);
     } finally {
       submit.disabled = false;
     }

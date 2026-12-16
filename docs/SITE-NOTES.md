@@ -15,9 +15,6 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Open work
 
-- **Turn off Ask Billy's public endpoint.** Billy decided to turn off the
-  `billy-public` AI Search public endpoint, which serves the MCP `search` tool,
-  in the Cloudflare dashboard. Confirm it with step 5 of `docs/ask-billy.md`.
 - **Sample sizes and dates on every statistic.** The Vault study numbers show
   their sample on the home page, `/projects/vault`, and in the study essay, but
   not on the `/production-agents` cost card. The production results on the
@@ -52,6 +49,34 @@ When an open item is done, delete it from the list and mention it in the log.
   contradicts a rule it was just handed. The essay says this is unmeasured.
 
 ## Log
+
+### 2026-12-16: Ask Billy's budgets hold on every machine
+
+- Each budget now keeps its spending in a D1 database of its own. The testing
+  one is remote in `npm run dev`, so testing on any number of machines shares
+  one budget of 2,000 neurons and 3 queries in any 24 hours. Before, each
+  checkout kept its own ledger, and testing on two could pass the daily
+  allowance. The live site's database stays out of dev's reach.
+- The site's address and the Worker's `workers.dev` address spend the live
+  budget, over HTTPS or plain HTTP. Any other host is a dev server and spends
+  the testing budget.
+- Merge master into a branch before using `/ask` in `npm run dev`: a branch
+  from before this change keeps a ledger of its own, and one from before 15
+  December has none.
+- The live budget is 28 queries a day, down from 29, which leaves 39 a month
+  for checks made outside the site.
+- An answer usually finishes, and records its cost, even if the visitor
+  leaves first.
+- A failed answer keeps its whole reservation for a day, so nine failures
+  could close Ask within minutes. After a failure the live site now tries no
+  answer for 5 minutes, doubled for each failure in a row up to an hour. It
+  returns 503 meanwhile, which spends nothing, and the page says when to ask
+  again.
+- While answers are running, the page says to ask again in two minutes only
+  if they would leave room at the day's cheapest answer.
+- Ask no longer writes to the private area's database.
+- By Billy's decision, the `billy-public` public endpoint is off, MCP
+  included. Its address now returns HTTP 404.
 
 ### 2026-12-15: Ask Billy stops before Cloudflare could charge
 

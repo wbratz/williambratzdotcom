@@ -172,6 +172,24 @@ test("an outage shows the service's own message", async ({ page }) => {
   await expect(page.locator("#ask-status")).toHaveText(
     "The answer service is temporarily unavailable.",
   );
+  await expect(page.locator("#ask-status")).toBeInViewport();
+  await expect(limitHeading(page)).toBeHidden();
+});
+
+test("while answers are paused it says when to ask again", async ({ page }) => {
+  await ask(
+    page,
+    json(503, {
+      error: "The answer service is temporarily unavailable.",
+      code: "paused",
+      retryAt: "2026-12-15T12:05:00.000Z",
+    }),
+  );
+  const message = page.locator("#ask-status");
+  await expect(message).toHaveText(
+    "I can’t write answers right now. You can ask again after 12:05 PM.",
+  );
+  await expect(message).toBeInViewport();
   await expect(limitHeading(page)).toBeHidden();
 });
 
