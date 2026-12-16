@@ -50,6 +50,10 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Log
 
+### 2026-12-16: Writing page header matches the other pages
+
+- The `/blog` header put the "Writing" label alone in a left column and pushed the heading against the right edge. It now stacks label, heading, and intro on the left edge, like About and Projects, and the heading lines are balanced.
+
 ### 2026-12-16: essay on keeping facts through compaction
 
 - New essay, `/blog/what-the-summary-dropped`: what happened when a long agent session lost a fact at compaction, the cause, the fix (compact less, tell the summary what to keep, give back what it dropped, check at the write, fix the definition), the replay and live check, and how it changes the Vault.
