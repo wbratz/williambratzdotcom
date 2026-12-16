@@ -50,6 +50,11 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Log
 
+### 2026-12-16: essay on keeping facts through compaction
+
+- New essay, `/blog/what-the-summary-dropped`: what happened when a long agent session lost a fact at compaction, the cause, the fix (compact less, tell the summary what to keep, give back what it dropped, check at the write, fix the definition), the replay and live check, and how it changes the Vault.
+- It publishes new figures: 183 compactions across 73 sessions, the 367,000-token default, 152 avoided at a 700,000 threshold, no false "never read" alarms, relevant facts in about half of samples. Each states its own limits in the text.
+
 ### 2026-12-16: Ask Billy's budgets hold on every machine
 
 - Each budget now keeps its spending in a D1 database of its own. The testing
