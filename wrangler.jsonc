@@ -15,6 +15,20 @@
       "database_name": "williambratz-secret",
       "database_id": "471b0479-1904-482d-bd61-3c518d429b66",
     },
+    // Ask Billy's spend ledgers, one per budget (docs/ask-billy.md). The live
+    // one stays local in `npm run dev`, which never spends it. The testing one
+    // is remote there too, so every machine spends from the same budget.
+    {
+      "binding": "AI_SPEND",
+      "database_name": "williambratz-ai-spend",
+      "database_id": "8f21f560-d7c3-4887-b35c-7c9b69f04541",
+    },
+    {
+      "binding": "AI_SPEND_TESTING",
+      "database_name": "williambratz-ai-spend-testing",
+      "database_id": "47f47b15-4821-4294-ab98-1c21058fedd1",
+      "remote": true,
+    },
   ],
   "kv_namespaces": [
     { "binding": "SESSION", "id": "61cbdafdae2e48379256a0d3d9964410" },
