@@ -27,8 +27,8 @@
   <g>
     <rect x="64" y="232" width="320" height="268" rx="18" fill="#212e39" stroke="#3a4753" stroke-width="2"/>
     <text x="90" y="279" class="cardtitle">The agent reads</text>
-    <text x="90" y="323" class="body">the service’s database,</text>
-    <text x="90" y="350" class="body">in six places</text>
+    <text x="90" y="323" class="body">the search service’s</text>
+    <text x="90" y="350" class="body">vector database, six times</text>
     <text x="90" y="460" class="small">hours of work</text>
   </g>
   <path class="line" d="M392 366H432"/>
@@ -36,7 +36,7 @@
     <rect x="440" y="232" width="320" height="268" rx="18" fill="#212e39" stroke="#3a4753" stroke-width="2"/>
     <text x="466" y="279" class="cardtitle">The summary</text>
     <text x="466" y="323" class="body">keeps the cloud provider,</text>
-    <text x="466" y="350" class="body">drops the database</text>
+    <text x="466" y="350" class="body">drops the vector database</text>
     <text x="466" y="460" class="small">compaction</text>
   </g>
   <path class="line" d="M768 366H808"/>
