@@ -50,6 +50,11 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Log
 
+### 2026-12-18: essay on keeping the thread through compaction
+
+- New essay, `/blog/losing-the-thread`, the follow-up to `/blog/what-the-summary-dropped`: after a compaction the agent kept facts but lost what it was doing. A short card that replaced the context was tested against the summary and lost on staying on track, so the summary stays and the agent gets the last few minutes of the session back, plus a searchable copy of the whole session. The wiki half missed its preset bar and did not ship.
+- It publishes new figures from 12 compactions in the author's own sessions: 72% vs 74% vs 99% recall, judge agreement of 469 of 480, about three quarters fewer stale actions, 35 of 36 skipped searches on a smaller model, about 1 in 14 replies with a stale action after the fix, 1.4x findings and 3 of 8 preferred edits for the wiki half. It links the open-source compaction spec for detail.
+
 ### 2026-12-16: Writing page header matches the other pages
 
 - The `/blog` header put the "Writing" label alone in a left column and pushed the heading against the right edge. It now stacks label, heading, and intro on the left edge, like About and Projects, and the heading lines are balanced.
