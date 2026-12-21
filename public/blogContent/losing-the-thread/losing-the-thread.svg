@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Losing the thread</title>
+  <desc id="desc">A compaction summary keeps the facts but loses what the agent was doing. The last few minutes of the session are handed back, and the full session stays searchable before the agent redoes work.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111820"/>
+      <stop offset="1" stop-color="#1b2731"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#eab65c"/>
+    </marker>
+    <style>
+      .kicker{font:700 20px Inter,Arial,sans-serif;letter-spacing:2px;fill:#eab65c}
+      .headline{font:800 48px Inter,Arial,sans-serif;fill:#f1f4f8}
+      .cardtitle{font:700 27px Inter,Arial,sans-serif;fill:#f1f4f8}
+      .body{font:500 19px Inter,Arial,sans-serif;fill:#c3cbd6}
+      .small{font:600 17px Inter,Arial,sans-serif;fill:#eab65c}
+      .line{fill:none;stroke:#eab65c;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="630" rx="28" fill="url(#bg)"/>
+  <circle cx="1090" cy="40" r="190" fill="#eab65c" opacity=".05"/>
+  <text x="64" y="75" class="kicker">THE VAULT · COMPACTION</text>
+  <text x="64" y="137" class="headline">Losing the thread</text>
+  <text x="64" y="172" class="body">After a summary, the agent gets its own record back.</text>
+
+  <g>
+    <rect x="64" y="232" width="320" height="268" rx="18" fill="#212e39" stroke="#3a4753" stroke-width="2"/>
+    <text x="90" y="279" class="cardtitle">The summary</text>
+    <text x="90" y="323" class="body">keeps the facts, loses</text>
+    <text x="90" y="350" class="body">what it was in the middle of</text>
+    <text x="90" y="460" class="small">compaction</text>
+  </g>
+  <path class="line" d="M392 366H432"/>
+  <g>
+    <rect x="440" y="232" width="320" height="268" rx="18" fill="#212e39" stroke="#3a4753" stroke-width="2"/>
+    <text x="466" y="279" class="cardtitle">The last minutes</text>
+    <text x="466" y="323" class="body">handed back right after,</text>
+    <text x="466" y="350" class="body">about a page of text</text>
+    <text x="466" y="460" class="small">done in code</text>
+  </g>
+  <path class="line" d="M768 366H808"/>
+  <g>
+    <rect x="816" y="232" width="320" height="268" rx="18" fill="#212e39" stroke="#eab65c" stroke-width="2"/>
+    <text x="842" y="279" class="cardtitle">The whole session</text>
+    <text x="842" y="323" class="body">a readable copy to search</text>
+    <text x="842" y="350" class="body">before it redoes work</text>
+    <text x="842" y="460" class="small">or guesses</text>
+  </g>
+</svg>
