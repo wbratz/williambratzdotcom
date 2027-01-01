@@ -59,7 +59,10 @@ const supplementMetadata = JSON.stringify({
   title: supplementTitle,
   supplementTo: slug,
 });
-const supplementManuscript = "## Review {#review}\n\n" + supplementMarker;
+const supplementManuscript =
+  "## Review {#review}\n\n" +
+  supplementMarker +
+  "\n\n## Verification {#formal-verification}\n\nFixture details.";
 
 const adminKey = "synthetic-test-owner-key-at-least-32-characters";
 let runtime;
@@ -216,6 +219,7 @@ test("an approved browser opens the review as a separate document with a primary
   assert.ok(html.includes(supplementMarker));
   assert.ok(!html.includes(marker));
   assert.match(html, /Original review document/);
+  assert.match(html, /Details in the review document/);
   assert.match(html, /Primary manuscript/);
   assert.ok(html.includes(articlePath));
   assert.ok(!html.slice(0, html.indexOf("</head>")).includes(supplementTitle));

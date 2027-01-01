@@ -25,7 +25,11 @@ const {
         linkToVerification && (
           <>
             {" "}
-            <a href="#formal-verification">Details in the manuscript</a>
+            <a href="#formal-verification">
+              {publication.supplementTo
+                ? "Details in the review document"
+                : "Details in the manuscript"}
+            </a>
           </>
         )
       }
