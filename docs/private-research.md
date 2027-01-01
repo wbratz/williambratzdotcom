@@ -12,6 +12,10 @@ Put each Markdown manuscript and JSON metadata file at its root with the same
 descriptive slug. The slug is its permanent path under /research. The metadata
 schema lives in src/server/research-content.mjs. Dates use ISO year-month-day.
 Titles can use inline KaTeX.
+For a supplementary review document, set its metadata field supplementTo to
+the primary manuscript’s slug and include both records in the import. Only
+primary manuscripts appear on the research index. Readers open the supplement
+from its primary manuscript and use the link back to return.
 
 Write inline math between single dollar signs and display math between double
 dollar signs on their own lines. End each heading with an explicit anchor, for
@@ -19,7 +23,8 @@ example, “## Proof {#proof}”. The same suffix can identify a paragraph. Rese
 the page IDs main-content, primary-navigation, research-overview,
 research-contents and original-manuscript for the site shell and article
 template. The importer validates math, heading anchors and internal references
-before it produces SQL.
+before it produces SQL. A display equation tagged with a positive integer
+receives a matching anchor, such as equation-1 for tag number 1.
 
 From the site checkout, check out the approved private revision. To recover
 from a private Git bundle, clone its main branch explicitly.
@@ -53,9 +58,10 @@ required secrets and use the same localhost origin for browser requests.
 
 Reapply the same import once and verify the row count stays stable. Open /secret
 with an approved browser and open Research from the private directory. Check
-both complete papers, links and equations and then check that the index and
-paper URLs return 404 in a fresh browser. Verify the sitemap and RSS exclude
-research. The GitHub workflow runs the research suite with synthetic data.
+both complete papers, the separate supplementary review and their links and
+equations. Check that the index, paper and supplement URLs return 404 in a
+fresh browser. Verify the sitemap and RSS exclude research. The GitHub
+workflow runs the research suite with synthetic data.
 
 ## Authorized production release
 
@@ -93,8 +99,8 @@ research. The GitHub workflow runs the research suite with synthetic data.
 
 4. Merge the approved PR only when the code release is authorized. Workers
    Builds deploys master. Confirm the deployment for the actual merge commit.
-   On the canonical hostname, check the landing page and both articles in an
-   approved browser and the 404 responses from a fresh browser. Verify private
+   On the canonical hostname, check the landing page, both articles and the
+   supplement in an approved browser and the 404 responses from a fresh browser. Verify private
    cache and indexing headers and that the public sitemap and RSS exclude the
    section. Leave other authentication data and access settings in place.
 

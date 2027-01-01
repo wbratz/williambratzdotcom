@@ -12,15 +12,30 @@ interface Props {
   paper: Publication;
   manuscript: ReturnType<typeof renderManuscript>;
   related: Publication[];
+  primary?: Publication;
+  supplements: Publication[];
 }
 
-const { paper, manuscript, related } = Astro.props;
+const { paper, manuscript, related, primary, supplements } = Astro.props;
+const documentLabel = primary
+  ? "Original review document"
+  : "Original manuscript";
 ---
 
 <div class="research-progress" aria-hidden="true"></div>
 <article class="research-page">
   <header class="research-heading">
-    <a class="research-back" href="/research">← Research</a>
+    <a
+      class="research-back"
+      href={primary ? "/research/" + primary.slug : "/research"}
+    >
+      {primary ? "← Primary manuscript" : "← Research"}
+    </a>
+    {
+      primary && (
+        <p class="research-meta">Supplementary independent review document</p>
+      )
+    }
     <p class="research-meta">{paper.id} · {paper.discipline}</p>
     <h1 set:html={renderPublicationTitle(paper.title)} />
     <p class="research-meta research-byline">
@@ -37,6 +52,25 @@ const { paper, manuscript, related } = Astro.props;
       showEditorialDetails
       linkToVerification={manuscript.ids.has("formal-verification")}
     />
+    {
+      supplements.length > 0 && (
+        <nav class="research-supplements" aria-label="Supplementary documents">
+          <ul>
+            {supplements.map((supplement) => (
+              <li>
+                <a href={"/research/" + supplement.slug}>
+                  Supplementary independent review document
+                  <span> · </span>
+                  <Fragment
+                    set:html={renderPublicationTitle(supplement.title)}
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
   </header>
 
   <section
@@ -48,10 +82,12 @@ const { paper, manuscript, related } = Astro.props;
   </section>
 
   <nav class={blogStyles.sectionLinks} aria-labelledby="research-contents">
-    <p id="research-contents">In this paper</p>
+    <p id="research-contents">
+      {primary ? "In this review document" : "In this paper"}
+    </p>
     <ol>
       <li><a href="#research-overview">Plain-English overview</a></li>
-      <li><a href="#original-manuscript">Original manuscript</a></li>
+      <li><a href="#original-manuscript">{documentLabel}</a></li>
       {
         manuscript.sections.map((section) => (
           <li class:list={[section.depth > 2 && blogStyles.subsectionLink]}>
@@ -64,10 +100,10 @@ const { paper, manuscript, related } = Astro.props;
 
   <section
     class:list={["research-manuscript", blogStyles.blogPostContent]}
-    aria-label="Original manuscript"
+    aria-label={documentLabel}
   >
     <header class="research-manuscript-heading" id="original-manuscript">
-      <p class="research-meta">Original manuscript</p>
+      <p class="research-meta">{documentLabel}</p>
       <p class="research-meta">
         Project Shannon · {paper.id} · {paper.sourceLabel}
       </p>
@@ -76,7 +112,7 @@ const { paper, manuscript, related } = Astro.props;
   </section>
 
   {
-    related.length > 0 && (
+    !primary && related.length > 0 && (
       <nav class="research-related" aria-label="Other research papers">
         <h2>Read next</h2>
         <ul>

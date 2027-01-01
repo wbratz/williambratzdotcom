@@ -23,6 +23,10 @@ const indexPath = "/research";
 const slug = "synthetic-research-fixture";
 const articlePath = indexPath + "/" + slug;
 const missingPath = indexPath + "/no-such-publication";
+const supplementSlug = "synthetic-review-fixture";
+const supplementPath = indexPath + "/" + supplementSlug;
+const supplementTitle = "Synthetic supplementary review 912fabc";
+const supplementMarker = "Synthetic review body 36caf80";
 const marker = "Synthetic manuscript body 71fd39c";
 const privateTitle = "Synthetic private publication e980f1a";
 const manuscript = [
@@ -49,6 +53,13 @@ const metadata = JSON.stringify({
   readingMinutes: 1,
   overview: ["Synthetic overview."],
 });
+const supplementMetadata = JSON.stringify({
+  ...JSON.parse(metadata),
+  id: "INTEGRATION-REVIEW",
+  title: supplementTitle,
+  supplementTo: slug,
+});
+const supplementManuscript = "## Review {#review}\n\n" + supplementMarker;
 
 const adminKey = "synthetic-test-owner-key-at-least-32-characters";
 let runtime;
@@ -88,12 +99,13 @@ before(async () => {
       if (sql.trim()) await db.prepare(sql).run();
     }
   }
-  await db
-    .prepare(
-      "INSERT INTO research_publications (slug, metadata, manuscript) VALUES (?, ?, ?)",
-    )
-    .bind(slug, metadata, manuscript)
-    .run();
+  const insert = db.prepare(
+    "INSERT INTO research_publications (slug, metadata, manuscript) VALUES (?, ?, ?)",
+  );
+  await db.batch([
+    insert.bind(slug, metadata, manuscript),
+    insert.bind(supplementSlug, supplementMetadata, supplementManuscript),
+  ]);
 });
 
 after(async () => {
@@ -156,7 +168,7 @@ async function assertHidden(path, cookie, method = "GET") {
 }
 
 test("anonymous research requests do not disclose landing, papers or existence", async () => {
-  for (const path of [indexPath, articlePath, missingPath]) {
+  for (const path of [indexPath, articlePath, supplementPath, missingPath]) {
     await assertHidden(path);
     await assertHidden(path + "/");
     await assertHidden(path, undefined, "HEAD");
@@ -172,6 +184,8 @@ test("an approved browser reads the landing and manuscript with private headers"
   assert.ok(indexHtml.includes(privateTitle));
   assert.ok(indexHtml.includes(articlePath));
   assert.ok(!indexHtml.includes(marker));
+  assert.ok(!indexHtml.includes(supplementTitle));
+  assert.ok(!indexHtml.includes(supplementPath));
 
   const article = await get(articlePath, browserCookie);
   assert.equal(article.status, 200);
@@ -181,12 +195,30 @@ test("an approved browser reads the landing and manuscript with private headers"
   assert.match(html, /<math\b/);
   assert.match(html, /href="#theorem-1"/);
   assert.match(html, /href="#claim"/);
+  assert.ok(html.includes(supplementPath));
+  assert.match(html, /Supplementary independent review document/);
+  assert.ok(!html.includes(supplementMarker));
   assert.equal([...html.matchAll(/ id="theorem-1"/g)].length, 1);
   assert.doesNotMatch(
     html.slice(0, html.indexOf("</head>")),
     new RegExp(privateTitle),
   );
   await assertHidden(missingPath, browserCookie);
+});
+
+test("an approved browser opens the review as a separate document with a primary-paper link", async () => {
+  const { browserCookie } = await inviteBrowser("supplement reader");
+  const supplement = await get(supplementPath, browserCookie);
+  assert.equal(supplement.status, 200);
+  assertPrivateHeaders(supplement);
+  const html = await supplement.text();
+  assert.ok(html.includes(supplementTitle));
+  assert.ok(html.includes(supplementMarker));
+  assert.ok(!html.includes(marker));
+  assert.match(html, /Original review document/);
+  assert.match(html, /Primary manuscript/);
+  assert.ok(html.includes(articlePath));
+  assert.ok(!html.slice(0, html.indexOf("</head>")).includes(supplementTitle));
 });
 
 test("expired and revoked browsers lose access to both research routes", async () => {
@@ -206,6 +238,7 @@ test("expired and revoked browsers lose access to both research routes", async (
   for (const { browserCookie } of [expired, revoked]) {
     await assertHidden(indexPath, browserCookie);
     await assertHidden(articlePath, browserCookie);
+    await assertHidden(supplementPath, browserCookie);
   }
 });
 
@@ -241,6 +274,7 @@ test("missing publication rows return private 404s and leave a readable empty in
     .bind(slug)
     .run();
   await assertHidden(articlePath, browserCookie);
+  await assertHidden(supplementPath, browserCookie);
   const response = await get(indexPath, browserCookie);
   assert.equal(response.status, 200);
   assertPrivateHeaders(response);
@@ -254,6 +288,14 @@ test("the importer and snapshot restore preserve complete manuscript bytes", asy
   await mkdir(sources);
   await writeFile(resolve(sources, slug + ".json"), metadata);
   await writeFile(resolve(sources, slug + ".md"), manuscript);
+  await writeFile(
+    resolve(sources, supplementSlug + ".json"),
+    supplementMetadata,
+  );
+  await writeFile(
+    resolve(sources, supplementSlug + ".md"),
+    supplementManuscript,
+  );
   const writeSql = async (source, name, args = []) => {
     const output = resolve(directory, name);
     await execFile(process.execPath, [
@@ -299,7 +341,15 @@ test("the public build omits research routes and manuscript data", async () => {
     withFileTypes: true,
   });
   assert.ok(files.some((file) => file.isFile() && file.name === "sitemap.xml"));
-  const needles = [marker, privateTitle, slug, "research_publications"];
+  const needles = [
+    marker,
+    privateTitle,
+    slug,
+    supplementMarker,
+    supplementTitle,
+    supplementSlug,
+    "research_publications",
+  ];
   for (const file of files) {
     const path = resolve(file.parentPath, file.name);
     assert.ok(!path.startsWith(resolve(directory, "research") + "/"));

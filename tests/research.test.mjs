@@ -11,10 +11,10 @@ test("manuscripts render native math, tables, headings and linked citations", ()
     "",
     "### Theorem 1. {#theorem-1}",
     "",
-    "See [the reference](#reference-1) for $x^2$.",
+    "See [the reference](#reference-1) and [equation (1)](#equation-1) for $x^2$.",
     "",
     "$$",
-    "x^2 = 9",
+    "x^2 = 9 \\tag{1}",
     "$$",
     "",
     "| Label | Value |",
@@ -31,6 +31,7 @@ test("manuscripts render native math, tables, headings and linked citations", ()
     ["example", "theorem-1", "references"],
   );
   assert.ok(ids.has("reference-1"));
+  assert.ok(ids.has("equation-1"));
   assert.match(html, /<h3 id="theorem-1">Theorem 1\.<\/h3>/);
   assert.match(html, /<math/);
   assert.match(html, /class="katex-display"/);
@@ -38,6 +39,7 @@ test("manuscripts render native math, tables, headings and linked citations", ()
   assert.match(html, /aria-label="Manuscript table" tabindex="0"/);
   assert.match(html, /<table>/);
   assert.match(html, /href="#reference-1"/);
+  assert.match(html, /id="equation-1"/);
 });
 
 test("manuscript input rejects bad math and invalid cross-references", () => {
@@ -45,6 +47,10 @@ test("manuscript input rejects bad math and invalid cross-references", () => {
   assert.throws(() => renderManuscript("## Example {#a}\n\n## Duplicate {#a}"));
   assert.throws(() => renderManuscript("## Example {#a}\n\n[B](#missing)"));
   assert.throws(() => renderManuscript("## Example {#a}\n\n$\\badMacro$"));
+  assert.throws(
+    () => renderManuscript("## Example {#equation-1}\n\n$$\nx=1 \\tag{1}\n$$"),
+    /Duplicate publication anchor/,
+  );
 });
 
 test("publication input renders text without executable HTML or image requests", () => {

@@ -4,7 +4,11 @@ import ResearchPaper from "../../components/research/ResearchPaper.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { privateContext } from "../../server/private-http";
 import { authorized, privateHeaders } from "../../server/secret";
-import { getPublication, listPublications } from "../../server/research";
+import {
+  getPublication,
+  listPublications,
+  type Publication,
+} from "../../server/research";
 import {
   publicationSlug,
   renderManuscript,
@@ -20,6 +24,7 @@ const { slug } = Astro.params;
 let publications: Awaited<ReturnType<typeof listPublications>>;
 let paper: Awaited<ReturnType<typeof getPublication>> = null;
 let manuscript: ReturnType<typeof renderManuscript> | undefined;
+let primary: Publication | undefined;
 
 try {
   if (
@@ -39,9 +44,22 @@ try {
         headers: ctx.responseHeaders(),
       });
     }
-    manuscript = renderManuscript(paper.manuscript);
   }
   publications = await listPublications();
+  const primarySlug = paper?.supplementTo;
+  if (primarySlug) {
+    primary = publications.find(
+      (publication) =>
+        publication.slug === primarySlug && !publication.supplementTo,
+    );
+    if (!primary) {
+      return new Response("Not found", {
+        status: 404,
+        headers: ctx.responseHeaders(),
+      });
+    }
+  }
+  if (paper) manuscript = renderManuscript(paper.manuscript);
 } catch {
   return new Response("Research is temporarily unavailable.", {
     status: 503,
@@ -52,6 +70,12 @@ try {
 for (const [key, value] of ctx.responseHeaders()) {
   Astro.response.headers.append(key, value);
 }
+const mainPapers = publications.filter(
+  (publication) => !publication.supplementTo,
+);
+const supplements = slug
+  ? publications.filter((publication) => publication.supplementTo === slug)
+  : [];
 ---
 
 <BaseLayout
@@ -65,12 +89,12 @@ for (const [key, value] of ctx.responseHeaders()) {
       <ResearchPaper
         paper={paper}
         manuscript={manuscript}
-        related={publications.filter(
-          (publication) => publication.slug !== slug,
-        )}
+        primary={primary}
+        {supplements}
+        related={mainPapers.filter((publication) => publication.slug !== slug)}
       />
     ) : (
-      <ResearchIndex {publications} />
+      <ResearchIndex publications={mainPapers} />
     )
   }
 </BaseLayout>

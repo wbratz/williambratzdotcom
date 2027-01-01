@@ -63,6 +63,18 @@ async function readPublications() {
   ) {
     throw new Error("Duplicate publication IDs.");
   }
+  const primarySlugs = new Set(
+    entries
+      .filter(({ metadata }) => !metadata.supplementTo)
+      .map(({ slug }) => slug),
+  );
+  for (const { metadata } of entries) {
+    if (metadata.supplementTo && !primarySlugs.has(metadata.supplementTo)) {
+      throw new Error(
+        "A supplement must identify a primary manuscript in the import.",
+      );
+    }
+  }
   return entries.map(({ slug, metadata, manuscript }) =>
     [slug, JSON.stringify(metadata), manuscript].map((value) =>
       Buffer.from(value).toString("hex"),

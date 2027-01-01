@@ -14,6 +14,7 @@ export const publicationMetadata = z.strictObject({
   researchStatus: text,
   summary: text,
   projectContext: text.optional(),
+  supplementTo: z.string().regex(publicationSlug).optional(),
   verification: text,
   originality: text,
   peerReview: text,
@@ -52,6 +53,19 @@ markdown.renderer.rules.table_open = () =>
   '<div class="research-table-scroll" role="group" aria-label="Manuscript table" tabindex="0"><table>\n';
 markdown.renderer.rules.table_close = () => "</table></div>\n";
 
+const renderDisplayMath = markdown.renderer.rules.math_block;
+markdown.renderer.rules.math_block = (
+  tokens,
+  index,
+  options,
+  env,
+  renderer,
+) => {
+  const html = renderDisplayMath(tokens, index, options, env, renderer);
+  const anchor = tokens[index].attrGet("id");
+  return anchor ? '<div id="' + anchor + '">' + html + "</div>\n" : html;
+};
+
 markdown.core.ruler.after("inline", "publication_anchors", (state) => {
   /** @type {RenderEnvironment} */
   const env = state.env;
@@ -59,7 +73,21 @@ markdown.core.ruler.after("inline", "publication_anchors", (state) => {
 
   const { ids } = env;
   const references = new Set();
+  const addAnchor = (id) => {
+    if (pageAnchors.has(id))
+      throw new Error("Reserved publication anchor: " + id);
+    if (ids.has(id)) throw new Error("Duplicate publication anchor: " + id);
+    ids.add(id);
+  };
   for (const [index, token] of state.tokens.entries()) {
+    if (token.type === "math_block") {
+      const number = token.content.match(/\\tag\{([1-9][0-9]*)\}/)?.[1];
+      if (number) {
+        const anchor = "equation-" + number;
+        addAnchor(anchor);
+        token.attrSet("id", anchor);
+      }
+    }
     if (token.type !== "inline") continue;
     const previous = state.tokens[index - 1];
     const children = token.children ?? [];
@@ -70,11 +98,7 @@ markdown.core.ruler.after("inline", "publication_anchors", (state) => {
         : null;
 
     if (id && last) {
-      if (pageAnchors.has(id[2])) {
-        throw new Error(`Reserved publication anchor: ${id[2]}`);
-      }
-      if (ids.has(id[2])) throw new Error("Duplicate publication anchor");
-      ids.add(id[2]);
+      addAnchor(id[2]);
       previous.attrSet("id", id[2]);
       last.content = id[1];
     }
