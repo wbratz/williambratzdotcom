@@ -1,0 +1,76 @@
+---
+import ResearchIndex from "../../components/research/ResearchIndex.astro";
+import ResearchPaper from "../../components/research/ResearchPaper.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { privateContext } from "../../server/private-http";
+import { authorized, privateHeaders } from "../../server/secret";
+import { getPublication, listPublications } from "../../server/research";
+import {
+  publicationSlug,
+  renderManuscript,
+} from "../../server/research-content.mjs";
+import "katex/dist/katex.min.css";
+import "../../../styles/research.css";
+
+export const prerender = false;
+const ctx = privateContext(Astro.request);
+privateHeaders(ctx.res);
+
+const { slug } = Astro.params;
+let publications: Awaited<ReturnType<typeof listPublications>>;
+let paper: Awaited<ReturnType<typeof getPublication>> = null;
+let manuscript: ReturnType<typeof renderManuscript> | undefined;
+
+try {
+  if (
+    !(await authorized(ctx.req, ctx.res)) ||
+    (slug && !publicationSlug.test(slug))
+  ) {
+    return new Response("Not found", {
+      status: 404,
+      headers: ctx.responseHeaders(),
+    });
+  }
+  if (slug) {
+    paper = await getPublication(slug);
+    if (!paper) {
+      return new Response("Not found", {
+        status: 404,
+        headers: ctx.responseHeaders(),
+      });
+    }
+    manuscript = renderManuscript(paper.manuscript);
+  }
+  publications = await listPublications();
+} catch {
+  return new Response("Research is temporarily unavailable.", {
+    status: 503,
+    headers: ctx.responseHeaders(),
+  });
+}
+
+for (const [key, value] of ctx.responseHeaders()) {
+  Astro.response.headers.append(key, value);
+}
+---
+
+<BaseLayout
+  title="Research | William Bratz"
+  description="Private research reading room."
+  canonical={new URL("/research", Astro.site).toString()}
+  noindex
+>
+  {
+    paper && manuscript ? (
+      <ResearchPaper
+        paper={paper}
+        manuscript={manuscript}
+        related={publications.filter(
+          (publication) => publication.slug !== slug,
+        )}
+      />
+    ) : (
+      <ResearchIndex {publications} />
+    )
+  }
+</BaseLayout>

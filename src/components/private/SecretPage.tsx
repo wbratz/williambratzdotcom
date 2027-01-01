@@ -128,6 +128,7 @@ export default function SecretPage(props: Props) {
         </Link>
         {(props.mode === "directory" || props.mode === "admin") && (
           <nav>
+            {props.mode === "directory" && <a href="/research">Research</a>}
             {props.admin && (
               <Link href={props.mode === "admin" ? "/secret" : "/secret/admin"}>
                 <a>{props.mode === "admin" ? "Directory" : "Control room"}</a>

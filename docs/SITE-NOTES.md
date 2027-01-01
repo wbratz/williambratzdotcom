@@ -50,6 +50,12 @@ When an open item is done, delete it from the list and mention it in the log.
 
 ## Log
 
+### 2027-01-01 Private research reading pages
+
+- The private directory links to research pages with editable Markdown sources,
+  native mathematics and section links. The site reads papers from its private
+  database after checking the browser’s grant.
+
 ### 2026-12-18: essay on keeping the thread through compaction
 
 - New essay, `/blog/losing-the-thread`, the follow-up to `/blog/what-the-summary-dropped`: after a compaction the agent kept facts but lost what it was doing. A short card that replaced the context was tested against the summary and lost on staying on track, so the summary stays and the agent gets the last few minutes of the session back, plus a searchable copy of the whole session. The wiki half missed its preset bar and did not ship.

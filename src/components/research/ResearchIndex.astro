@@ -1,0 +1,49 @@
+---
+import PublicationStatus from "./PublicationStatus.astro";
+import type { Publication } from "../../server/research";
+import { renderPublicationTitle } from "../../server/research-content.mjs";
+
+interface Props {
+  publications: Publication[];
+}
+
+const { publications } = Astro.props;
+---
+
+<section class="research-page">
+  <header class="research-heading">
+    <a class="research-back" href="/secret">← Private directory</a>
+    <h1>Research</h1>
+    <p class="research-intro">
+      Project Shannon studies how much randomness a system needs and what
+      constraints put a limit on it. These papers work through precise questions
+      in probability and finite geometry, with mathematical proofs and formal
+      checks where available.
+    </p>
+  </header>
+  <div class="research-publications">
+    {
+      publications.map((paper) => (
+        <article class="research-card">
+          <p class="research-meta">
+            {paper.id} · {paper.discipline}
+          </p>
+          <h2 set:html={renderPublicationTitle(paper.title)} />
+          <p class="research-meta">
+            {paper.author} · {paper.readingMinutes} min read
+          </p>
+          <p>{paper.summary}</p>
+          <PublicationStatus publication={paper} />
+          <a
+            class="research-read"
+            href={"/research/" + paper.slug}
+            aria-label={"Read the full paper, " + paper.id}
+          >
+            Read the full paper <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      ))
+    }
+    {publications.length === 0 && <p>No papers are available yet.</p>}
+  </div>
+</section>

@@ -1,0 +1,102 @@
+---
+import type { Publication } from "../../server/research";
+import {
+  renderManuscript,
+  renderPublicationTitle,
+} from "../../server/research-content.mjs";
+import { formatDate } from "../../lib/posts";
+import blogStyles from "../../../styles/blog.module.css";
+import PublicationStatus from "./PublicationStatus.astro";
+
+interface Props {
+  paper: Publication;
+  manuscript: ReturnType<typeof renderManuscript>;
+  related: Publication[];
+}
+
+const { paper, manuscript, related } = Astro.props;
+---
+
+<div class="research-progress" aria-hidden="true"></div>
+<article class="research-page">
+  <header class="research-heading">
+    <a class="research-back" href="/research">← Research</a>
+    <p class="research-meta">{paper.id} · {paper.discipline}</p>
+    <h1 set:html={renderPublicationTitle(paper.title)} />
+    <p class="research-meta research-byline">
+      {paper.author}
+      <span aria-hidden="true">·</span>
+      <time datetime={paper.date}>
+        {formatDate(new Date(paper.date), true)}
+      </time>
+      <span aria-hidden="true">·</span>
+      {paper.readingMinutes} min read
+    </p>
+    <PublicationStatus
+      publication={paper}
+      showEditorialDetails
+      linkToVerification={manuscript.ids.has("formal-verification")}
+    />
+  </header>
+
+  <section
+    class:list={["research-overview", blogStyles.blogPostContent]}
+    aria-labelledby="research-overview"
+  >
+    <h2 id="research-overview">Plain-English overview</h2>
+    {paper.overview.map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+
+  <nav class={blogStyles.sectionLinks} aria-labelledby="research-contents">
+    <p id="research-contents">In this paper</p>
+    <ol>
+      <li><a href="#research-overview">Plain-English overview</a></li>
+      <li><a href="#original-manuscript">Original manuscript</a></li>
+      {
+        manuscript.ids.has("abstract") && (
+          <li>
+            <a href="#abstract">Abstract</a>
+          </li>
+        )
+      }
+      {
+        manuscript.sections.map((section) => (
+          <li class:list={[section.depth > 2 && blogStyles.subsectionLink]}>
+            <a href={"#" + section.id} set:html={section.html} />
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <section
+    class:list={["research-manuscript", blogStyles.blogPostContent]}
+    aria-label="Original manuscript"
+  >
+    <header class="research-manuscript-heading" id="original-manuscript">
+      <p class="research-meta">Original manuscript</p>
+      <p class="research-meta">
+        Project Shannon · {paper.id} · {paper.sourceLabel}
+      </p>
+    </header>
+    <Fragment set:html={manuscript.html} />
+  </section>
+
+  {
+    related.length > 0 && (
+      <nav class="research-related" aria-label="Other research papers">
+        <h2>Read next</h2>
+        <ul>
+          {related.map((publication) => (
+            <li>
+              <a
+                href={"/research/" + publication.slug}
+                set:html={renderPublicationTitle(publication.title)}
+              />
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+</article>
