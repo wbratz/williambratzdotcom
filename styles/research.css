@@ -163,6 +163,10 @@
   margin: 0.4em 0;
 }
 
+.research-equation-scroll .katex {
+  font-size: 1em;
+}
+
 .research-table-scroll table {
   margin-block: 0.25rem;
   text-align: left;
