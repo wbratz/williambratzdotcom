@@ -1,0 +1,56 @@
+---
+import type { Publication } from "../../server/research";
+interface Props {
+  publication: Publication;
+  showEditorialDetails?: boolean;
+  linkToVerification?: boolean;
+}
+const {
+  publication,
+  showEditorialDetails = false,
+  linkToVerification = false,
+} = Astro.props;
+---
+
+<dl class="research-status">
+  <div>
+    <dt>Research status</dt>
+    <dd>{publication.researchStatus}</dd>
+  </div>
+  <div>
+    <dt>Formal verification</dt>
+    <dd>
+      {publication.verification}
+      {
+        linkToVerification && (
+          <>
+            {" "}
+            <a href="#formal-verification">
+              {publication.supplementTo
+                ? "Details in the review document"
+                : "Details in the manuscript"}
+            </a>
+          </>
+        )
+      }
+    </dd>
+  </div>
+  <div>
+    <dt>Independent originality review</dt>
+    <dd>{publication.originality}</dd>
+  </div>
+  {
+    showEditorialDetails && (
+      <>
+        <div>
+          <dt>Peer review and publication</dt>
+          <dd>{publication.peerReview}</dd>
+        </div>
+        <div>
+          <dt>AI assistance</dt>
+          <dd>{publication.assistance}</dd>
+        </div>
+      </>
+    )
+  }
+</dl>
