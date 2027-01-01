@@ -34,8 +34,14 @@ jobs:
       - name: Run quality gates
         run: npm run quality
 
+      - name: Verify Cloudflare Worker packaging
+        run: npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker-package"
+
       - name: Test private access and data calculations
         run: npm run test:secret
+
+      - name: Test the research Worker with synthetic manuscripts
+        run: npm run test:research
 
       - name: Test Ask Billy's daily limit and fallback
         run: npm run test:ask

@@ -15,11 +15,27 @@ const { publications } = Astro.props;
     <a class="research-back" href="/secret">← Private directory</a>
     <h1>Research</h1>
     <p class="research-intro">
-      Project Shannon studies how much randomness a system needs and what
-      constraints put a limit on it. These papers work through precise questions
-      in probability and finite geometry, with mathematical proofs and formal
-      checks where available.
+      Project Shannon aims to develop practical distributed authentication and
+      encryption methods whose security guarantees would hold even if <var
+        >P</var
+      >
+      = <var>NP</var>. The research looks for guarantees that follow from the
+      information available to an adversary, without assuming that a computation
+      is too hard to perform.
     </p>
+    <p class="research-intro">
+      These papers grew out of questions about how much shared randomness such
+      systems would need. A practical distributed encryption system remains a
+      research goal.
+    </p>
+    {
+      publications.map(
+        (paper) =>
+          paper.projectContext && (
+            <p class="research-intro">{paper.projectContext}</p>
+          ),
+      )
+    }
   </header>
   <div class="research-publications">
     {

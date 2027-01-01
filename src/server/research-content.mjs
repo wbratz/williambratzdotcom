@@ -13,6 +13,7 @@ export const publicationMetadata = z.strictObject({
   sourceLabel: text,
   researchStatus: text,
   summary: text,
+  projectContext: text.optional(),
   verification: text,
   originality: text,
   peerReview: text,
@@ -23,6 +24,15 @@ export const publicationMetadata = z.strictObject({
 
 /** @typedef {{ id: string, html: string, depth: number }} Section */
 /** @typedef {{ sections: Section[], ids: Set<string> }} RenderEnvironment */
+
+// These IDs belong to BaseLayout, Header and ResearchPaper.
+const pageAnchors = new Set([
+  "main-content",
+  "primary-navigation",
+  "research-overview",
+  "research-contents",
+  "original-manuscript",
+]);
 
 const markdown = new MarkdownIt({ html: false }).disable("image").use(katex, {
   delimiters: "dollars",
@@ -52,13 +62,17 @@ markdown.core.ruler.after("inline", "publication_anchors", (state) => {
   for (const [index, token] of state.tokens.entries()) {
     if (token.type !== "inline") continue;
     const previous = state.tokens[index - 1];
-    const last = token.children?.at(-1);
+    const children = token.children ?? [];
+    const last = children.at(-1);
     const id =
       last?.type === "text"
         ? last.content.match(/^(.*?)(?:^| )\{#([a-z][a-z0-9-]*)\}$/)
         : null;
 
     if (id && last) {
+      if (pageAnchors.has(id[2])) {
+        throw new Error(`Reserved publication anchor: ${id[2]}`);
+      }
       if (ids.has(id[2])) throw new Error("Duplicate publication anchor");
       ids.add(id[2]);
       previous.attrSet("id", id[2]);
@@ -67,16 +81,30 @@ markdown.core.ruler.after("inline", "publication_anchors", (state) => {
     if (previous.type === "heading_open") {
       if (!id)
         throw new Error("Publication headings require a permanent anchor");
-      const label = (token.children ?? []).filter(
-        (child) => child.type !== "link_open" && child.type !== "link_close",
-      );
       env.sections.push({
         id: id[2],
-        html: markdown.renderer.renderInline(label, markdown.options, env),
+        html: renderSectionLabel(children, env),
         depth: Number(previous.tag.slice(1)),
       });
     }
-    for (const child of token.children ?? []) {
+    if (id && previous.type === "paragraph_open") {
+      // Labeled statements in a paragraph can be linked without altering the
+      // source's heading hierarchy.
+      const first = children.findIndex(
+        (child) => child.type !== "text" || child.content,
+      );
+      const labelEnd = children.findIndex(
+        (child) => child.type === "strong_close",
+      );
+      if (children[first]?.type === "strong_open" && labelEnd > first) {
+        env.sections.push({
+          id: id[2],
+          html: renderSectionLabel(children.slice(first + 1, labelEnd), env),
+          depth: 3,
+        });
+      }
+    }
+    for (const child of children) {
       if (child.type !== "link_open") continue;
       const href = child.attrGet("href");
       if (href?.startsWith("#")) references.add(href.slice(1));
@@ -86,6 +114,15 @@ markdown.core.ruler.after("inline", "publication_anchors", (state) => {
     if (!ids.has(reference)) throw new Error("Missing publication anchor");
   }
 });
+
+/** @param {import("markdown-it/lib/token.mjs").default[]} children
+ * @param {RenderEnvironment} env */
+function renderSectionLabel(children, env) {
+  const label = children.filter(
+    (child) => child.type !== "link_open" && child.type !== "link_close",
+  );
+  return markdown.renderer.renderInline(label, markdown.options, env);
+}
 
 /** @param {string} title */
 export function renderPublicationTitle(title) {

@@ -46,6 +46,10 @@
   line-height: 1.65;
 }
 
+.research-intro + .research-intro {
+  margin-top: 1rem;
+}
+
 .research-meta {
   margin: 0.4rem 0;
   color: var(--text-muted);

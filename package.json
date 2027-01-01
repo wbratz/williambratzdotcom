@@ -23,7 +23,8 @@
     "test:secret": "node scripts/build-private-data.mjs && node --test tests/secret.test.cjs tests/database-worker.test.cjs tests/vaccination-data.test.cjs tests/private-http.test.cjs tests/research.test.mjs",
     "deploy:cloudflare": "npm run build && node scripts/deploy-cloudflare.mjs",
     "secret:check": "wrangler types cloudflare/worker-configuration.d.ts --config cloudflare/wrangler.jsonc --env-interface SecretDatabaseEnv && tsc -p cloudflare/tsconfig.json",
-    "precheck": "node scripts/build-private-data.mjs && wrangler types src/generated/cloudflare-env.d.ts --env-interface WebsiteEnv"
+    "precheck": "node scripts/build-private-data.mjs && wrangler types src/generated/cloudflare-env.d.ts --env-interface WebsiteEnv",
+    "test:research": "node --test tests/research-http.test.mjs"
   },
   "engines": {
     "node": ">=22.0.0 <23.0.0"

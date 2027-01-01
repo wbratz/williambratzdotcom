@@ -53,13 +53,6 @@ const { paper, manuscript, related } = Astro.props;
       <li><a href="#research-overview">Plain-English overview</a></li>
       <li><a href="#original-manuscript">Original manuscript</a></li>
       {
-        manuscript.ids.has("abstract") && (
-          <li>
-            <a href="#abstract">Abstract</a>
-          </li>
-        )
-      }
-      {
         manuscript.sections.map((section) => (
           <li class:list={[section.depth > 2 && blogStyles.subsectionLink]}>
             <a href={"#" + section.id} set:html={section.html} />
